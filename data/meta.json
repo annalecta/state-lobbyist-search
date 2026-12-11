@@ -1,0 +1,589 @@
+{
+ "built": "2026-12-11 19:29",
+ "window": [
+  "2026-01-01",
+  "2026-12-10"
+ ],
+ "fields": [
+  "Lobbyist name",
+  "Firm name",
+  "Client / organization",
+  "Registration date",
+  "Termination date (filed)",
+  "Lobbyist type",
+  "Branch",
+  "Registration period",
+  "Period end (statutory)",
+  "Status at capture",
+  "Lobbyist state ID",
+  "Record ID",
+  "Date confidence",
+  "Notes",
+  "Source \u2013 lobbyist name",
+  "Source \u2013 firm",
+  "Source \u2013 client",
+  "Source \u2013 registration date",
+  "Source \u2013 termination date",
+  "Source file and retrieved on",
+  "QA status"
+ ],
+ "states": {
+  "AL": {
+   "csv": [
+    "AL.csv"
+   ],
+   "rows": 601,
+   "lobbyists": 601,
+   "clients": 0,
+   "firms": 0,
+   "bytes": 49013
+  },
+  "CA": {
+   "csv": [
+    "CA-part1.csv",
+    "CA-part2.csv"
+   ],
+   "rows": 29031,
+   "lobbyists": 1873,
+   "clients": 4376,
+   "firms": 345,
+   "bytes": 5918839
+  },
+  "CO": {
+   "csv": [
+    "CO.csv"
+   ],
+   "rows": 11150,
+   "lobbyists": 1157,
+   "clients": 2468,
+   "firms": 257,
+   "bytes": 2589385
+  },
+  "FL": {
+   "csv": [
+    "FL-part1.csv",
+    "FL-part2.csv"
+   ],
+   "rows": 30148,
+   "lobbyists": 1929,
+   "clients": 5269,
+   "firms": 382,
+   "bytes": 5177547
+  },
+  "GA": {
+   "csv": [
+    "GA.csv"
+   ],
+   "rows": 5694,
+   "lobbyists": 1269,
+   "clients": 2044,
+   "firms": 0,
+   "bytes": 1448947
+  },
+  "IA": {
+   "csv": [
+    "IA.csv"
+   ],
+   "rows": 5602,
+   "lobbyists": 831,
+   "clients": 1240,
+   "firms": 0,
+   "bytes": 1004077
+  },
+  "IN": {
+   "csv": [
+    "IN.csv"
+   ],
+   "rows": 4089,
+   "lobbyists": 1042,
+   "clients": 1339,
+   "firms": 229,
+   "bytes": 1293921
+  },
+  "KS": {
+   "csv": [
+    "KS.csv"
+   ],
+   "rows": 2544,
+   "lobbyists": 610,
+   "clients": 1045,
+   "firms": 0,
+   "bytes": 294187
+  },
+  "LA": {
+   "csv": [
+    "LA.csv"
+   ],
+   "rows": 3715,
+   "lobbyists": 665,
+   "clients": 1963,
+   "firms": 104,
+   "bytes": 494812
+  },
+  "MN": {
+   "csv": [
+    "MN.csv"
+   ],
+   "rows": 5438,
+   "lobbyists": 1694,
+   "clients": 1839,
+   "firms": 0,
+   "bytes": 945166
+  },
+  "NC": {
+   "csv": [
+    "NC.csv"
+   ],
+   "rows": 4559,
+   "lobbyists": 778,
+   "clients": 2449,
+   "firms": 0,
+   "bytes": 530075
+  },
+  "NE": {
+   "csv": [
+    "NE.csv"
+   ],
+   "rows": 1074,
+   "lobbyists": 482,
+   "clients": 743,
+   "firms": 0,
+   "bytes": 128708
+  },
+  "NV": {
+   "csv": [
+    "NV.csv"
+   ],
+   "rows": 3133,
+   "lobbyists": 644,
+   "clients": 1090,
+   "firms": 0,
+   "bytes": 422448
+  },
+  "NY": {
+   "csv": [
+    "NY-part1.csv",
+    "NY-part2.csv",
+    "NY-part3.csv"
+   ],
+   "rows": 68949,
+   "lobbyists": 8382,
+   "clients": 4883,
+   "firms": 365,
+   "bytes": 12588194
+  },
+  "TN": {
+   "csv": [
+    "TN.csv"
+   ],
+   "rows": 3186,
+   "lobbyists": 755,
+   "clients": 1181,
+   "firms": 0,
+   "bytes": 1114622
+  },
+  "TX": {
+   "csv": [
+    "TX.csv"
+   ],
+   "rows": 9179,
+   "lobbyists": 1612,
+   "clients": 3939,
+   "firms": 0,
+   "bytes": 1709324
+  },
+  "VT": {
+   "csv": [
+    "VT.csv"
+   ],
+   "rows": 1688,
+   "lobbyists": 517,
+   "clients": 530,
+   "firms": 25,
+   "bytes": 470201
+  },
+  "WA": {
+   "csv": [
+    "WA.csv"
+   ],
+   "rows": 4263,
+   "lobbyists": 1040,
+   "clients": 1703,
+   "firms": 200,
+   "bytes": 1557356
+  },
+  "WI": {
+   "csv": [
+    "WI.csv"
+   ],
+   "rows": 2223,
+   "lobbyists": 761,
+   "clients": 952,
+   "firms": 0,
+   "bytes": 604765
+  },
+  "WY": {
+   "csv": [
+    "WY.csv"
+   ],
+   "rows": 1207,
+   "lobbyists": 386,
+   "clients": 519,
+   "firms": 0,
+   "bytes": 177466
+  }
+ },
+ "coverage": [
+  {
+   "code": "AL",
+   "name": "Alabama",
+   "status": "partial",
+   "source": "Alabama Ethics Commission lobbyist list",
+   "note": "Lobbyists only: Alabama publishes principals as a separate list, so the client column is blank."
+  },
+  {
+   "code": "AK",
+   "name": "Alaska",
+   "status": "pending",
+   "source": "",
+   "note": "Alaska APOC: site blocks automated download; needs browser export."
+  },
+  {
+   "code": "AZ",
+   "name": "Arizona",
+   "status": "pending",
+   "source": "",
+   "note": "Arizona: site blocks automated download; needs browser export."
+  },
+  {
+   "code": "AR",
+   "name": "Arkansas",
+   "status": "pending",
+   "source": "",
+   "note": "Not yet collected."
+  },
+  {
+   "code": "CA",
+   "name": "California",
+   "status": "complete",
+   "source": "CAL-ACCESS raw export (Secretary of State)",
+   "note": "2025\u201326 session. Includes subcontracted clients (Form 601 Part 2B)."
+  },
+  {
+   "code": "CO",
+   "name": "Colorado",
+   "status": "complete",
+   "source": "Colorado Secretary of State open data",
+   "note": "Fiscal years 2025\u201326 and 2026\u201327. Registration date = client start date."
+  },
+  {
+   "code": "CT",
+   "name": "Connecticut",
+   "status": "pending",
+   "source": "",
+   "note": "Connecticut: filing app refuses automated connections."
+  },
+  {
+   "code": "DE",
+   "name": "Delaware",
+   "status": "pending",
+   "source": "",
+   "note": "Not yet collected."
+  },
+  {
+   "code": "FL",
+   "name": "Florida",
+   "status": "complete",
+   "source": "Florida Lobbyist Registration Office / Commission on Ethics",
+   "note": "Legislative and executive 2026 registrations."
+  },
+  {
+   "code": "GA",
+   "name": "Georgia",
+   "status": "complete",
+   "source": "Georgia Ethics Commission PeachFile",
+   "note": "2026 registrations with client registered and terminated dates. 2027 registrations excluded."
+  },
+  {
+   "code": "HI",
+   "name": "Hawaii",
+   "status": "pending",
+   "source": "",
+   "note": "Not yet collected."
+  },
+  {
+   "code": "ID",
+   "name": "Idaho",
+   "status": "pending",
+   "source": "",
+   "note": "Not yet collected."
+  },
+  {
+   "code": "IL",
+   "name": "Illinois",
+   "status": "pending",
+   "source": "",
+   "note": "Illinois: no direct response; needs browser export."
+  },
+  {
+   "code": "IN",
+   "name": "Indiana",
+   "status": "complete",
+   "source": "Indiana Lobby Registration Commission",
+   "note": "Registration years 2026 (Nov 2025\u2013Oct 2026) and 2027 (from Nov 1, 2026). Terminations are flagged but undated."
+  },
+  {
+   "code": "IA",
+   "name": "Iowa",
+   "status": "complete",
+   "source": "Iowa Legislature lobbyist filings",
+   "note": "2025 and 2026 sessions, both branches."
+  },
+  {
+   "code": "KS",
+   "name": "Kansas",
+   "status": "complete",
+   "source": "Kansas Secretary of State lobbyist directory",
+   "note": "2026 directory with registration and client termination dates."
+  },
+  {
+   "code": "KY",
+   "name": "Kentucky",
+   "status": "pending",
+   "source": "",
+   "note": "Not yet collected."
+  },
+  {
+   "code": "LA",
+   "name": "Louisiana",
+   "status": "partial",
+   "source": "Louisiana Board of Ethics current lobbyist list",
+   "note": "Current registrations only: representations that ended earlier in 2026 may be missing."
+  },
+  {
+   "code": "ME",
+   "name": "Maine",
+   "status": "pending",
+   "source": "",
+   "note": "Not yet collected."
+  },
+  {
+   "code": "MD",
+   "name": "Maryland",
+   "status": "pending",
+   "source": "",
+   "note": "Not yet collected."
+  },
+  {
+   "code": "MA",
+   "name": "Massachusetts",
+   "status": "pending",
+   "source": "",
+   "note": "Not yet collected."
+  },
+  {
+   "code": "MI",
+   "name": "Michigan",
+   "status": "pending",
+   "source": "",
+   "note": "Michigan: search app only; needs browser export."
+  },
+  {
+   "code": "MN",
+   "name": "Minnesota",
+   "status": "partial",
+   "source": "Minnesota Campaign Finance Board active-lobbyist download",
+   "note": "Active registrations only: lobbyists and associations terminated earlier in 2026 are missing."
+  },
+  {
+   "code": "MS",
+   "name": "Mississippi",
+   "status": "pending",
+   "source": "",
+   "note": "Not yet collected."
+  },
+  {
+   "code": "MO",
+   "name": "Missouri",
+   "status": "pending",
+   "source": "",
+   "note": "Missouri: Excel export works only in a browser."
+  },
+  {
+   "code": "MT",
+   "name": "Montana",
+   "status": "pending",
+   "source": "",
+   "note": "Montana: public search returns no usable rows automatically."
+  },
+  {
+   "code": "NE",
+   "name": "Nebraska",
+   "status": "complete",
+   "source": "Nebraska Clerk of the Legislature principal list",
+   "note": "2026 registrations with withdrawal dates."
+  },
+  {
+   "code": "NV",
+   "name": "Nevada",
+   "status": "complete",
+   "source": "Nevada Legislative Counsel Bureau",
+   "note": "2025\u201326 interim, 2025 special session and 2027-session registrations filed by Dec 10 (flagged)."
+  },
+  {
+   "code": "NH",
+   "name": "New Hampshire",
+   "status": "pending",
+   "source": "",
+   "note": "Not yet collected."
+  },
+  {
+   "code": "NJ",
+   "name": "New Jersey",
+   "status": "pending",
+   "source": "",
+   "note": "New Jersey ELEC: bot protection blocks automated download."
+  },
+  {
+   "code": "NM",
+   "name": "New Mexico",
+   "status": "pending",
+   "source": "",
+   "note": "New Mexico: no direct response; needs browser export."
+  },
+  {
+   "code": "NY",
+   "name": "New York",
+   "status": "partial",
+   "source": "New York COELIG open data",
+   "note": "Feed last updated 2026-10-20; later filings are not yet included. No registration dates in open data."
+  },
+  {
+   "code": "NC",
+   "name": "North Carolina",
+   "status": "complete",
+   "source": "NC Secretary of State lobbyist directories",
+   "note": "Union of eight 2026 directories; dates not published."
+  },
+  {
+   "code": "ND",
+   "name": "North Dakota",
+   "status": "pending",
+   "source": "",
+   "note": "North Dakota: site blocks automated download."
+  },
+  {
+   "code": "OH",
+   "name": "Ohio",
+   "status": "pending",
+   "source": "",
+   "note": "Ohio: needs dated snapshots of the active-engagement reports."
+  },
+  {
+   "code": "OK",
+   "name": "Oklahoma",
+   "status": "pending",
+   "source": "",
+   "note": "Not yet collected."
+  },
+  {
+   "code": "OR",
+   "name": "Oregon",
+   "status": "pending",
+   "source": "",
+   "note": "Oregon: site blocks automated download."
+  },
+  {
+   "code": "PA",
+   "name": "Pennsylvania",
+   "status": "pending",
+   "source": "",
+   "note": "Not yet collected."
+  },
+  {
+   "code": "RI",
+   "name": "Rhode Island",
+   "status": "pending",
+   "source": "",
+   "note": "Not yet collected."
+  },
+  {
+   "code": "SC",
+   "name": "South Carolina",
+   "status": "pending",
+   "source": "",
+   "note": "Not yet collected."
+  },
+  {
+   "code": "SD",
+   "name": "South Dakota",
+   "status": "pending",
+   "source": "",
+   "note": "Not yet collected."
+  },
+  {
+   "code": "TN",
+   "name": "Tennessee",
+   "status": "partial",
+   "source": "Tennessee Bureau of Ethics and Campaign Finance iLobby",
+   "note": "Current 2026 registrations with registration dates. About 526 registrations withdrawn during 2026 are hidden by the public site (clients unknown); 55 lobbyists whose registrations were all withdrawn are listed without clients."
+  },
+  {
+   "code": "TX",
+   "name": "Texas",
+   "status": "complete",
+   "source": "Texas Ethics Commission",
+   "note": "2026 registrations."
+  },
+  {
+   "code": "UT",
+   "name": "Utah",
+   "status": "pending",
+   "source": "",
+   "note": "Utah: no direct response; needs browser export."
+  },
+  {
+   "code": "VT",
+   "name": "Vermont",
+   "status": "complete",
+   "source": "Vermont Secretary of State 2025\u20132026 lobbyist book",
+   "note": "Employment start and end dates per employer."
+  },
+  {
+   "code": "VA",
+   "name": "Virginia",
+   "status": "pending",
+   "source": "",
+   "note": "Not yet collected."
+  },
+  {
+   "code": "WA",
+   "name": "Washington",
+   "status": "complete",
+   "source": "Washington Public Disclosure Commission open data",
+   "note": "Not for commercial use (RCW 42.56.070(8))."
+  },
+  {
+   "code": "WV",
+   "name": "West Virginia",
+   "status": "pending",
+   "source": "",
+   "note": "Not yet collected."
+  },
+  {
+   "code": "WI",
+   "name": "Wisconsin",
+   "status": "complete",
+   "source": "Wisconsin Ethics Commission",
+   "note": "2025\u201326 session; principal authorized and withdrawn dates."
+  },
+  {
+   "code": "WY",
+   "name": "Wyoming",
+   "status": "complete",
+   "source": "Wyoming Secretary of State",
+   "note": "2025\u201326 and 2026\u201327 registration years."
+  }
+ ],
+ "total": 197473
+}

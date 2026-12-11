@@ -1,0 +1,82 @@
+{
+ "AL": {
+  "rows": 601,
+  "ids_sha256": "1db3fd702dbd2384d8d57013d1d0fd1c00b2de9d73325fd399def66c7cdaad65"
+ },
+ "CA": {
+  "rows": 29031,
+  "ids_sha256": "0da3777ed4d9bebf9704a6cf0b42896de7b26548801ff78814e8d17f751c2f96"
+ },
+ "CO": {
+  "rows": 11150,
+  "ids_sha256": "a2b32fc6a8f731e883697af06a4499725505906c4b3d94deb087382d08619d40"
+ },
+ "FL": {
+  "rows": 30148,
+  "ids_sha256": "c299a3834c13368b7b6fbe9bcd3d735cbe7bdf1473545b139fdd81633e1cb296"
+ },
+ "GA": {
+  "rows": 5694,
+  "ids_sha256": "4b934aecb1d89f90e41a9c0d2636ecc22c3409ecf2ca75fa413e70ae0765427f"
+ },
+ "IA": {
+  "rows": 5602,
+  "ids_sha256": "055b7afaa4102e5531ac7e8a5f85cd8ad5fe85792698cb4283f8205d3b445f85"
+ },
+ "IN": {
+  "rows": 4089,
+  "ids_sha256": "04679af4129e8adf6ffc06f3d2132ae1e5af3f6e6a722037b18a76fd160c41ac"
+ },
+ "KS": {
+  "rows": 2544,
+  "ids_sha256": "01f62c013ff44265af3f1f52766e35c5159d40ff9e4b7ceea69247963a89fc87"
+ },
+ "LA": {
+  "rows": 3715,
+  "ids_sha256": "a85329e31faf1aa1ef36d50a203ed18716850a537adf843254daaee1a99163e2"
+ },
+ "MN": {
+  "rows": 5438,
+  "ids_sha256": "d5a1bd7cc089a0f2363dae9c310506d7d4946ea45c6b92bc8ca465b034b05520"
+ },
+ "NC": {
+  "rows": 4559,
+  "ids_sha256": "753bf77a2f49b16a5a422f3a978054854dc14b7193a68f88624fc2378d3bd8db"
+ },
+ "NE": {
+  "rows": 1074,
+  "ids_sha256": "8f0b1fccdc22e0cb38789cda49ccc1b3e7e1d91cd55a5b51541744d616d51d20"
+ },
+ "NV": {
+  "rows": 3133,
+  "ids_sha256": "69320a9ab7510ed30cb756d8cc5806bc9b12bb4e8717e17a8df0dc890a8fc5ce"
+ },
+ "NY": {
+  "rows": 68949,
+  "ids_sha256": "b3c27ac81cfe8f0961d7b57b4883f9770cb52519555159e40c0b2419dd40c757"
+ },
+ "TN": {
+  "rows": 3186,
+  "ids_sha256": "c4e40acf367434d89eb641d108c672e55aba1173315366ceced688c3548eeaa5"
+ },
+ "TX": {
+  "rows": 9179,
+  "ids_sha256": "057bd16c3054e0985d9a34c672908cb9557f124640dc53c0b0f1c4fed07bf46f"
+ },
+ "VT": {
+  "rows": 1688,
+  "ids_sha256": "582074b4b5b9845aae8b8b335bf2d4e259628738ac377b2627ad117d081eff13"
+ },
+ "WA": {
+  "rows": 4263,
+  "ids_sha256": "9d0f9f7e0880b7371dc35c690fe826f9217ebe23f06bc1cc42b5872454014246"
+ },
+ "WI": {
+  "rows": 2223,
+  "ids_sha256": "13c1cfd532b664b77605379992aff006b247588008127b3500bb0e8cf6120fbe"
+ },
+ "WY": {
+  "rows": 1207,
+  "ids_sha256": "57d795dcf8ed4a61b5684d1e33f4899d344b28ce952bae35648325b87229ece7"
+ }
+}

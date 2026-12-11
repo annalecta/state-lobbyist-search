@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>State Lobbyist Search 2026</title>
+<meta name="description" content="Search lobbyists registered in US states between January 1 and December 10, 2026, by lobbyist, client, firm and state, with a source link for every field.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Crect width=%2716%27 height=%2716%27 rx=%273%27 fill=%27%231f5fbf%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <h1>State Lobbyist Search <span>2026</span></h1>
+      <p id="tagline">Lobbyists registered in US states at any point from Jan 1 to Dec 10, 2026, with the official source for every field.</p>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-view="records" class="on">Records</button>
+      <button role="tab" data-view="lobbyists">Lobbyists</button>
+      <button role="tab" data-view="clients">Clients</button>
+      <button role="tab" data-view="firms">Firms</button>
+      <button role="tab" data-view="coverage">Coverage</button>
+      <button role="tab" data-view="about">About</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="loadbar" class="loadbar" aria-live="polite">
+    <div class="bar"><div id="loadfill"></div></div>
+    <span id="loadtext">Loading…</span>
+  </section>
+
+  <section id="searchpanel" class="panel">
+    <div class="row main">
+      <label class="grow">
+        <span class="lbl">Search</span>
+        <input id="q" type="search" placeholder="Name, client or firm — e.g. Smith, Pfizer, Capitol Group" autocomplete="off">
+      </label>
+      <label>
+        <span class="lbl">Look in</span>
+        <select id="field">
+          <option value="all">All names</option>
+          <option value="name">Lobbyist</option>
+          <option value="client">Client</option>
+          <option value="firm">Firm</option>
+          <option value="id">Record or state ID</option>
+        </select>
+      </label>
+      <label>
+        <span class="lbl">Match</span>
+        <select id="match">
+          <option value="words">All words, any order</option>
+          <option value="phrase">Exact phrase</option>
+          <option value="start">Words starting with</option>
+        </select>
+      </label>
+    </div>
+    <div class="row">
+      <div class="statepick">
+        <span class="lbl">States</span>
+        <button id="stbtn" type="button" aria-expanded="false">All states</button>
+        <div id="stlist" class="stlist" hidden></div>
+      </div>
+      <label><span class="lbl">Status</span><select id="status"><option value="">Any</option></select></label>
+      <label><span class="lbl">Lobbyist type</span><select id="ltype"><option value="">Any</option></select></label>
+      <label><span class="lbl">Registered from</span><input id="rfrom" type="date"></label>
+      <label><span class="lbl">to</span><input id="rto" type="date"></label>
+      <label><span class="lbl">Active on</span><input id="acton" type="date" min="2026-01-01" max="2026-12-10" title="Registration covers this date (where dates are published)"></label>
+      <label class="chk"><input id="hasfirm" type="checkbox"> Has firm</label>
+      <button id="reset" type="button" class="ghost">Clear</button>
+    </div>
+  </section>
+
+  <section id="view-records" class="view">
+    <div class="resbar">
+      <span id="count" aria-live="polite"></span>
+      <span class="spacer"></span>
+      <button id="export" type="button">Download results (CSV)</button>
+      <button id="copylink" type="button" class="ghost">Copy link to this search</button>
+    </div>
+    <div class="tablewrap">
+      <table id="tbl">
+        <thead><tr>
+          <th data-k="0">Lobbyist</th><th data-k="1">Firm</th><th data-k="2">Client / organization</th>
+          <th data-k="st">State</th><th data-k="3">Registered</th><th data-k="4">Terminated</th><th data-k="9">Status</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="pager" id="pager"></div>
+  </section>
+
+  <section id="view-lobbyists" class="view" hidden><div class="resbar"><span class="gcount"></span></div><div class="glist"></div><div class="pager"></div></section>
+  <section id="view-clients" class="view" hidden><div class="resbar"><span class="gcount"></span></div><div class="glist"></div><div class="pager"></div></section>
+  <section id="view-firms" class="view" hidden><div class="resbar"><span class="gcount"></span></div><div class="glist"></div><div class="pager"></div></section>
+
+  <section id="view-coverage" class="view" hidden>
+    <h2>Coverage by state</h2>
+    <p id="covsum"></p>
+    <div class="tablewrap"><table id="covtbl"><thead><tr><th>State</th><th>Status</th><th class="num">Records</th><th class="num">Lobbyists</th><th class="num">Clients</th><th>Source</th><th>Notes and known gaps</th><th>Download</th></tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <section id="view-about" class="view prose" hidden>
+    <h2>About this database</h2>
+    <p>Each record is one lobbyist–client registration in one state. A record is included if the registration was in force at any point from <b>January 1 to December 10, 2026</b>, including registrations made before 2026. Every field links to the official page or file it came from.</p>
+    <h3>How to read a record</h3>
+    <ul>
+      <li><b>Registered</b> and <b>Terminated</b> are the dates as filed with the state. A blank means the state does not publish that date (see the record's <i>Date confidence</i>), not that the registration has no date.</li>
+      <li><b>Status</b> is the state of the registration when the data was collected.</li>
+      <li>Names are kept as filed, so one person can appear as “Smith, Jane A” in one state and “Jane Smith” in another. Search matches words in any order to bridge this.</li>
+      <li>States differ: some register by session or fiscal year, some list firms, some do not publish clients. The Coverage tab gives each state's source and gaps.</li>
+    </ul>
+    <h3>Search tips</h3>
+    <ul>
+      <li>“All words, any order” finds <i>jane smith</i> in “SMITH, JANE A.”</li>
+      <li>Use <i>Look in</i> to search only lobbyists, clients or firms.</li>
+      <li>The Lobbyists, Clients and Firms tabs group the current results, for example every client of one lobbyist across states.</li>
+      <li>Every search has its own link (Copy link) and can be downloaded as CSV.</li>
+    </ul>
+    <h3>Data</h3>
+    <p id="dl"></p>
+    <p class="small">Washington data is subject to a condition of release: not for commercial use (RCW 42.56.070(8)). Check each state's terms before reuse.</p>
+  </section>
+</main>
+
+<aside id="drawer" class="drawer" hidden aria-label="Record detail">
+  <div class="dhead"><h2 id="dtitle"></h2><button id="dclose" type="button" aria-label="Close">×</button></div>
+  <dl id="dbody"></dl>
+</aside>
+
+<footer class="wrap foot"><span id="built"></span></footer>
+<script src="app.js"></script>
+</body>
+</html>
