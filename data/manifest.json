@@ -1,7 +1,7 @@
 {
  "AL": {
-  "rows": 601,
-  "ids_sha256": "1db3fd702dbd2384d8d57013d1d0fd1c00b2de9d73325fd399def66c7cdaad65"
+  "rows": 1594,
+  "ids_sha256": "9a714abecf58cc3860ddb8b3dd643d479395b21bc5661c5eb0721cf7acd8b1f4"
  },
  "AR": {
   "rows": 3453,
@@ -112,8 +112,8 @@
   "ids_sha256": "9d0f9f7e0880b7371dc35c690fe826f9217ebe23f06bc1cc42b5872454014246"
  },
  "WI": {
-  "rows": 2223,
-  "ids_sha256": "13c1cfd532b664b77605379992aff006b247588008127b3500bb0e8cf6120fbe"
+  "rows": 2232,
+  "ids_sha256": "fac72702ab4a0133fb9f3534d9a6b16f9c799ea9e9ec66ebd4c626308b4193a6"
  },
  "WV": {
   "rows": 1322,

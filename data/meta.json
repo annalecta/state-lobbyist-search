@@ -1,5 +1,5 @@
 {
- "built": "2026-12-11 20:41",
+ "built": "2026-12-11 21:09",
  "window": [
   "2026-01-01",
   "2026-12-10"
@@ -32,11 +32,11 @@
    "csv": [
     "AL.csv"
    ],
-   "rows": 601,
+   "rows": 1594,
    "lobbyists": 601,
-   "clients": 0,
+   "clients": 978,
    "firms": 0,
-   "bytes": 49013
+   "bytes": 176682
   },
   "AR": {
    "csv": [
@@ -227,10 +227,10 @@
     "NY-part3.csv"
    ],
    "rows": 68949,
-   "lobbyists": 8382,
+   "lobbyists": 8383,
    "clients": 4883,
    "firms": 365,
-   "bytes": 12588194
+   "bytes": 14303566
   },
   "OK": {
    "csv": [
@@ -240,7 +240,7 @@
    "lobbyists": 806,
    "clients": 1249,
    "firms": 0,
-   "bytes": 500301
+   "bytes": 536409
   },
   "RI": {
    "csv": [
@@ -250,7 +250,7 @@
    "lobbyists": 595,
    "clients": 631,
    "firms": 49,
-   "bytes": 456405
+   "bytes": 673811
   },
   "SD": {
    "csv": [
@@ -260,7 +260,7 @@
    "lobbyists": 842,
    "clients": 537,
    "firms": 0,
-   "bytes": 153402
+   "bytes": 572836
   },
   "TN": {
    "csv": [
@@ -316,11 +316,11 @@
    "csv": [
     "WI.csv"
    ],
-   "rows": 2223,
-   "lobbyists": 761,
-   "clients": 952,
-   "firms": 0,
-   "bytes": 604765
+   "rows": 2232,
+   "lobbyists": 763,
+   "clients": 953,
+   "firms": 619,
+   "bytes": 668804
   },
   "WV": {
    "csv": [
@@ -340,7 +340,7 @@
    "lobbyists": 386,
    "clients": 519,
    "firms": 0,
-   "bytes": 177466
+   "bytes": 185388
   }
  },
  "coverage": [
@@ -348,8 +348,8 @@
    "code": "AL",
    "name": "Alabama",
    "status": "partial",
-   "source": "Alabama Ethics Commission lobbyist list",
-   "note": "Lobbyists only: Alabama publishes principals as a separate list, so the client column is blank."
+   "source": "Alabama Ethics Commission 2026 Registered Lobbyist List (Excel and PDF with principals)",
+   "note": "Lobbyist\u2013principal pairs from the state's list. Registration dates are not published, and lobbyists terminated earlier in 2026 may not appear."
   },
   {
    "code": "AK",
@@ -566,7 +566,7 @@
    "name": "New York",
    "status": "partial",
    "source": "New York COELIG open data",
-   "note": "Feed last updated 2026-10-20; later filings are not yet included. No registration dates in open data."
+   "note": "Feed last updated 2026-10-20; later filings are not yet included. Registration and end dates are the contract start and end dates filed on each statement of registration."
   },
   {
    "code": "NC",
@@ -594,7 +594,7 @@
    "name": "Oklahoma",
    "status": "partial",
    "source": "Oklahoma Ethics Commission Guardian system",
-   "note": "Lobbyist\u2013principal links for lobbyists active in 2026 (active, or terminated/non-renewed with 2026 filings). Principal-level start and end dates are not published; termination dates are the lobbyist's."
+   "note": "Lobbyist\u2013principal links for lobbyists active in 2026. Registration date is the lobbyist's 2026 registration filing date; principal-level start and end dates are not published."
   },
   {
    "code": "OR",
@@ -615,7 +615,7 @@
    "name": "Rhode Island",
    "status": "partial",
    "source": "Rhode Island Department of State Lobby Tracker",
-   "note": "2026 session lobbyist \u2192 firm \u2192 entity links. Dates are not published. One lobbyist (William J. Murphy) could not be loaded because the state site returned an error."
+   "note": "2026 session lobbyist \u2192 firm \u2192 entity links, with relationship start and end dates from entity profiles where they match (about 90%). One lobbyist (William J. Murphy) could not be loaded because the state site returned an error."
   },
   {
    "code": "SC",
@@ -628,8 +628,8 @@
    "code": "SD",
    "name": "South Dakota",
    "status": "complete",
-   "source": "South Dakota Secretary of State lobbyist search (2026 export)",
-   "note": "2026 private lobbyists (including withdrawn and pending authorizations) and public employee lobbyists for state agencies and tribes. Dates are not published."
+   "source": "South Dakota Secretary of State lobbyist search (2026 export and registration detail pages)",
+   "note": "2026 private lobbyists with employer registration and withdrawal dates, plus public employee lobbyists for state agencies and tribes (no dates published for those)."
   },
   {
    "code": "TN",
@@ -684,16 +684,16 @@
    "code": "WI",
    "name": "Wisconsin",
    "status": "complete",
-   "source": "Wisconsin Ethics Commission",
-   "note": "2025\u201326 session; principal authorized and withdrawn dates."
+   "source": "Wisconsin Ethics Commission Eye on Lobbying",
+   "note": "2025\u201326 session; every licensed lobbyist's page re-read Dec 11 (764 lobbyists), with principal authorized and withdrawn dates and the lobbyist's firm or employer."
   },
   {
    "code": "WY",
    "name": "Wyoming",
    "status": "complete",
    "source": "Wyoming Secretary of State",
-   "note": "2025\u201326 and 2026\u201327 registration years."
+   "note": "2025\u201326 and 2026\u201327 registration years. Registration date is the lobbyist's original registration date."
   }
  ],
- "total": 224427
+ "total": 225429
 }
