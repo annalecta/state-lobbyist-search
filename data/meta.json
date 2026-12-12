@@ -1,5 +1,5 @@
 {
- "built": "2026-12-11 19:47",
+ "built": "2026-12-11 19:58",
  "window": [
   "2026-01-01",
   "2026-12-10"
@@ -119,6 +119,16 @@
    "clients": 1963,
    "firms": 104,
    "bytes": 494812
+  },
+  "MD": {
+   "csv": [
+    "MD.csv"
+   ],
+   "rows": 7193,
+   "lobbyists": 828,
+   "clients": 1834,
+   "firms": 236,
+   "bytes": 3286574
   },
   "MN": {
    "csv": [
@@ -380,16 +390,16 @@
   {
    "code": "MD",
    "name": "Maryland",
-   "status": "pending",
-   "source": "",
-   "note": "Not yet collected."
+   "status": "complete",
+   "source": "Maryland State Ethics Commission lobbying registrations export",
+   "note": "Lobbying years Nov 2025\u2013Oct 2026 and Nov 2026\u2013Oct 2027 (registrations starting by Dec 10, 2026). Registration period start and end dates as filed."
   },
   {
    "code": "MA",
    "name": "Massachusetts",
    "status": "pending",
    "source": "",
-   "note": "Not yet collected."
+   "note": "Massachusetts: public search refuses automated access (403); needs browser export."
   },
   {
    "code": "MI",
@@ -522,7 +532,7 @@
    "name": "South Carolina",
    "status": "pending",
    "source": "",
-   "note": "Not yet collected."
+   "note": "South Carolina: report pages fail when requested automatically; needs browser export."
   },
   {
    "code": "SD",
@@ -595,5 +605,5 @@
    "note": "2025\u201326 and 2026\u201327 registration years."
   }
  ],
- "total": 198795
+ "total": 205988
 }

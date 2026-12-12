@@ -13,6 +13,7 @@ INFO = {
  "KS": ("complete", "Kansas Secretary of State lobbyist directory", "2026 directory with registration and client termination dates."),
  "LA": ("partial", "Louisiana Board of Ethics current lobbyist list", "Current registrations only: representations that ended earlier in 2026 may be missing."),
  "MN": ("partial", "Minnesota Campaign Finance Board active-lobbyist download", "Active registrations only: lobbyists and associations terminated earlier in 2026 are missing."),
+ "MD": ("complete", "Maryland State Ethics Commission lobbying registrations export", "Lobbying years Nov 2025–Oct 2026 and Nov 2026–Oct 2027 (registrations starting by Dec 10, 2026). Registration period start and end dates as filed."),
  "NE": ("complete", "Nebraska Clerk of the Legislature principal list", "2026 registrations with withdrawal dates."),
  "NV": ("complete", "Nevada Legislative Counsel Bureau", "2025–26 interim, 2025 special session and 2027-session registrations filed by Dec 10 (flagged)."),
  "NY": ("partial", "New York COELIG open data", "Feed last updated 2026-10-20; later filings are not yet included. No registration dates in open data."),
@@ -39,6 +40,8 @@ TODO = {
  "OR": "Oregon: site blocks automated download.",
  "UT": "Utah: no direct response; needs browser export.",
  "MT": "Montana: public search returns no usable rows automatically.",
+ "MA": "Massachusetts: public search refuses automated access (403); needs browser export.",
+ "SC": "South Carolina: report pages fail when requested automatically; needs browser export.",
  "KY": "Kentucky: Legislative Ethics Commission lists block automated download; needs browser export. Executive-branch lobbyists are a separate list.",
  "OK": "Oklahoma: 2026 registrations are in the Guardian system; needs browser export.",
 }
