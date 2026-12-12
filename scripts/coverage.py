@@ -22,6 +22,7 @@ INFO = {
  "VT": ("complete", "Vermont Secretary of State 2025–2026 lobbyist book", "Employment start and end dates per employer."),
  "WA": ("complete", "Washington Public Disclosure Commission open data", "Not for commercial use (RCW 42.56.070(8))."),
  "WI": ("complete", "Wisconsin Ethics Commission", "2025–26 session; principal authorized and withdrawn dates."),
+ "WV": ("partial", "West Virginia Ethics Commission lobbyist directory (Dec 11, 2026 spreadsheet) and June–July 2026 employer directories", "2025–2026 cycle. Dates are not published. Pairs that ended between January and June 2026 may be missing."),
  "WY": ("complete", "Wyoming Secretary of State", "2025–26 and 2026–27 registration years."),
 }
 TODO = {
@@ -38,6 +39,8 @@ TODO = {
  "OR": "Oregon: site blocks automated download.",
  "UT": "Utah: no direct response; needs browser export.",
  "MT": "Montana: public search returns no usable rows automatically.",
+ "KY": "Kentucky: Legislative Ethics Commission lists block automated download; needs browser export. Executive-branch lobbyists are a separate list.",
+ "OK": "Oklahoma: 2026 registrations are in the Guardian system; needs browser export.",
 }
 cov = []
 for c, n in S:

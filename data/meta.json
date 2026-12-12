@@ -1,5 +1,5 @@
 {
- "built": "2026-12-11 19:29",
+ "built": "2026-12-11 19:47",
  "window": [
   "2026-01-01",
   "2026-12-10"
@@ -222,6 +222,16 @@
    "firms": 0,
    "bytes": 604765
   },
+  "WV": {
+   "csv": [
+    "WV.csv"
+   ],
+   "rows": 1322,
+   "lobbyists": 468,
+   "clients": 727,
+   "firms": 6,
+   "bytes": 190805
+  },
   "WY": {
    "csv": [
     "WY.csv"
@@ -351,7 +361,7 @@
    "name": "Kentucky",
    "status": "pending",
    "source": "",
-   "note": "Not yet collected."
+   "note": "Kentucky: Legislative Ethics Commission lists block automated download; needs browser export. Executive-branch lobbyists are a separate list."
   },
   {
    "code": "LA",
@@ -484,7 +494,7 @@
    "name": "Oklahoma",
    "status": "pending",
    "source": "",
-   "note": "Not yet collected."
+   "note": "Oklahoma: 2026 registrations are in the Guardian system; needs browser export."
   },
   {
    "code": "OR",
@@ -566,9 +576,9 @@
   {
    "code": "WV",
    "name": "West Virginia",
-   "status": "pending",
-   "source": "",
-   "note": "Not yet collected."
+   "status": "partial",
+   "source": "West Virginia Ethics Commission lobbyist directory (Dec 11, 2026 spreadsheet) and June\u2013July 2026 employer directories",
+   "note": "2025\u20132026 cycle. Dates are not published. Pairs that ended between January and June 2026 may be missing."
   },
   {
    "code": "WI",
@@ -585,5 +595,5 @@
    "note": "2025\u201326 and 2026\u201327 registration years."
   }
  ],
- "total": 197473
+ "total": 198795
 }
