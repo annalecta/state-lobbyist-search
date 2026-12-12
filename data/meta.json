@@ -1,5 +1,5 @@
 {
- "built": "2026-12-11 19:58",
+ "built": "2026-12-11 20:41",
  "window": [
   "2026-01-01",
   "2026-12-10"
@@ -38,6 +38,16 @@
    "firms": 0,
    "bytes": 49013
   },
+  "AR": {
+   "csv": [
+    "AR.csv"
+   ],
+   "rows": 3453,
+   "lobbyists": 391,
+   "clients": 1121,
+   "firms": 74,
+   "bytes": 1120468
+  },
   "CA": {
    "csv": [
     "CA-part1.csv",
@@ -58,6 +68,16 @@
    "clients": 2468,
    "firms": 257,
    "bytes": 2589385
+  },
+  "DE": {
+   "csv": [
+    "DE.csv"
+   ],
+   "rows": 1621,
+   "lobbyists": 452,
+   "clients": 713,
+   "firms": 118,
+   "bytes": 417937
   },
   "FL": {
    "csv": [
@@ -89,6 +109,16 @@
    "clients": 1240,
    "firms": 0,
    "bytes": 1004077
+  },
+  "ID": {
+   "csv": [
+    "ID.csv"
+   ],
+   "rows": 1919,
+   "lobbyists": 439,
+   "clients": 751,
+   "firms": 0,
+   "bytes": 401222
   },
   "IN": {
    "csv": [
@@ -130,6 +160,16 @@
    "firms": 236,
    "bytes": 3286574
   },
+  "ME": {
+   "csv": [
+    "ME.csv"
+   ],
+   "rows": 923,
+   "lobbyists": 296,
+   "clients": 401,
+   "firms": 108,
+   "bytes": 365154
+  },
   "MN": {
    "csv": [
     "MN.csv"
@@ -140,15 +180,25 @@
    "firms": 0,
    "bytes": 945166
   },
+  "MS": {
+   "csv": [
+    "MS.csv"
+   ],
+   "rows": 1530,
+   "lobbyists": 453,
+   "clients": 873,
+   "firms": 0,
+   "bytes": 1466421
+  },
   "NC": {
    "csv": [
     "NC.csv"
    ],
-   "rows": 4559,
-   "lobbyists": 778,
-   "clients": 2449,
+   "rows": 3751,
+   "lobbyists": 777,
+   "clients": 1623,
    "firms": 0,
-   "bytes": 530075
+   "bytes": 421671
   },
   "NE": {
    "csv": [
@@ -182,6 +232,36 @@
    "firms": 365,
    "bytes": 12588194
   },
+  "OK": {
+   "csv": [
+    "OK.csv"
+   ],
+   "rows": 2566,
+   "lobbyists": 806,
+   "clients": 1249,
+   "firms": 0,
+   "bytes": 500301
+  },
+  "RI": {
+   "csv": [
+    "RI.csv"
+   ],
+   "rows": 2329,
+   "lobbyists": 595,
+   "clients": 631,
+   "firms": 49,
+   "bytes": 456405
+  },
+  "SD": {
+   "csv": [
+    "SD.csv"
+   ],
+   "rows": 1351,
+   "lobbyists": 842,
+   "clients": 537,
+   "firms": 0,
+   "bytes": 153402
+  },
   "TN": {
    "csv": [
     "TN.csv"
@@ -201,6 +281,16 @@
    "clients": 3939,
    "firms": 0,
    "bytes": 1709324
+  },
+  "UT": {
+   "csv": [
+    "UT.csv"
+   ],
+   "rows": 3555,
+   "lobbyists": 858,
+   "clients": 1876,
+   "firms": 386,
+   "bytes": 467056
   },
   "VT": {
    "csv": [
@@ -278,9 +368,9 @@
   {
    "code": "AR",
    "name": "Arkansas",
-   "status": "pending",
-   "source": "",
-   "note": "Not yet collected."
+   "status": "complete",
+   "source": "Arkansas Secretary of State Financial Disclosure lobbyist and client search",
+   "note": "2026 lobbying year. Client affiliation start and end dates; firm clients are listed under each of the firm's lobbyists."
   },
   {
    "code": "CA",
@@ -306,9 +396,9 @@
   {
    "code": "DE",
    "name": "Delaware",
-   "status": "pending",
-   "source": "",
-   "note": "Not yet collected."
+   "status": "complete",
+   "source": "Delaware Public Integrity Commission, Public Integrity Reporting System API",
+   "note": "Lobbyist\u2013employer links active at any time from Jan 1 to Dec 10, 2026, with start and end dates. Delaware registrations do not expire annually."
   },
   {
    "code": "FL",
@@ -329,14 +419,14 @@
    "name": "Hawaii",
    "status": "pending",
    "source": "",
-   "note": "Not yet collected."
+   "note": "Hawaii: registrations are in the Ethics Commission's Salesforce portal; needs browser export."
   },
   {
    "code": "ID",
    "name": "Idaho",
-   "status": "pending",
-   "source": "",
-   "note": "Not yet collected."
+   "status": "complete",
+   "source": "Idaho Secretary of State Sunshine lobbyist data",
+   "note": "2026 lobbying year. Lobbyist registration date and employer termination dates as filed. Idaho does not record lobbying firms."
   },
   {
    "code": "IL",
@@ -383,9 +473,9 @@
   {
    "code": "ME",
    "name": "Maine",
-   "status": "pending",
-   "source": "",
-   "note": "Not yet collected."
+   "status": "partial",
+   "source": "Maine Ethics Commission lobbying disclosure site (mainelobbying.com)",
+   "note": "Lobbying years Dec 2025\u2013Nov 2026 and Dec 2026\u2013Nov 2027 (registrations filed by Dec 10). Principal lobbyists and lobbyist associates. Registration and termination dates are not shown publicly, and it is not stated whether terminated registrations stay listed."
   },
   {
    "code": "MD",
@@ -418,9 +508,9 @@
   {
    "code": "MS",
    "name": "Mississippi",
-   "status": "pending",
-   "source": "",
-   "note": "Not yet collected."
+   "status": "partial",
+   "source": "Mississippi Secretary of State lobbying portal, Lobbyist Directory Search",
+   "note": "2026 registrations with filing dates. Terminations are filed as separate reports and are not included."
   },
   {
    "code": "MO",
@@ -455,7 +545,7 @@
    "name": "New Hampshire",
    "status": "pending",
    "source": "",
-   "note": "Not yet collected."
+   "note": "New Hampshire: the Secretary of State site blocks automated access; needs browser export."
   },
   {
    "code": "NJ",
@@ -483,7 +573,7 @@
    "name": "North Carolina",
    "status": "complete",
    "source": "NC Secretary of State lobbyist directories",
-   "note": "Union of eight 2026 directories; dates not published."
+   "note": "Union of eight 2026 directories (Jan 31 \u2013 Nov 23); dates not published. Rebuilt Dec 11 to remove page-footer text that had been read as part of client names."
   },
   {
    "code": "ND",
@@ -502,9 +592,9 @@
   {
    "code": "OK",
    "name": "Oklahoma",
-   "status": "pending",
-   "source": "",
-   "note": "Oklahoma: 2026 registrations are in the Guardian system; needs browser export."
+   "status": "partial",
+   "source": "Oklahoma Ethics Commission Guardian system",
+   "note": "Lobbyist\u2013principal links for lobbyists active in 2026 (active, or terminated/non-renewed with 2026 filings). Principal-level start and end dates are not published; termination dates are the lobbyist's."
   },
   {
    "code": "OR",
@@ -518,14 +608,14 @@
    "name": "Pennsylvania",
    "status": "pending",
    "source": "",
-   "note": "Not yet collected."
+   "note": "Pennsylvania: the lobbying disclosure site blocks automated access; needs browser export."
   },
   {
    "code": "RI",
    "name": "Rhode Island",
-   "status": "pending",
-   "source": "",
-   "note": "Not yet collected."
+   "status": "partial",
+   "source": "Rhode Island Department of State Lobby Tracker",
+   "note": "2026 session lobbyist \u2192 firm \u2192 entity links. Dates are not published. One lobbyist (William J. Murphy) could not be loaded because the state site returned an error."
   },
   {
    "code": "SC",
@@ -537,9 +627,9 @@
   {
    "code": "SD",
    "name": "South Dakota",
-   "status": "pending",
-   "source": "",
-   "note": "Not yet collected."
+   "status": "complete",
+   "source": "South Dakota Secretary of State lobbyist search (2026 export)",
+   "note": "2026 private lobbyists (including withdrawn and pending authorizations) and public employee lobbyists for state agencies and tribes. Dates are not published."
   },
   {
    "code": "TN",
@@ -558,9 +648,9 @@
   {
    "code": "UT",
    "name": "Utah",
-   "status": "pending",
-   "source": "",
-   "note": "Utah: no direct response; needs browser export."
+   "status": "complete",
+   "source": "Utah Lieutenant Governor, Lobbyist lookup by Principal Organization",
+   "note": "Lobbyist\u2013principal links active at any time from Jan 1 to Dec 10, 2026, with begin and end dates. Firm = the lobbyist's business organization."
   },
   {
    "code": "VT",
@@ -574,7 +664,7 @@
    "name": "Virginia",
    "status": "pending",
    "source": "",
-   "note": "Not yet collected."
+   "note": "Virginia: the Ethics Council's public search sits behind a CAPTCHA; needs a person to open it."
   },
   {
    "code": "WA",
@@ -605,5 +695,5 @@
    "note": "2025\u201326 and 2026\u201327 registration years."
   }
  ],
- "total": 205988
+ "total": 224427
 }

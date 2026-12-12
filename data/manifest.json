@@ -3,6 +3,10 @@
   "rows": 601,
   "ids_sha256": "1db3fd702dbd2384d8d57013d1d0fd1c00b2de9d73325fd399def66c7cdaad65"
  },
+ "AR": {
+  "rows": 3453,
+  "ids_sha256": "0649fc9d91efdce1e307714c89e4182faeec5757478e0e7a14154fe6e9583c02"
+ },
  "CA": {
   "rows": 29031,
   "ids_sha256": "0da3777ed4d9bebf9704a6cf0b42896de7b26548801ff78814e8d17f751c2f96"
@@ -10,6 +14,10 @@
  "CO": {
   "rows": 11150,
   "ids_sha256": "a2b32fc6a8f731e883697af06a4499725505906c4b3d94deb087382d08619d40"
+ },
+ "DE": {
+  "rows": 1621,
+  "ids_sha256": "68cc206608a73f8ec063640f3bb02260f2f1ee5afdc0de8f577a03f1462200f6"
  },
  "FL": {
   "rows": 30148,
@@ -22,6 +30,10 @@
  "IA": {
   "rows": 5602,
   "ids_sha256": "055b7afaa4102e5531ac7e8a5f85cd8ad5fe85792698cb4283f8205d3b445f85"
+ },
+ "ID": {
+  "rows": 1919,
+  "ids_sha256": "7fe130b4db54e56abb7820d17fcd84aa8addf20a46ddeffe2dc9e36d4bec9233"
  },
  "IN": {
   "rows": 4089,
@@ -39,13 +51,21 @@
   "rows": 7193,
   "ids_sha256": "9d75069a60add7571ecffff4544409ddf450826ad8d867972f16613a30e7c31d"
  },
+ "ME": {
+  "rows": 923,
+  "ids_sha256": "a6bf5a9ce1b6d07cf82d781fb062b037b668ba49738d5e3903e4272f76bb2dfb"
+ },
  "MN": {
   "rows": 5438,
   "ids_sha256": "d5a1bd7cc089a0f2363dae9c310506d7d4946ea45c6b92bc8ca465b034b05520"
  },
+ "MS": {
+  "rows": 1530,
+  "ids_sha256": "fcfd9e1a831af673945acb322af47c7dd23f68a95fbdb714bcfe19e903fe9737"
+ },
  "NC": {
-  "rows": 4559,
-  "ids_sha256": "753bf77a2f49b16a5a422f3a978054854dc14b7193a68f88624fc2378d3bd8db"
+  "rows": 3751,
+  "ids_sha256": "3a84f6066dfc4220e645f575dd14286e80632afec7802df58cad28c0c20cc9cb"
  },
  "NE": {
   "rows": 1074,
@@ -59,6 +79,18 @@
   "rows": 68949,
   "ids_sha256": "b3c27ac81cfe8f0961d7b57b4883f9770cb52519555159e40c0b2419dd40c757"
  },
+ "OK": {
+  "rows": 2566,
+  "ids_sha256": "55b4721abe4b08dbb2e6ab054329e6bf992a5ec48077538ff43e0be662bf9df9"
+ },
+ "RI": {
+  "rows": 2329,
+  "ids_sha256": "c5812a0d129207770811e151fede26936bf15b27aacc4d577106c1ed4a9f7ad0"
+ },
+ "SD": {
+  "rows": 1351,
+  "ids_sha256": "9f659529295d516be28093e7732c6e73835492042d7003bffcb2d002cad63e94"
+ },
  "TN": {
   "rows": 3186,
   "ids_sha256": "c4e40acf367434d89eb641d108c672e55aba1173315366ceced688c3548eeaa5"
@@ -66,6 +98,10 @@
  "TX": {
   "rows": 9179,
   "ids_sha256": "057bd16c3054e0985d9a34c672908cb9557f124640dc53c0b0f1c4fed07bf46f"
+ },
+ "UT": {
+  "rows": 3555,
+  "ids_sha256": "8d7e012c6c0e139d18e4dcde0e3c808e24e54e40ae6870ef545cf57ec74ae7ac"
  },
  "VT": {
   "rows": 1688,
