@@ -8,8 +8,8 @@
   "ids_sha256": "0649fc9d91efdce1e307714c89e4182faeec5757478e0e7a14154fe6e9583c02"
  },
  "CA": {
-  "rows": 29031,
-  "ids_sha256": "0da3777ed4d9bebf9704a6cf0b42896de7b26548801ff78814e8d17f751c2f96"
+  "rows": 38835,
+  "ids_sha256": "5eb0e0dfd4d76036cc8832509374d0a2ad9f02982f692cae9dbafdfdcbadf2e5"
  },
  "CO": {
   "rows": 11150,
@@ -84,8 +84,8 @@
   "ids_sha256": "55b4721abe4b08dbb2e6ab054329e6bf992a5ec48077538ff43e0be662bf9df9"
  },
  "RI": {
-  "rows": 2329,
-  "ids_sha256": "c5812a0d129207770811e151fede26936bf15b27aacc4d577106c1ed4a9f7ad0"
+  "rows": 2330,
+  "ids_sha256": "615b722d7db58fb614cd6c34ff99ad54e9ba859674f0688ead5c54e2892f4a25"
  },
  "SD": {
   "rows": 1351,

@@ -1,0 +1,66 @@
+{
+ "AR": {
+  "rows": 462,
+  "ids_sha256": "5f8121c2bc00d839dc4dd53edd6b3b8fcac27830a1df0e15617e785ddd534235"
+ },
+ "CA": {
+  "rows": 27341,
+  "ids_sha256": "5baf09da8d3c77326413361a787987ac3ff30e9b0a573ccb0aec74d4b75e2c33"
+ },
+ "CO": {
+  "rows": 17259,
+  "ids_sha256": "324c00b721094506ec948e53c1cf6bc92465b7fae5a519eae0bc98dc0559289e"
+ },
+ "DE": {
+  "rows": 1616,
+  "ids_sha256": "d4d3a34439fa74107a08840e9faaaa91d2977732d4e4695847da1d7fe803dbd8"
+ },
+ "FL": {
+  "rows": 31764,
+  "ids_sha256": "2caf6293b95acf322003469ebae9d4c316e7830efaac55f29a19440de8052db2"
+ },
+ "GA": {
+  "rows": 5655,
+  "ids_sha256": "92f77c759bedaac5bccf2236886e39e476a140bf9ee73c275f4e6c1bc8ebf58c"
+ },
+ "IA": {
+  "rows": 3221,
+  "ids_sha256": "2529748b75dacebfb526605e82efdb67660963c723213de71e6df57fd9fdadc8"
+ },
+ "ID": {
+  "rows": 2018,
+  "ids_sha256": "4d9dd4a2dfb47c7c5e6deb4dec52d1de00a29e56f164eed0135f115bd235d9ee"
+ },
+ "MD": {
+  "rows": 7694,
+  "ids_sha256": "9e988658697af46eaa09c5632f0c892444057c40b3b13f5a4d8ae2a36f0ee032"
+ },
+ "ME": {
+  "rows": 1378,
+  "ids_sha256": "ebebb6811ab8163cc14ab8489910b6ee1bb5a1d05587dcd63097d8f5c9572e3a"
+ },
+ "NY": {
+  "rows": 5567,
+  "ids_sha256": "27e193bd38f6e42b1f0adb188f741d54e7d9ed7706aa3385443038e4aa48b1f2"
+ },
+ "OK": {
+  "rows": 5451,
+  "ids_sha256": "e4170df59ec42307a922147233b988c4477638305b0bf323933fb9e3a6e5e56e"
+ },
+ "RI": {
+  "rows": 1020,
+  "ids_sha256": "2d7bd2e3593212fa01531793d9f97535a6aaf4ede319fbff479ca3e532dcdb5c"
+ },
+ "TX": {
+  "rows": 19184,
+  "ids_sha256": "cf669348c0c2a139df294029e01754d644caac3c26eb971aac5cdf466473c0b0"
+ },
+ "WA": {
+  "rows": 31986,
+  "ids_sha256": "095da0ef67fc6d4859b133d5bbe50e3e00edcef3903b963d67d68c47cd71c1bc"
+ },
+ "WI": {
+  "rows": 909,
+  "ids_sha256": "7e3eeaf61053eead1ac3436d1f4180abdd9f99216c78a45267162829f37846e8"
+ }
+}

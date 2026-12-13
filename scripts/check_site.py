@@ -11,6 +11,9 @@ Checks
  5. Every state that has data has a coverage entry, and all 50 states are listed.
  6. Search spot checks: for a sample of records, the lobbyist, client and firm words find the record
     using the same normalization the page uses.
+ 7. Spending: every line of the spending CSV (data/download/US_State_Lobbying_Spending_2026.csv.zip) is in exactly one
+    spending shard, field for field; per-state counts, sums and download CSVs agree; every linked record ID is a
+    registration record of the same state; and every line's period overlaps 2026.
 Exits non-zero on any failure.
 """
 import csv, io, json, os, random, re, sys, unicodedata, zipfile, collections
@@ -73,7 +76,50 @@ for r in sample:
     for k in ("Lobbyist name", "Client / organization", "Firm name"):
         toks = norm(r[k]).split()
         if toks and not all(t in hay for t in toks): fail(f"search would miss {r['Record ID']} by {k}")
+# ---------- spending ----------
+sp_src = os.path.join(ROOT, "data/download/US_State_Lobbying_Spending_2026.csv.zip")
+if "spending" in meta:
+    z2 = zipfile.ZipFile(sp_src); g = io.TextIOWrapper(z2.open(z2.namelist()[0]), encoding="utf-8", newline="")
+    spm = {}
+    for r in csv.DictReader(g):
+        if r["Spending ID"] in spm: fail(f"duplicate spending ID {r['Spending ID']}")
+        spm[r["Spending ID"]] = r
+    sf = meta["spending"]["fields"]; sseen = {}
+    sby = collections.Counter(r["State"] for r in spm.values())
+    for st, info in sorted(meta["spending"]["states"].items()):
+        sh = json.load(open(os.path.join(ROOT, f"data/sp/{st}.json"), encoding="utf-8")); d = sh["dict"]; n = 0; comp = 0.0
+        for rec in sh["rows"]:
+            row = {k: (d[str(i)][rec[i]] if str(i) in d else rec[i]) for i, k in enumerate(sf)}
+            sid = row["Spending ID"]; n += 1
+            if sid in sseen: fail(f"{sid} in two spending shards")
+            sseen[sid] = st
+            m = spm.get(sid)
+            if m is None: fail(f"{sid} in spending shard {st} but not in the spending CSV"); continue
+            if m["State"] != st: fail(f"{sid} state {m['State']} but in shard {st}")
+            for k in sf:
+                if (m.get(k) or "") != row[k]: fail(f"{sid} field '{k}' differs"); break
+            for k in ("Compensation", "Expenditures", "Total"):
+                if row[k] and not re.fullmatch(r"-?\d+(\.\d+)?", row[k]): fail(f"{sid} {k} is not a number: {row[k]!r}")
+            if row["Compensation"]: comp += float(row["Compensation"])
+            for rid in filter(None, row["Linked record IDs"].split(";")):
+                if rid not in master: fail(f"{sid} links to {rid}, which is not a registration record")
+                elif master[rid]["State"] != st: fail(f"{sid} links to {rid} in another state")
+            ps, pe = row["Period start"], row["Period end"]
+            if ps and not (ps <= "2026-12-10" and (pe >= "2026-01-01" or "mistyped" in row["Notes"])): fail(f"{sid} period {ps}..{pe} is outside 2026")
+            if not ps and "2026" not in row["Period"]: fail(f"{sid} has no 2026 period")
+        if n != info["rows"]: fail(f"spending {st}: meta says {info['rows']}, shard has {n}")
+        if n != sby[st]: fail(f"spending {st}: CSV has {sby[st]}, shard has {n}")
+        if abs(comp - info["compensation"]) > 0.05: fail(f"spending {st}: compensation sum {comp:.2f} vs meta {info['compensation']}")
+        ids = set()
+        for part in info["csv"]:
+            p = os.path.join(ROOT, "data/spcsv", part)
+            if os.path.getsize(p) > 25 * 1024 * 1024: fail(f"{part} is over 25 MiB")
+            with open(p, encoding="utf-8", newline="") as h: ids |= {r["Spending ID"] for r in csv.DictReader(h)}
+        if ids != {k for k, s in sseen.items() if s == st}: fail(f"spending {st}: download CSV IDs differ from shard")
+    if set(spm) - set(sseen): fail(f"{len(set(spm) - set(sseen))} spending lines missing from the site")
+    if meta["spending"]["total"] != len(spm): fail("spending total in meta differs from the CSV")
+    print(f"Checked {len(spm):,} spending lines against {len(sseen):,} site lines in {len(meta['spending']['states'])} states.")
 print(f"Checked {len(master):,} master records against {len(seen):,} site records in {len(meta['states'])} states; 500 search spot checks.")
 if fails:
     print(f"{len(fails)} problem(s) found."); sys.exit(1)
-print("PASS: every record is in the site, field for field, and findable by name, client and firm.")
+print("PASS: every record and spending line is in the site, field for field, and records are findable by name, client and firm.")

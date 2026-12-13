@@ -2,7 +2,7 @@
 
 A searchable database of lobbyists registered in US states at any point from **January 1 to December 10, 2026**, with the official source for every field. It is a static website, so it needs no server or database and runs free on GitHub Pages.
 
-**Current build:** 225,429 records from 31 states (21 complete, 10 partial with the gap stated). The other 19 states are listed on the Coverage tab with the reason they are not yet included.
+**Current build:** 235,234 records from 31 states, plus 162,525 lobbying spending report lines (compensation and expenditures) from 16 states (21 complete, 10 partial with the gap stated). The other 19 states are listed on the Coverage tab with the reason they are not yet included.
 
 ## What you can do
 
@@ -12,6 +12,7 @@ A searchable database of lobbyists registered in US states at any point from **J
 - Open any record to see all fields, each with a link to the state page or file it came from.
 - Download the current results as CSV, or copy a link that reopens the same search.
 - Download the full database (Excel or zipped CSV) or one CSV per state.
+- Search the **Spending** tab: lobbying compensation and expenditures that states publish, per report line, with totals, grouping by client, lobbyist, firm or state, and a link to each report. Open a registration record to see the spending reported for it.
 
 ## Put it on GitHub Pages
 
@@ -37,7 +38,8 @@ The repository is about 210 MB; no single file is over 50 MB, so it is within Gi
 3. per-state counts in `data/meta.json`, the data files and the master file agree;
 4. each per-state download CSV holds the same records;
 5. all 50 states appear on the Coverage tab, and every state with data has an entry;
-6. 500 sampled records can be found by their lobbyist, client and firm words.
+6. 500 sampled records can be found by their lobbyist, client and firm words;
+7. every spending line in the spending file is in exactly one spending data file, field for field, its amounts are numbers, its period overlaps 2026, its per-state sums and download CSVs agree, and every registration record it links to exists in the same state.
 
 The page also counts the records it loaded and shows a warning if the number differs from the build total.
 
@@ -45,8 +47,8 @@ The page also counts the records it loaded and shows a warning if the number dif
 
 ```
 python3 scripts/coverage.py coverage.json                # edit the state notes in this script first
-python3 scripts/build_site.py MASTER.csv coverage.json .  # rebuilds data/meta.json, data/s/, data/csv/
-python3 scripts/check_site.py MASTER.csv                  # must print PASS
+python3 scripts/build_site.py MASTER.csv coverage.json . SPENDING.csv  # rebuilds data/meta.json, data/s/, data/csv/, data/sp/, data/spcsv/
+python3 scripts/check_site.py                                         # must print PASS
 ```
 Then replace the files in `data/download/` and push.
 
@@ -58,12 +60,13 @@ Then replace the files in `data/download/` and push.
 | `data/meta.json` | Build date, totals, per-state counts, 50-state coverage table |
 | `data/s/XX.json` | One compact data file per state (repeated values stored once) |
 | `data/csv/XX.csv` | Full 24-column CSV per state |
-| `data/download/` | Full database as Excel and zipped CSV |
+| `data/sp/XX.json`, `data/spcsv/XX.csv` | Spending report lines per state (data file and CSV) |
+| `data/download/` | Full database and spending file, each as Excel and zipped CSV |
 | `scripts/` | Build, coverage and completeness-check scripts |
 
 ## Reading the data
 
-Each record is one lobbyist–client registration in one state. Dates are as filed; a blank date means the state does not publish it (the record's *Date confidence* says so). Names are kept as filed. States register on different cycles (calendar year, session, fiscal year), and the Coverage tab gives each state's source and known gaps.
+Each record is one lobbyist–client registration in one state. Each spending line is one line of one compensation or expenditure report as filed; ranges and rates are kept as filed and are not added to totals, and where both a firm and its client report the same payment (California, for example) it appears on both reports. Dates are as filed; a blank date means the state does not publish it (the record's *Date confidence* says so). Names are kept as filed. States register on different cycles (calendar year, session, fiscal year), and the Coverage tab gives each state's source and known gaps.
 
 ## Terms
 

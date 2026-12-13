@@ -4,7 +4,7 @@ S = [("AL","Alabama"),("AK","Alaska"),("AZ","Arizona"),("AR","Arkansas"),("CA","
 # status: complete = all registrations in the window from the official source; partial = known gap (stated)
 INFO = {
  "AL": ("partial", "Alabama Ethics Commission 2026 Registered Lobbyist List (Excel and PDF with principals)", "Lobbyist–principal pairs from the state's list. Registration dates are not published, and lobbyists terminated earlier in 2026 may not appear."),
- "CA": ("complete", "CAL-ACCESS raw export (Secretary of State)", "2025–26 session. Includes subcontracted clients (Form 601 Part 2B)."),
+ "CA": ("complete", "CAL-ACCESS raw export (Secretary of State)", "2025–26 session. Includes subcontracted clients (Form 601 Part 2B). The raw export is missing the registration filings of about 120 firms and 300 employers (including some large Sacramento firms); 9,804 lobbyist–client records for them were added from their 2026 Form 625/635 reports and their lobbyists' 2026 Form 615 reports. Those records have no registration date, because the filing that holds it is missing from the export."),
  "CO": ("complete", "Colorado Secretary of State open data", "Fiscal years 2025–26 and 2026–27. Registration date = client start date."),
  "FL": ("complete", "Florida Lobbyist Registration Office / Commission on Ethics", "Legislative and executive 2026 registrations."),
  "GA": ("complete", "Georgia Ethics Commission PeachFile", "2026 registrations with client registered and terminated dates. 2027 registrations excluded."),
@@ -56,11 +56,43 @@ TODO = {
  "SC": "South Carolina: report pages fail when requested automatically; needs browser export.",
  "KY": "Kentucky: Legislative Ethics Commission lists block automated download; needs browser export. Executive-branch lobbyists are a separate list.",
 }
+# Spending (compensation and expenditures) by state: (what the state publishes and what is included, gaps)
+SPEND = {
+ "AR": ("Arkansas Secretary of State Financial Disclosure, lobbyist activity reports", "Expenditures per transaction from 2026 monthly (General Assembly) and quarterly lobbyist reports, per client. Arkansas does not require lobbyists to report compensation."),
+ "CA": ("CAL-ACCESS raw export (Secretary of State)", "Form 625 payments each lobbying firm received from each client; Form 635 and 645 quarterly totals for lobbyist employers. The same money can appear on both a firm's 625 and the client's 635, so filter by filer role before adding. 162 reports received in 2026 whose stated period is outside 2026 (late filings for past years or mistyped years) are left out."),
+ "CO": ("Colorado Secretary of State open data", "Monthly income each professional lobbyist reports from each client, monthly lobbyist expenditures, and state agency lobbyist funds."),
+ "DE": ("Delaware Public Integrity Commission (PIRS)", "Lobbyist quarterly expense totals per employer for 2026, for lobbyists registered in 2026 (the state's employer list also names past lobbyists; those with no 2026 registration and no 2026 spending are left out). Delaware does not require compensation to be reported."),
+ "FL": ("Florida Lobbyist Registration Office compensation reports", "Quarterly compensation per firm and principal, legislative and executive branch, Q1–Q3 2026 plus Q4 reports already filed (Q4 is due Feb 2027). Amounts under $50,000 are filed as ranges and kept as filed."),
+ "GA": ("Georgia Ethics Commission PeachFile", "Itemized lobbyist expenditures on public officers in 2026. Georgia does not require compensation to be reported."),
+ "IA": ("Iowa Legislature lobbyist client reports", "Amount each client reports paying each lobbyist for July 2025 – June 2026 (filed by July 31, 2026). The July 2026 – June 2027 reports are not due until 2027."),
+ "ID": ("Idaho Secretary of State Sunshine", "2026 lobbyist expenditures by category and client. Idaho does not require compensation to be reported."),
+ "MD": ("Maryland State Ethics Commission activity reports", "Compensation and expenses per lobbyist and employer for the reports covering Nov 2025 – Apr 2026 and May – Oct 2026."),
+ "ME": ("Maine Ethics Commission lobbying disclosure", "Monthly compensation and expenditures each lobbyist reports per client in 2026."),
+ "NY": ("New York COELIG open data (client semi-annual reports)", "Compensation and expenses each client reports paying each lobbyist, January–June 2026. Jul–Dec reports are due Jan 2027. The bi-monthly lobbyist report feed did not respond and is not yet included."),
+ "OK": ("Oklahoma Ethics Commission Guardian bulk download", "2026 lobbyist expenditures (gifts, meals, events) per lobbyist, with the client where given. The state file was last refreshed Oct 7, 2026. Oklahoma does not require compensation to be reported."),
+ "RI": ("Rhode Island Lobby Tracker", "Agreed compensation rate on each 2026 lobbyist–client relationship, as text (not an amount paid)."),
+ "TX": ("Texas Ethics Commission", "Compensation range per lobbyist and client from 2026 registrations, plus monthly activity report totals per lobbyist. Ranges are kept as filed."),
+ "WA": ("Washington PDC open data (L2 monthly reports)", "Monthly compensation and expenses each lobbyist reports per employer, January–October 2026 and the November reports filed so far. Not for commercial use (RCW 42.56.070(8))."),
+ "WI": ("Wisconsin Ethics Commission Eye on Lobbying", "Half-year lobbying expenditure totals each principal reports (includes compensation; not split by lobbyist)."),
+}
+SPEND_TODO = {
+ "AL": "Quarterly lobbyist reports are filed as individual PDF forms; not yet added.",
+ "IN": "Lobby Registration Commission activity reports; not yet added.",
+ "KS": "Secretary of State lobbyist expenditure reports; not yet added.",
+ "LA": "Board of Ethics lobbyist expenditure reports; not yet added.",
+ "MN": "Principal reports for 2026 are not due until March 2027; lobbyist disbursement reports not yet added.",
+ "MS": "Lobbyist and client reports are published as PDFs; not yet added.",
+ "NC": "Lobbyist and principal expense reports; not yet added.",
+ "NE": "Not yet added.", "NV": "Not yet added.", "SD": "Not yet added.", "TN": "Employer disclosure reports (compensation in ranges); not yet added.",
+ "UT": "Lobbyist expenditure reports; not yet added.", "VT": "Compensation and expenditure reports; not yet added.", "WV": "Not yet added.", "WY": "Not yet added.",
+}
 cov = []
 for c, n in S:
     if c in INFO:
         st, src, note = INFO[c]
-        cov.append({"code": c, "name": n, "status": st, "source": src, "note": note})
+        e = {"code": c, "name": n, "status": st, "source": src, "note": note}
+        e["spend_source"], e["spend_note"] = SPEND.get(c, ("", SPEND_TODO.get(c, "Not yet added.")))
+        cov.append(e)
     else:
         cov.append({"code": c, "name": n, "status": "pending", "source": "", "note": TODO.get(c, "Not yet collected.")})
 json.dump(cov, open(sys.argv[1], "w"), indent=1)
