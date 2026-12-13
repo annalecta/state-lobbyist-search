@@ -76,6 +76,7 @@ SPEND = {
  "WI": ("Wisconsin Ethics Commission Eye on Lobbying", "Half-year lobbying expenditure totals each principal reports (includes compensation; not split by lobbyist)."),
  "KY": ("Kentucky Legislative Ethics Commission compensation and employer statement reports", "Compensation each legislative agent reported per employer per period, and each employer's statement totals, January–August 2026 (Sep–Dec is reported in January 2027). The employer totals include the agents' compensation, so filter by filer type before adding."),
  "OR": ("Oregon Government Ethics Commission EFS expenditure exports", "Quarterly expenditure totals for Q1–Q3 2026 reported by each client/employer (which include amounts paid to lobbyists) and by each lobbyist. Q4 is due January 2027."),
+ "NE": ("Nebraska Clerk of the Legislature quarterly reports of principals and lobbyists", "April–June 2026 quarterly reports by principal, with each lobbyist's compensation received and each principal's lobbyist compensation paid and other expenditures. The Clerk publishes only the current quarter's file, which was April–June 2026 (printed Aug 13, 2026) when collected; the principal and lobbyist rows can describe the same payments."),
  "OH": ("Ohio JLEC expenditure searches (CSV exports)", "Itemized and non-itemized agent expenditures (gifts, meals, events) on 2026 activity reports, all branches. Ohio does not require compensation to be reported; the Sep–Dec 2026 reports are due January 2027."),
  "PA": ("Pennsylvania Department of State quarterly expense reports (Expenses export)", "Total lobbying cost on each 2026 quarterly expense report (Q1–Q3; Q4 is due Jan 2027), mainly by principals, with the direct, indirect and gift parts as filed. Compensation is not reported separately; it is part of direct communication costs."),
  "IN": ("Indiana Lobby Registration Commission activity reports", "Compensation and expenditures from each compensated lobbyist's activity report per client and each employer's activity report, for the first (Nov 2025 – Apr 2026) and second (May – Oct 2026) periods of registration year 2026; latest version of each report. An employer's report and its lobbyists' reports can cover the same payments."),
@@ -89,9 +90,10 @@ SPEND_TODO = {
  "MN": "Principal reports for 2026 are due March 2027. The 2026 lobbyist disbursement reports are available only through the Campaign Finance Board's report viewer, which could not be used here.",
  "MS": "Lobbyist and client reports are published as PDFs; not yet added.",
  "NC": "2026 expense reports are individual filings on each lobbyist's and principal's page; the state's compilation for 2026 is published after the year ends (the 2025 compilation is the latest).",
- "NE": "Not yet added.", "NV": "Not yet added.",
+ "NV": "Nevada lobbyists report expenditures only for months the Legislature is in session. There was no session in 2026 (the 2025 special session was in November 2025), so there are no 2026 reports.",
  "TN": "Employer disclosure reports (compensation in ranges); the state's search site was down for maintenance when this was collected.",
- "VT": "Not yet added.", "WV": "Not yet added.",
+ "VT": "The Secretary of State's compensation and expenditure search is an interactive app that could not be read automatically; not yet added.",
+ "WV": "Lobbyist activity reports are published as individual documents; not yet added.",
  "WY": "The state's lobbyist data download contains no expenditure data.",
 }
 cov = []

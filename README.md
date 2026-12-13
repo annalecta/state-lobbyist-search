@@ -2,7 +2,7 @@
 
 A searchable database of lobbyists registered in US states at any point from **January 1 to December 10, 2026**, with the official source for every field. It is a static website, so it needs no server or database and runs free on GitHub Pages.
 
-**Current build:** 268,477 records from 36 states, plus 209,636 lobbying spending report lines (compensation and expenditures) from 24 states (21 complete, 10 partial with the gap stated). The other 19 states are listed on the Coverage tab with the reason they are not yet included.
+**Current build:** 268,477 records from 36 states, plus 211,320 lobbying spending report lines (compensation and expenditures) from 25 states (21 complete, 10 partial with the gap stated). The other 19 states are listed on the Coverage tab with the reason they are not yet included.
 
 ## What you can do
 

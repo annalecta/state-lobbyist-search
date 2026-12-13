@@ -1,5 +1,5 @@
 {
- "built": "2026-12-13 02:48",
+ "built": "2026-12-13 02:52",
  "window": [
   "2026-01-01",
   "2026-12-10"
@@ -616,8 +616,8 @@
    "status": "complete",
    "source": "Nebraska Clerk of the Legislature principal list",
    "note": "2026 registrations with withdrawal dates.",
-   "spend_source": "",
-   "spend_note": "Not yet added."
+   "spend_source": "Nebraska Clerk of the Legislature quarterly reports of principals and lobbyists",
+   "spend_note": "April\u2013June 2026 quarterly reports by principal, with each lobbyist's compensation received and each principal's lobbyist compensation paid and other expenditures. The Clerk publishes only the current quarter's file, which was April\u2013June 2026 (printed Aug 13, 2026) when collected; the principal and lobbyist rows can describe the same payments."
   },
   {
    "code": "NV",
@@ -626,7 +626,7 @@
    "source": "Nevada Legislative Counsel Bureau",
    "note": "2025\u201326 interim, 2025 special session and 2027-session registrations filed by Dec 10 (flagged).",
    "spend_source": "",
-   "spend_note": "Not yet added."
+   "spend_note": "Nevada lobbyists report expenditures only for months the Legislature is in session. There was no session in 2026 (the 2025 special session was in November 2025), so there are no 2026 reports."
   },
   {
    "code": "NH",
@@ -771,7 +771,7 @@
    "source": "Vermont Secretary of State 2025\u20132026 lobbyist book",
    "note": "Employment start and end dates per employer.",
    "spend_source": "",
-   "spend_note": "Not yet added."
+   "spend_note": "The Secretary of State's compensation and expenditure search is an interactive app that could not be read automatically; not yet added."
   },
   {
    "code": "VA",
@@ -796,7 +796,7 @@
    "source": "West Virginia Ethics Commission lobbyist directory (Dec 11, 2026 spreadsheet) and June\u2013July 2026 employer directories",
    "note": "2025\u20132026 cycle. Dates are not published. Pairs that ended between January and June 2026 may be missing.",
    "spend_source": "",
-   "spend_note": "Not yet added."
+   "spend_note": "Lobbyist activity reports are published as individual documents; not yet added."
   },
   {
    "code": "WI",
@@ -1077,6 +1077,23 @@
     "from": "2026-01-01",
     "to": "2026-12-31"
    },
+   "NE": {
+    "bytes": 341230,
+    "csv": [
+     "NE.csv"
+    ],
+    "rows": 1684,
+    "linked": 1594,
+    "compensation": 12854820.61,
+    "expenditures": 1205996.5,
+    "numeric": 1684,
+    "roles": {
+     "Principal": 673,
+     "Lobbyist": 1011
+    },
+    "from": "2026-04-01",
+    "to": "2026-06-30"
+   },
    "NY": {
     "bytes": 3555182,
     "csv": [
@@ -1111,12 +1128,12 @@
     "to": "2026-12-31"
    },
    "OK": {
-    "bytes": 2655285,
+    "bytes": 2655123,
     "csv": [
      "OK.csv"
     ],
     "rows": 5451,
-    "linked": 5450,
+    "linked": 5444,
     "compensation": 0,
     "expenditures": 377314.64,
     "numeric": 5451,
@@ -1260,6 +1277,6 @@
     "to": "2026-12-31"
    }
   },
-  "total": 209636
+  "total": 211320
  }
 }

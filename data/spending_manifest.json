@@ -51,6 +51,10 @@
   "rows": 1378,
   "ids_sha256": "ebebb6811ab8163cc14ab8489910b6ee1bb5a1d05587dcd63097d8f5c9572e3a"
  },
+ "NE": {
+  "rows": 1684,
+  "ids_sha256": "bcc858e4847bb1ea49ca2a89a0ce76d2da120f056712d7551999de0d5f7c7fe3"
+ },
  "NY": {
   "rows": 5567,
   "ids_sha256": "27e193bd38f6e42b1f0adb188f741d54e7d9ed7706aa3385443038e4aa48b1f2"
