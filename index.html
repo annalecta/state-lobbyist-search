@@ -74,7 +74,7 @@
       <label class="sponly" hidden><span class="lbl">Period from</span><input id="spfrom" type="date" title="Report period ends on or after this date"></label>
       <label class="sponly" hidden><span class="lbl">to</span><input id="spto" type="date" title="Report period starts on or before this date"></label>
       <label class="sponly" hidden><span class="lbl">Amounts</span><select id="spamt">
-        <option value="">All reports</option><option value="num">With a dollar amount</option><option value="comp">Compensation reported</option><option value="exp">Expenditures reported</option><option value="text">Range or rate only (as filed)</option><option value="pos">Amount above $0</option>
+        <option value="">All reports</option><option value="num">With a dollar amount</option><option value="comp">Compensation reported</option><option value="exp">Expenditures reported</option><option value="text">No dollar figure (range, rate or scanned report)</option><option value="pos">Amount above $0</option>
       </select></label>
       <label class="sponly" hidden><span class="lbl">Group by</span><select id="spgrp">
         <option value="">No grouping (each report line)</option><option value="client">Client / principal</option><option value="lob">Lobbyist or filer</option><option value="firm">Firm</option><option value="state">State</option><option value="role">State and filer type</option>
@@ -144,7 +144,7 @@
     <ul>
       <li><b>Compensation</b> is pay for lobbying; <b>Expenditures</b> are other lobbying costs (meals, gifts, events, reimbursed expenses). <b>Total</b> is the total as filed, where the report gives one.</li>
       <li>States report different things, to different levels of detail. Some report per client, some per lobbyist only, some only expenses and not pay. The Coverage tab says what each state publishes.</li>
-      <li>Where a state files amounts as ranges (Florida under $50,000, Texas) or rates (Rhode Island), the range is shown under <i>As filed</i> and is not added to any total.</li>
+      <li>Where a state files amounts as ranges (Florida under $50,000, Texas) or rates (Rhode Island), the range is shown under <i>As filed</i> and is not added to any total. Where a state publishes reports only as scanned documents (South Dakota), each report is listed with a link to it and no amount.</li>
       <li>Totals add up the rows in the current results. In some states both sides file (in California, a lobbying firm reports what it received and the client reports what it paid), so the same money can appear twice. Choose one <i>Filed by</i> type before adding up.</li>
       <li>Reports for late 2026 are still being filed. Most states' last-quarter or second-half reports are due in January or February 2027.</li>
     </ul>

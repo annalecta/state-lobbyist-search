@@ -1,5 +1,5 @@
 {
- "built": "2026-12-13 01:23",
+ "built": "2026-12-13 02:28",
  "window": [
   "2026-01-01",
   "2026-12-10"
@@ -42,11 +42,11 @@
    "csv": [
     "AR.csv"
    ],
-   "rows": 3453,
-   "lobbyists": 391,
-   "clients": 1121,
-   "firms": 74,
-   "bytes": 1120468
+   "rows": 3547,
+   "lobbyists": 427,
+   "clients": 1164,
+   "firms": 78,
+   "bytes": 1160012
   },
   "CA": {
    "csv": [
@@ -457,8 +457,8 @@
    "status": "complete",
    "source": "Indiana Lobby Registration Commission",
    "note": "Registration years 2026 (Nov 2025\u2013Oct 2026) and 2027 (from Nov 1, 2026). Terminations are flagged but undated.",
-   "spend_source": "",
-   "spend_note": "Lobby Registration Commission activity reports; not yet added."
+   "spend_source": "Indiana Lobby Registration Commission activity reports",
+   "spend_note": "Compensation and expenditures from each compensated lobbyist's activity report per client and each employer's activity report, for the first (Nov 2025 \u2013 Apr 2026) and second (May \u2013 Oct 2026) periods of registration year 2026; latest version of each report. An employer's report and its lobbyists' reports can cover the same payments."
   },
   {
    "code": "IA",
@@ -476,7 +476,7 @@
    "source": "Kansas Secretary of State lobbyist directory",
    "note": "2026 directory with registration and client termination dates.",
    "spend_source": "",
-   "spend_note": "Secretary of State lobbyist expenditure reports; not yet added."
+   "spend_note": "The Public Disclosure Commission publishes lobbyist expenditure summaries as PDFs months after each period; none for 2026 were posted when this was collected, and the state's search tool holds only older years."
   },
   {
    "code": "KY",
@@ -491,8 +491,8 @@
    "status": "partial",
    "source": "Louisiana Board of Ethics current lobbyist list",
    "note": "Current registrations only: representations that ended earlier in 2026 may be missing.",
-   "spend_source": "",
-   "spend_note": "Board of Ethics lobbyist expenditure reports; not yet added."
+   "spend_source": "Louisiana Board of Ethics expenditure report search",
+   "spend_note": "Itemized lobbyist expenditures on public servants and group events from monthly reports, January 2026 on. Louisiana does not require compensation to be reported, and the reports do not name the client for each expenditure."
   },
   {
    "code": "ME",
@@ -533,7 +533,7 @@
    "source": "Minnesota Campaign Finance Board active-lobbyist download",
    "note": "Active registrations only: lobbyists and associations terminated earlier in 2026 are missing.",
    "spend_source": "",
-   "spend_note": "Principal reports for 2026 are not due until March 2027; lobbyist disbursement reports not yet added."
+   "spend_note": "Principal reports for 2026 are due March 2027. The 2026 lobbyist disbursement reports are available only through the Campaign Finance Board's report viewer, which could not be used here."
   },
   {
    "code": "MS",
@@ -613,7 +613,7 @@
    "source": "NC Secretary of State lobbyist directories",
    "note": "Union of eight 2026 directories (Jan 31 \u2013 Nov 23); dates not published. Rebuilt Dec 11 to remove page-footer text that had been read as part of client names.",
    "spend_source": "",
-   "spend_note": "Lobbyist and principal expense reports; not yet added."
+   "spend_note": "2026 expense reports are individual filings on each lobbyist's and principal's page; the state's compilation for 2026 is published after the year ends (the 2025 compilation is the latest)."
   },
   {
    "code": "ND",
@@ -674,8 +674,8 @@
    "status": "complete",
    "source": "South Dakota Secretary of State lobbyist search (2026 export and registration detail pages)",
    "note": "2026 private lobbyists with employer registration and withdrawal dates, plus public employee lobbyists for state agencies and tribes (no dates published for those).",
-   "spend_source": "",
-   "spend_note": "Not yet added."
+   "spend_source": "South Dakota Secretary of State lobbyist registration pages",
+   "spend_note": "Each 2026 lobbyist and employer expense report filed, linked to the state's copy. The state publishes these only as scanned documents, so amounts are not entered."
   },
   {
    "code": "TN",
@@ -684,7 +684,7 @@
    "source": "Tennessee Bureau of Ethics and Campaign Finance iLobby",
    "note": "Current 2026 registrations with registration dates. About 526 registrations withdrawn during 2026 are hidden by the public site (clients unknown); 55 lobbyists whose registrations were all withdrawn are listed without clients.",
    "spend_source": "",
-   "spend_note": "Employer disclosure reports (compensation in ranges); not yet added."
+   "spend_note": "Employer disclosure reports (compensation in ranges); the state's search site was down for maintenance when this was collected."
   },
   {
    "code": "TX",
@@ -701,8 +701,8 @@
    "status": "complete",
    "source": "Utah Lieutenant Governor, Lobbyist lookup by Principal Organization",
    "note": "Lobbyist\u2013principal links active at any time from Jan 1 to Dec 10, 2026, with begin and end dates. Firm = the lobbyist's business organization.",
-   "spend_source": "",
-   "spend_note": "Lobbyist expenditure reports; not yet added."
+   "spend_source": "Utah Lieutenant Governor lobbyist disclosures",
+   "spend_note": "Quarterly expenditure totals each lobbyist reported for 2026, with the itemized expenditures. Utah does not require compensation to be reported, and the reports do not name the principal."
   },
   {
    "code": "VT",
@@ -711,7 +711,7 @@
    "source": "Vermont Secretary of State 2025\u20132026 lobbyist book",
    "note": "Employment start and end dates per employer.",
    "spend_source": "",
-   "spend_note": "Compensation and expenditure reports; not yet added."
+   "spend_note": "Not yet added."
   },
   {
    "code": "VA",
@@ -754,10 +754,10 @@
    "source": "Wyoming Secretary of State",
    "note": "2025\u201326 and 2026\u201327 registration years. Registration date is the lobbyist's original registration date.",
    "spend_source": "",
-   "spend_note": "Not yet added."
+   "spend_note": "The state's lobbyist data download contains no expenditure data."
   }
  ],
- "total": 235234,
+ "total": 235328,
  "spending": {
   "fields": [
    "Period start",
@@ -802,12 +802,12 @@
   ],
   "states": {
    "AR": {
-    "bytes": 123615,
+    "bytes": 122070,
     "csv": [
      "AR.csv"
     ],
     "rows": 462,
-    "linked": 439,
+    "linked": 458,
     "compensation": 0,
     "expenditures": 456286.65,
     "numeric": 458,
@@ -838,12 +838,12 @@
     "to": "3026-03-31"
    },
    "CO": {
-    "bytes": 5983939,
+    "bytes": 5998256,
     "csv": [
      "CO.csv"
     ],
     "rows": 17259,
-    "linked": 17090,
+    "linked": 17229,
     "compensation": 78835089.84,
     "expenditures": 11477609.9,
     "numeric": 17259,
@@ -871,13 +871,13 @@
     "to": "2026-12-31"
    },
    "FL": {
-    "bytes": 17552065,
+    "bytes": 17548195,
     "csv": [
      "FL-part1.csv",
      "FL-part2.csv"
     ],
     "rows": 31764,
-    "linked": 31060,
+    "linked": 31130,
     "compensation": 16000000.0,
     "expenditures": 0,
     "numeric": 6987,
@@ -888,12 +888,12 @@
     "to": "2026-12-31"
    },
    "GA": {
-    "bytes": 1498162,
+    "bytes": 1603919,
     "csv": [
      "GA.csv"
     ],
     "rows": 5655,
-    "linked": 4835,
+    "linked": 5595,
     "compensation": 0,
     "expenditures": 1039456.84,
     "numeric": 5655,
@@ -934,6 +934,39 @@
     },
     "from": "2026-01-01",
     "to": "2026-12-31"
+   },
+   "IN": {
+    "bytes": 2743481,
+    "csv": [
+     "IN.csv"
+    ],
+    "rows": 6283,
+    "linked": 6271,
+    "compensation": 50137347.89,
+    "expenditures": 2373806.14,
+    "numeric": 6283,
+    "roles": {
+     "Compensated lobbyist": 4054,
+     "Employer": 2229
+    },
+    "from": "2025-11-01",
+    "to": "2026-10-31"
+   },
+   "LA": {
+    "bytes": 1410203,
+    "csv": [
+     "LA.csv"
+    ],
+    "rows": 2962,
+    "linked": 2840,
+    "compensation": 0,
+    "expenditures": 558010.77,
+    "numeric": 2962,
+    "roles": {
+     "Lobbyist": 2962
+    },
+    "from": "2026-01-01",
+    "to": "2026-11-30"
    },
    "MD": {
     "bytes": 3670884,
@@ -1015,13 +1048,30 @@
     "from": "2026-01-01",
     "to": "2026-12-31"
    },
+   "SD": {
+    "bytes": 881847,
+    "csv": [
+     "SD.csv"
+    ],
+    "rows": 2058,
+    "linked": 2033,
+    "compensation": 0,
+    "expenditures": 0,
+    "numeric": 0,
+    "roles": {
+     "Employer": 1023,
+     "Lobbyist": 1035
+    },
+    "from": "2026-01-01",
+    "to": "2026-03-31"
+   },
    "TX": {
-    "bytes": 6623673,
+    "bytes": 6636726,
     "csv": [
      "TX.csv"
     ],
     "rows": 19184,
-    "linked": 19090,
+    "linked": 19117,
     "compensation": 26000.0,
     "expenditures": 2355682.42,
     "numeric": 10039,
@@ -1031,13 +1081,30 @@
     "from": "2026-01-01",
     "to": "2026-12-31"
    },
+   "UT": {
+    "bytes": 129862,
+    "csv": [
+     "UT.csv"
+    ],
+    "rows": 498,
+    "linked": 481,
+    "compensation": 0,
+    "expenditures": 8796.91,
+    "numeric": 498,
+    "roles": {
+     "Lobbyist": 497,
+     "Principal": 1
+    },
+    "from": "2026-01-01",
+    "to": "2026-12-31"
+   },
    "WA": {
-    "bytes": 9504600,
+    "bytes": 10266032,
     "csv": [
      "WA.csv"
     ],
     "rows": 31986,
-    "linked": 28131,
+    "linked": 31486,
     "compensation": 78134508.84,
     "expenditures": 30914225.47,
     "numeric": 31986,
@@ -1064,6 +1131,6 @@
     "to": "2026-12-31"
    }
   },
-  "total": 162525
+  "total": 174326
  }
 }

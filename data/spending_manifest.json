@@ -17,7 +17,7 @@
  },
  "FL": {
   "rows": 31764,
-  "ids_sha256": "2caf6293b95acf322003469ebae9d4c316e7830efaac55f29a19440de8052db2"
+  "ids_sha256": "f07d56aae3410026b34012986ebb6b35c94536a3095e524fcd5ade379e25c92b"
  },
  "GA": {
   "rows": 5655,
@@ -30,6 +30,14 @@
  "ID": {
   "rows": 2018,
   "ids_sha256": "4d9dd4a2dfb47c7c5e6deb4dec52d1de00a29e56f164eed0135f115bd235d9ee"
+ },
+ "IN": {
+  "rows": 6283,
+  "ids_sha256": "914add2d437de0a8cd2c68b42162beeb5329b15e18a3d69463b74265c006c2fe"
+ },
+ "LA": {
+  "rows": 2962,
+  "ids_sha256": "53273883ef8866abf5c392cab264c0345d280b220e8ac9b717f340dff3515593"
  },
  "MD": {
   "rows": 7694,
@@ -51,9 +59,17 @@
   "rows": 1020,
   "ids_sha256": "2d7bd2e3593212fa01531793d9f97535a6aaf4ede319fbff479ca3e532dcdb5c"
  },
+ "SD": {
+  "rows": 2058,
+  "ids_sha256": "90075986b3899b3554999624b21a6e760ec704f18562ef8fe568d2c4e5a2b7e2"
+ },
  "TX": {
   "rows": 19184,
   "ids_sha256": "cf669348c0c2a139df294029e01754d644caac3c26eb971aac5cdf466473c0b0"
+ },
+ "UT": {
+  "rows": 498,
+  "ids_sha256": "3bc76c5e4aa64b029198a07ddce077548922d39788c8abc283746d5a4696f809"
  },
  "WA": {
   "rows": 31986,

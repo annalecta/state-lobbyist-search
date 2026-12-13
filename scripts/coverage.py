@@ -74,17 +74,21 @@ SPEND = {
  "TX": ("Texas Ethics Commission", "Compensation range per lobbyist and client from 2026 registrations, plus monthly activity report totals per lobbyist. Ranges are kept as filed."),
  "WA": ("Washington PDC open data (L2 monthly reports)", "Monthly compensation and expenses each lobbyist reports per employer, January–October 2026 and the November reports filed so far. Not for commercial use (RCW 42.56.070(8))."),
  "WI": ("Wisconsin Ethics Commission Eye on Lobbying", "Half-year lobbying expenditure totals each principal reports (includes compensation; not split by lobbyist)."),
+ "IN": ("Indiana Lobby Registration Commission activity reports", "Compensation and expenditures from each compensated lobbyist's activity report per client and each employer's activity report, for the first (Nov 2025 – Apr 2026) and second (May – Oct 2026) periods of registration year 2026; latest version of each report. An employer's report and its lobbyists' reports can cover the same payments."),
+ "LA": ("Louisiana Board of Ethics expenditure report search", "Itemized lobbyist expenditures on public servants and group events from monthly reports, January 2026 on. Louisiana does not require compensation to be reported, and the reports do not name the client for each expenditure."),
+ "SD": ("South Dakota Secretary of State lobbyist registration pages", "Each 2026 lobbyist and employer expense report filed, linked to the state's copy. The state publishes these only as scanned documents, so amounts are not entered."),
+ "UT": ("Utah Lieutenant Governor lobbyist disclosures", "Quarterly expenditure totals each lobbyist reported for 2026, with the itemized expenditures. Utah does not require compensation to be reported, and the reports do not name the principal."),
 }
 SPEND_TODO = {
  "AL": "Quarterly lobbyist reports are filed as individual PDF forms; not yet added.",
- "IN": "Lobby Registration Commission activity reports; not yet added.",
- "KS": "Secretary of State lobbyist expenditure reports; not yet added.",
- "LA": "Board of Ethics lobbyist expenditure reports; not yet added.",
- "MN": "Principal reports for 2026 are not due until March 2027; lobbyist disbursement reports not yet added.",
+ "KS": "The Public Disclosure Commission publishes lobbyist expenditure summaries as PDFs months after each period; none for 2026 were posted when this was collected, and the state's search tool holds only older years.",
+ "MN": "Principal reports for 2026 are due March 2027. The 2026 lobbyist disbursement reports are available only through the Campaign Finance Board's report viewer, which could not be used here.",
  "MS": "Lobbyist and client reports are published as PDFs; not yet added.",
- "NC": "Lobbyist and principal expense reports; not yet added.",
- "NE": "Not yet added.", "NV": "Not yet added.", "SD": "Not yet added.", "TN": "Employer disclosure reports (compensation in ranges); not yet added.",
- "UT": "Lobbyist expenditure reports; not yet added.", "VT": "Compensation and expenditure reports; not yet added.", "WV": "Not yet added.", "WY": "Not yet added.",
+ "NC": "2026 expense reports are individual filings on each lobbyist's and principal's page; the state's compilation for 2026 is published after the year ends (the 2025 compilation is the latest).",
+ "NE": "Not yet added.", "NV": "Not yet added.",
+ "TN": "Employer disclosure reports (compensation in ranges); the state's search site was down for maintenance when this was collected.",
+ "VT": "Not yet added.", "WV": "Not yet added.",
+ "WY": "The state's lobbyist data download contains no expenditure data.",
 }
 cov = []
 for c, n in S:

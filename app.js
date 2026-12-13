@@ -234,7 +234,7 @@ async function recordSpending(row) {
   const t = sums(list);
   const max = 25;
   box.innerHTML = `<h3>Reported spending (${list.length} report line${list.length === 1 ? "" : "s"})</h3>
-    <p class="small">Compensation ${money(t.comp)} · Expenditures ${money(t.exp)}${t.text ? ` · ${t.text} line${t.text === 1 ? "" : "s"} filed as a range or rate` : ""}. Matched to this registration by state, client and lobbyist name. ${t.roles > 1 ? "Includes reports by more than one kind of filer, which can count the same money twice." : ""}</p>
+    <p class="small">Compensation ${money(t.comp)} · Expenditures ${money(t.exp)}${t.text ? ` · ${t.text} line${t.text === 1 ? "" : "s"} with no dollar figure (range, rate or scanned report)` : ""}. Matched to this registration by state, client and lobbyist name. ${t.roles > 1 ? "Includes reports by more than one kind of filer, which can count the same money twice." : ""}</p>
     <table class="mini"><thead><tr><th>Period</th><th>Filed by</th><th class="num">Comp.</th><th class="num">Exp.</th><th>As filed</th><th>Source</th></tr></thead><tbody>${list.slice(0, max).map((s) => `<tr><td>${esc(sval(s, SF.per))}</td><td>${esc(sval(s, SF.role))}</td><td class="num">${amt(s.r[SF.comp])}</td><td class="num">${amt(s.r[SF.exp])}</td><td>${esc(s.r[SF.asf])}</td><td>${srcLink(sval(s, SF.src))}</td></tr>`).join("")}</tbody></table>
     ${list.length > max ? `<p class="small">and ${list.length - max} more.</p>` : ""}<p><button type="button" class="ghost" id="recspall">Show in the Spending tab</button></p>`;
   $("#recspall").onclick = () => { $("#drawer").hidden = true; $("#q").value = rid; $("#field").value = "id"; ui.states = new Set([row.s]); syncStateButton(); $("#spgrp").value = ""; ui.sppage = 1; setView("spending"); run(); };
@@ -411,7 +411,7 @@ function renderSpending(f) {
   const scope = SP.loaded.size < total ? ` (loading spending: ${SP.loaded.size} of ${total} states ready)` : "";
   const res = SP.res, t = sums(res);
   $("#spcount").textContent = `${res.length.toLocaleString()} report line${res.length === 1 ? "" : "s"}${scope}`;
-  $("#sptotals").innerHTML = `<span>Compensation <b>${money(t.comp)}</b></span><span>Expenditures <b>${money(t.exp)}</b></span><span>Combined <b>${money(t.tot)}</b></span>${t.text ? `<span class="small">${t.text.toLocaleString()} line${t.text === 1 ? " is" : "s are"} filed only as a range or rate and ${t.text === 1 ? "is" : "are"} not in these totals.</span>` : ""}${t.roles > 1 ? `<span class="warnline">These results include reports by more than one kind of filer in the same state (for example a lobbying firm and its client). The same payment can be counted twice; choose one type under “Filed by” before adding up.</span>` : ""}`;
+  $("#sptotals").innerHTML = `<span>Compensation <b>${money(t.comp)}</b></span><span>Expenditures <b>${money(t.exp)}</b></span><span>Combined <b>${money(t.tot)}</b></span>${t.text ? `<span class="small">${t.text.toLocaleString()} line${t.text === 1 ? " has" : "s have"} no dollar figure here (filed as a range or rate, or only as a scanned report) and ${t.text === 1 ? "is" : "are"} not in these totals.</span>` : ""}${t.roles > 1 ? `<span class="warnline">These results include reports by more than one kind of filer in the same state (for example a lobbying firm and its client). The same payment can be counted twice; choose one type under “Filed by” before adding up.</span>` : ""}`;
   const thead = $("#sptbl thead"), tbody = $("#sptbl tbody");
   if (f.spgrp) return renderSpGroups(f);
   const th = (k, lab, cls) => `<th data-k="${k}" class="${cls || ""}${ui.spsort === k ? " sorted" + (ui.spdesc ? " desc" : "") : ""}">${lab}</th>`;
@@ -436,7 +436,7 @@ function renderSpGroups(f) {
   SPGROUPS.sort((a, b) => { const x = key(a), y = key(b); return x < y ? -dir : x > y ? dir : 0; });
   const th = (kk, lab, cls) => `<th data-k="${kk}" class="${cls || ""}${k === kk ? " sorted" + (ui.spdesc ? " desc" : "") : ""}">${lab}</th>`;
   const name = { client: "Client / principal", lob: "Lobbyist or filer", firm: "Firm", state: "State", role: "Filed by" }[how];
-  $("#sptbl thead").innerHTML = `<tr>${th("lab", name)}${how === "state" ? "" : th("st", "State")}${th("n", "Report lines", "num")}${th("comp", "Compensation", "num")}${th("exp", "Expenditures", "num")}${th("tot", "Combined", "num")}<th class="num">Range or rate only</th></tr>`;
+  $("#sptbl thead").innerHTML = `<tr>${th("lab", name)}${how === "state" ? "" : th("st", "State")}${th("n", "Report lines", "num")}${th("comp", "Compensation", "num")}${th("exp", "Expenditures", "num")}${th("tot", "Combined", "num")}<th class="num">No dollar figure</th></tr>`;
   const pages = Math.max(1, Math.ceil(SPGROUPS.length / PAGE)); ui.sppage = Math.min(ui.sppage, pages);
   const start = (ui.sppage - 1) * PAGE;
   $("#spcount").textContent = `${SPGROUPS.length.toLocaleString()} groups from ${SP.res.length.toLocaleString()} report lines` + (SP.loaded.size < Object.keys(META.spending.states).length ? " (still loading)" : "");
