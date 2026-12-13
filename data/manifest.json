@@ -43,6 +43,10 @@
   "rows": 2544,
   "ids_sha256": "01f62c013ff44265af3f1f52766e35c5159d40ff9e4b7ceea69247963a89fc87"
  },
+ "KY": {
+  "rows": 7322,
+  "ids_sha256": "fc2c59d98ff39b4f83b5c35dd34416e18380a6997ae5205343a5269c5304e1c0"
+ },
  "LA": {
   "rows": 3715,
   "ids_sha256": "a85329e31faf1aa1ef36d50a203ed18716850a537adf843254daaee1a99163e2"
@@ -71,6 +75,10 @@
   "rows": 1074,
   "ids_sha256": "8f0b1fccdc22e0cb38789cda49ccc1b3e7e1d91cd55a5b51541744d616d51d20"
  },
+ "NM": {
+  "rows": 1154,
+  "ids_sha256": "dae83ce08cc90855ae9a58ea073f2cb0ac0f2df98a4db0820f8c354cb0ea478f"
+ },
  "NV": {
   "rows": 3133,
   "ids_sha256": "69320a9ab7510ed30cb756d8cc5806bc9b12bb4e8717e17a8df0dc890a8fc5ce"
@@ -79,9 +87,21 @@
   "rows": 68949,
   "ids_sha256": "b3c27ac81cfe8f0961d7b57b4883f9770cb52519555159e40c0b2419dd40c757"
  },
+ "OH": {
+  "rows": 7289,
+  "ids_sha256": "8fc7b265515afbe48cfce36957a6d8f8f7505b9c34ad35714d30239daac2e779"
+ },
  "OK": {
   "rows": 2566,
   "ids_sha256": "55b4721abe4b08dbb2e6ab054329e6bf992a5ec48077538ff43e0be662bf9df9"
+ },
+ "OR": {
+  "rows": 3254,
+  "ids_sha256": "6357c6a8c83a3c587340f60956ffc25ab9eb5ac2c08a6be91afc8d3c3a982436"
+ },
+ "PA": {
+  "rows": 14130,
+  "ids_sha256": "95ce8b567516585d88e6d78f87a480836e7c9514431d22d53288e732e4e0886d"
  },
  "RI": {
   "rows": 2330,

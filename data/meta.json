@@ -1,5 +1,5 @@
 {
- "built": "2026-12-13 02:28",
+ "built": "2026-12-13 02:48",
  "window": [
   "2026-01-01",
   "2026-12-10"
@@ -140,6 +140,16 @@
    "firms": 0,
    "bytes": 294187
   },
+  "KY": {
+   "csv": [
+    "KY.csv"
+   ],
+   "rows": 7322,
+   "lobbyists": 1378,
+   "clients": 1784,
+   "firms": 6,
+   "bytes": 842863
+  },
   "LA": {
    "csv": [
     "LA.csv"
@@ -210,6 +220,16 @@
    "firms": 0,
    "bytes": 128708
   },
+  "NM": {
+   "csv": [
+    "NM.csv"
+   ],
+   "rows": 1154,
+   "lobbyists": 515,
+   "clients": 665,
+   "firms": 0,
+   "bytes": 143059
+  },
   "NV": {
    "csv": [
     "NV.csv"
@@ -232,6 +252,16 @@
    "firms": 365,
    "bytes": 14303566
   },
+  "OH": {
+   "csv": [
+    "OH.csv"
+   ],
+   "rows": 7289,
+   "lobbyists": 1567,
+   "clients": 2703,
+   "firms": 0,
+   "bytes": 930145
+  },
   "OK": {
    "csv": [
     "OK.csv"
@@ -241,6 +271,26 @@
    "clients": 1249,
    "firms": 0,
    "bytes": 536409
+  },
+  "OR": {
+   "csv": [
+    "OR.csv"
+   ],
+   "rows": 3254,
+   "lobbyists": 1023,
+   "clients": 1280,
+   "firms": 0,
+   "bytes": 370131
+  },
+  "PA": {
+   "csv": [
+    "PA.csv"
+   ],
+   "rows": 14130,
+   "lobbyists": 1299,
+   "clients": 2390,
+   "firms": 222,
+   "bytes": 4074814
   },
   "RI": {
    "csv": [
@@ -481,9 +531,11 @@
   {
    "code": "KY",
    "name": "Kentucky",
-   "status": "pending",
-   "source": "",
-   "note": "Kentucky: Legislative Ethics Commission lists block automated download; needs browser export. Executive-branch lobbyists are a separate list."
+   "status": "partial",
+   "source": "Kentucky Legislative Ethics Commission (agents list Dec 8, 2026; 2026 compensation report) and Executive Branch Ethics Commission (executive agency lobbyist list, Mar 30, 2026)",
+   "note": "Legislative agents: pairs on the Legislative Ethics Commission's current list plus pairs with 2026 compensation that have since ended (no dates published). Executive agency lobbyists: the Executive Branch Ethics Commission's most recent list (March 30, 2026), with registration dates; registrations made or ended after March 30 are not reflected.",
+   "spend_source": "Kentucky Legislative Ethics Commission compensation and employer statement reports",
+   "spend_note": "Compensation each legislative agent reported per employer per period, and each employer's statement totals, January\u2013August 2026 (Sep\u2013Dec is reported in January 2027). The employer totals include the agents' compensation, so filter by filer type before adding."
   },
   {
    "code": "LA",
@@ -593,9 +645,11 @@
   {
    "code": "NM",
    "name": "New Mexico",
-   "status": "pending",
-   "source": "",
-   "note": "New Mexico: no direct response; needs browser export."
+   "status": "complete",
+   "source": "New Mexico Secretary of State CFIS lobbyist\u2013employer index (2026) and lobbyist client lists",
+   "note": "2026 registrations. Registration date is the employment date each lobbyist filed for the employer; termination dates where filed.",
+   "spend_source": "",
+   "spend_note": "Not yet added."
   },
   {
    "code": "NY",
@@ -625,9 +679,11 @@
   {
    "code": "OH",
    "name": "Ohio",
-   "status": "pending",
-   "source": "",
-   "note": "Ohio: needs dated snapshots of the active-engagement reports."
+   "status": "partial",
+   "source": "Ohio Joint Legislative Ethics Committee (JLEC) agent activity lists",
+   "note": "Every agent\u2013employer engagement JLEC lists as active in 2026 (legislative, executive and retirement system), with status on 2026-12-10 from JLEC's list of agents active on that date. JLEC does not publish engagement start or end dates, so dates are blank.",
+   "spend_source": "Ohio JLEC expenditure searches (CSV exports)",
+   "spend_note": "Itemized and non-itemized agent expenditures (gifts, meals, events) on 2026 activity reports, all branches. Ohio does not require compensation to be reported; the Sep\u2013Dec 2026 reports are due January 2027."
   },
   {
    "code": "OK",
@@ -641,16 +697,20 @@
   {
    "code": "OR",
    "name": "Oregon",
-   "status": "pending",
-   "source": "",
-   "note": "Oregon: site blocks automated download."
+   "status": "complete",
+   "source": "Oregon Government Ethics Commission EFS public records (Registrations export, 2026-2027)",
+   "note": "Registrations for the 2026-2027 period that were active, terminated, pending or awaiting client confirmation (cancelled and declined registrations left out). Registration dates as filed; the export gives no termination dates.",
+   "spend_source": "Oregon Government Ethics Commission EFS expenditure exports",
+   "spend_note": "Quarterly expenditure totals for Q1\u2013Q3 2026 reported by each client/employer (which include amounts paid to lobbyists) and by each lobbyist. Q4 is due January 2027."
   },
   {
    "code": "PA",
    "name": "Pennsylvania",
-   "status": "pending",
-   "source": "",
-   "note": "Pennsylvania: the lobbying disclosure site blocks automated access; needs browser export."
+   "status": "complete",
+   "source": "Pennsylvania Department of State lobbying disclosure, public search Registration export",
+   "note": "2025\u20132026 registration period. One record per lobbyist\u2013principal affiliation in force at any point in 2026, with the affiliation start and end dates as filed; firm shown where the lobbyist and the principal are both affiliated with it. Principals that list only a firm are shown with the firm's lobbyists.",
+   "spend_source": "Pennsylvania Department of State quarterly expense reports (Expenses export)",
+   "spend_note": "Total lobbying cost on each 2026 quarterly expense report (Q1\u2013Q3; Q4 is due Jan 2027), mainly by principals, with the direct, indirect and gift parts as filed. Compensation is not reported separately; it is part of direct communication costs."
   },
   {
    "code": "RI",
@@ -757,7 +817,7 @@
    "spend_note": "The state's lobbyist data download contains no expenditure data."
   }
  ],
- "total": 235328,
+ "total": 268477,
  "spending": {
   "fields": [
    "Period start",
@@ -952,6 +1012,23 @@
     "from": "2025-11-01",
     "to": "2026-10-31"
    },
+   "KY": {
+    "bytes": 4106267,
+    "csv": [
+     "KY.csv"
+    ],
+    "rows": 19760,
+    "linked": 19723,
+    "compensation": 42007951.6,
+    "expenditures": 1369353.33,
+    "numeric": 19760,
+    "roles": {
+     "Employer": 4888,
+     "Legislative agent": 14872
+    },
+    "from": "2026-01-01",
+    "to": "2026-08-31"
+   },
    "LA": {
     "bytes": 1410203,
     "csv": [
@@ -1016,6 +1093,23 @@
     "from": "2026-01-01",
     "to": "2026-12-31"
    },
+   "OH": {
+    "bytes": 384999,
+    "csv": [
+     "OH.csv"
+    ],
+    "rows": 1664,
+    "linked": 1656,
+    "compensation": 0,
+    "expenditures": 604752.4,
+    "numeric": 1664,
+    "roles": {
+     "Employer": 288,
+     "Agent": 1376
+    },
+    "from": "2026-01-01",
+    "to": "2026-12-31"
+   },
    "OK": {
     "bytes": 2655285,
     "csv": [
@@ -1031,6 +1125,41 @@
     },
     "from": "2026-01-03",
     "to": "2026-07-20"
+   },
+   "OR": {
+    "bytes": 1358158,
+    "csv": [
+     "OR.csv"
+    ],
+    "rows": 6396,
+    "linked": 6396,
+    "compensation": 0,
+    "expenditures": 39110834.66,
+    "numeric": 6396,
+    "roles": {
+     "Client/employer": 3522,
+     "Lobbyist": 2874
+    },
+    "from": "2026-01-01",
+    "to": "2026-09-30"
+   },
+   "PA": {
+    "bytes": 4062843,
+    "csv": [
+     "PA.csv"
+    ],
+    "rows": 7490,
+    "linked": 6930,
+    "compensation": 0,
+    "expenditures": 114803173.0,
+    "numeric": 6885,
+    "roles": {
+     "Principal": 6901,
+     "Lobbyist": 445,
+     "Lobbying firm": 144
+    },
+    "from": "2026-01-01",
+    "to": "2026-09-30"
    },
    "RI": {
     "bytes": 333801,
@@ -1131,6 +1260,6 @@
     "to": "2026-12-31"
    }
   },
-  "total": 174326
+  "total": 209636
  }
 }

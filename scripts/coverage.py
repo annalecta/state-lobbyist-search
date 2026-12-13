@@ -3,6 +3,11 @@ import json, sys
 S = [("AL","Alabama"),("AK","Alaska"),("AZ","Arizona"),("AR","Arkansas"),("CA","California"),("CO","Colorado"),("CT","Connecticut"),("DE","Delaware"),("FL","Florida"),("GA","Georgia"),("HI","Hawaii"),("ID","Idaho"),("IL","Illinois"),("IN","Indiana"),("IA","Iowa"),("KS","Kansas"),("KY","Kentucky"),("LA","Louisiana"),("ME","Maine"),("MD","Maryland"),("MA","Massachusetts"),("MI","Michigan"),("MN","Minnesota"),("MS","Mississippi"),("MO","Missouri"),("MT","Montana"),("NE","Nebraska"),("NV","Nevada"),("NH","New Hampshire"),("NJ","New Jersey"),("NM","New Mexico"),("NY","New York"),("NC","North Carolina"),("ND","North Dakota"),("OH","Ohio"),("OK","Oklahoma"),("OR","Oregon"),("PA","Pennsylvania"),("RI","Rhode Island"),("SC","South Carolina"),("SD","South Dakota"),("TN","Tennessee"),("TX","Texas"),("UT","Utah"),("VT","Vermont"),("VA","Virginia"),("WA","Washington"),("WV","West Virginia"),("WI","Wisconsin"),("WY","Wyoming")]
 # status: complete = all registrations in the window from the official source; partial = known gap (stated)
 INFO = {
+ "OR": ("complete", "Oregon Government Ethics Commission EFS public records (Registrations export, 2026-2027)", "Registrations for the 2026-2027 period that were active, terminated, pending or awaiting client confirmation (cancelled and declined registrations left out). Registration dates as filed; the export gives no termination dates."),
+ "KY": ("partial", "Kentucky Legislative Ethics Commission (agents list Dec 8, 2026; 2026 compensation report) and Executive Branch Ethics Commission (executive agency lobbyist list, Mar 30, 2026)", "Legislative agents: pairs on the Legislative Ethics Commission's current list plus pairs with 2026 compensation that have since ended (no dates published). Executive agency lobbyists: the Executive Branch Ethics Commission's most recent list (March 30, 2026), with registration dates; registrations made or ended after March 30 are not reflected."),
+ "NM": ("complete", "New Mexico Secretary of State CFIS lobbyist–employer index (2026) and lobbyist client lists", "2026 registrations. Registration date is the employment date each lobbyist filed for the employer; termination dates where filed."),
+ "OH": ("partial", "Ohio Joint Legislative Ethics Committee (JLEC) agent activity lists", "Every agent–employer engagement JLEC lists as active in 2026 (legislative, executive and retirement system), with status on 2026-12-10 from JLEC's list of agents active on that date. JLEC does not publish engagement start or end dates, so dates are blank."),
+ "PA": ("complete", "Pennsylvania Department of State lobbying disclosure, public search Registration export", "2025–2026 registration period. One record per lobbyist–principal affiliation in force at any point in 2026, with the affiliation start and end dates as filed; firm shown where the lobbyist and the principal are both affiliated with it. Principals that list only a firm are shown with the firm's lobbyists."),
  "AL": ("partial", "Alabama Ethics Commission 2026 Registered Lobbyist List (Excel and PDF with principals)", "Lobbyist–principal pairs from the state's list. Registration dates are not published, and lobbyists terminated earlier in 2026 may not appear."),
  "CA": ("complete", "CAL-ACCESS raw export (Secretary of State)", "2025–26 session. Includes subcontracted clients (Form 601 Part 2B). The raw export is missing the registration filings of about 120 firms and 300 employers (including some large Sacramento firms); 9,804 lobbyist–client records for them were added from their 2026 Form 625/635 reports and their lobbyists' 2026 Form 615 reports. Those records have no registration date, because the filing that holds it is missing from the export."),
  "CO": ("complete", "Colorado Secretary of State open data", "Fiscal years 2025–26 and 2026–27. Registration date = client start date."),
@@ -44,17 +49,12 @@ TODO = {
  "NJ": "New Jersey ELEC: bot protection blocks automated download.",
  "CT": "Connecticut: filing app refuses automated connections.",
  "ND": "North Dakota: site blocks automated download.",
- "NM": "New Mexico: no direct response; needs browser export.",
- "OH": "Ohio: needs dated snapshots of the active-engagement reports.",
- "OR": "Oregon: site blocks automated download.",
  "VA": "Virginia: the Ethics Council's public search sits behind a CAPTCHA; needs a person to open it.",
- "PA": "Pennsylvania: the lobbying disclosure site blocks automated access; needs browser export.",
  "NH": "New Hampshire: the Secretary of State site blocks automated access; needs browser export.",
  "HI": "Hawaii: registrations are in the Ethics Commission's Salesforce portal; needs browser export.",
  "MT": "Montana: public search returns no usable rows automatically.",
  "MA": "Massachusetts: public search refuses automated access (403); needs browser export.",
  "SC": "South Carolina: report pages fail when requested automatically; needs browser export.",
- "KY": "Kentucky: Legislative Ethics Commission lists block automated download; needs browser export. Executive-branch lobbyists are a separate list.",
 }
 # Spending (compensation and expenditures) by state: (what the state publishes and what is included, gaps)
 SPEND = {
@@ -74,6 +74,10 @@ SPEND = {
  "TX": ("Texas Ethics Commission", "Compensation range per lobbyist and client from 2026 registrations, plus monthly activity report totals per lobbyist. Ranges are kept as filed."),
  "WA": ("Washington PDC open data (L2 monthly reports)", "Monthly compensation and expenses each lobbyist reports per employer, January–October 2026 and the November reports filed so far. Not for commercial use (RCW 42.56.070(8))."),
  "WI": ("Wisconsin Ethics Commission Eye on Lobbying", "Half-year lobbying expenditure totals each principal reports (includes compensation; not split by lobbyist)."),
+ "KY": ("Kentucky Legislative Ethics Commission compensation and employer statement reports", "Compensation each legislative agent reported per employer per period, and each employer's statement totals, January–August 2026 (Sep–Dec is reported in January 2027). The employer totals include the agents' compensation, so filter by filer type before adding."),
+ "OR": ("Oregon Government Ethics Commission EFS expenditure exports", "Quarterly expenditure totals for Q1–Q3 2026 reported by each client/employer (which include amounts paid to lobbyists) and by each lobbyist. Q4 is due January 2027."),
+ "OH": ("Ohio JLEC expenditure searches (CSV exports)", "Itemized and non-itemized agent expenditures (gifts, meals, events) on 2026 activity reports, all branches. Ohio does not require compensation to be reported; the Sep–Dec 2026 reports are due January 2027."),
+ "PA": ("Pennsylvania Department of State quarterly expense reports (Expenses export)", "Total lobbying cost on each 2026 quarterly expense report (Q1–Q3; Q4 is due Jan 2027), mainly by principals, with the direct, indirect and gift parts as filed. Compensation is not reported separately; it is part of direct communication costs."),
  "IN": ("Indiana Lobby Registration Commission activity reports", "Compensation and expenditures from each compensated lobbyist's activity report per client and each employer's activity report, for the first (Nov 2025 – Apr 2026) and second (May – Oct 2026) periods of registration year 2026; latest version of each report. An employer's report and its lobbyists' reports can cover the same payments."),
  "LA": ("Louisiana Board of Ethics expenditure report search", "Itemized lobbyist expenditures on public servants and group events from monthly reports, January 2026 on. Louisiana does not require compensation to be reported, and the reports do not name the client for each expenditure."),
  "SD": ("South Dakota Secretary of State lobbyist registration pages", "Each 2026 lobbyist and employer expense report filed, linked to the state's copy. The state publishes these only as scanned documents, so amounts are not entered."),
