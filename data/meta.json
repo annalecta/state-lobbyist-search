@@ -1,5 +1,5 @@
 {
- "built": "2026-12-13 02:55",
+ "built": "2026-12-13 14:36",
  "window": [
   "2026-01-01",
   "2026-12-10"
@@ -28,10 +28,14 @@
   "QA status"
  ],
  "states": {
+  "AK": {
+   "rows": 564,
+   "lobbyists": 116,
+   "clients": 488,
+   "firms": 0,
+   "bytes": 66546
+  },
   "AL": {
-   "csv": [
-    "AL.csv"
-   ],
    "rows": 1594,
    "lobbyists": 601,
    "clients": 978,
@@ -39,61 +43,41 @@
    "bytes": 176682
   },
   "AR": {
-   "csv": [
-    "AR.csv"
-   ],
    "rows": 3547,
    "lobbyists": 427,
    "clients": 1164,
-   "firms": 78,
-   "bytes": 1160012
+   "firms": 49,
+   "bytes": 1163159
   },
   "CA": {
-   "csv": [
-    "CA-part1.csv",
-    "CA-part2.csv"
-   ],
    "rows": 38835,
    "lobbyists": 2703,
    "clients": 5925,
    "firms": 479,
-   "bytes": 7601428
+   "bytes": 7604168
   },
   "CO": {
-   "csv": [
-    "CO.csv"
-   ],
    "rows": 11150,
    "lobbyists": 1157,
    "clients": 2468,
-   "firms": 257,
-   "bytes": 2589385
+   "firms": 199,
+   "bytes": 2639683
   },
   "DE": {
-   "csv": [
-    "DE.csv"
-   ],
    "rows": 1621,
    "lobbyists": 452,
    "clients": 713,
-   "firms": 118,
-   "bytes": 417937
+   "firms": 75,
+   "bytes": 425201
   },
   "FL": {
-   "csv": [
-    "FL-part1.csv",
-    "FL-part2.csv"
-   ],
    "rows": 30148,
    "lobbyists": 1929,
    "clients": 5269,
    "firms": 382,
-   "bytes": 5177547
+   "bytes": 5178282
   },
   "GA": {
-   "csv": [
-    "GA.csv"
-   ],
    "rows": 5694,
    "lobbyists": 1269,
    "clients": 2044,
@@ -101,9 +85,6 @@
    "bytes": 1448947
   },
   "IA": {
-   "csv": [
-    "IA.csv"
-   ],
    "rows": 5602,
    "lobbyists": 831,
    "clients": 1240,
@@ -111,9 +92,6 @@
    "bytes": 1004077
   },
   "ID": {
-   "csv": [
-    "ID.csv"
-   ],
    "rows": 1919,
    "lobbyists": 439,
    "clients": 751,
@@ -121,19 +99,13 @@
    "bytes": 401222
   },
   "IN": {
-   "csv": [
-    "IN.csv"
-   ],
    "rows": 4089,
    "lobbyists": 1042,
    "clients": 1339,
-   "firms": 229,
-   "bytes": 1293921
+   "firms": 214,
+   "bytes": 1295037
   },
   "KS": {
-   "csv": [
-    "KS.csv"
-   ],
    "rows": 2544,
    "lobbyists": 610,
    "clients": 1045,
@@ -141,9 +113,6 @@
    "bytes": 294187
   },
   "KY": {
-   "csv": [
-    "KY.csv"
-   ],
    "rows": 7322,
    "lobbyists": 1378,
    "clients": 1784,
@@ -151,49 +120,55 @@
    "bytes": 842863
   },
   "LA": {
-   "csv": [
-    "LA.csv"
-   ],
    "rows": 3715,
    "lobbyists": 665,
    "clients": 1963,
-   "firms": 104,
-   "bytes": 494812
+   "firms": 96,
+   "bytes": 496600
+  },
+  "MA": {
+   "rows": 10304,
+   "lobbyists": 1533,
+   "clients": 1767,
+   "firms": 162,
+   "bytes": 2182528
   },
   "MD": {
-   "csv": [
-    "MD.csv"
-   ],
    "rows": 7193,
    "lobbyists": 828,
    "clients": 1834,
-   "firms": 236,
-   "bytes": 3286574
+   "firms": 227,
+   "bytes": 3288492
   },
   "ME": {
-   "csv": [
-    "ME.csv"
-   ],
    "rows": 923,
    "lobbyists": 296,
    "clients": 401,
-   "firms": 108,
-   "bytes": 365154
+   "firms": 53,
+   "bytes": 366847
+  },
+  "MI": {
+   "rows": 7876,
+   "lobbyists": 2132,
+   "clients": 1964,
+   "firms": 38,
+   "bytes": 1891076
   },
   "MN": {
-   "csv": [
-    "MN.csv"
-   ],
    "rows": 5438,
    "lobbyists": 1694,
    "clients": 1839,
    "firms": 0,
    "bytes": 945166
   },
+  "MO": {
+   "rows": 7055,
+   "lobbyists": 952,
+   "clients": 2472,
+   "firms": 0,
+   "bytes": 1131992
+  },
   "MS": {
-   "csv": [
-    "MS.csv"
-   ],
    "rows": 1530,
    "lobbyists": 453,
    "clients": 873,
@@ -201,9 +176,6 @@
    "bytes": 1466421
   },
   "NC": {
-   "csv": [
-    "NC.csv"
-   ],
    "rows": 3751,
    "lobbyists": 777,
    "clients": 1623,
@@ -211,9 +183,6 @@
    "bytes": 421671
   },
   "NE": {
-   "csv": [
-    "NE.csv"
-   ],
    "rows": 1074,
    "lobbyists": 482,
    "clients": 743,
@@ -221,9 +190,6 @@
    "bytes": 128708
   },
   "NM": {
-   "csv": [
-    "NM.csv"
-   ],
    "rows": 1154,
    "lobbyists": 515,
    "clients": 665,
@@ -231,9 +197,6 @@
    "bytes": 143059
   },
   "NV": {
-   "csv": [
-    "NV.csv"
-   ],
    "rows": 3133,
    "lobbyists": 644,
    "clients": 1090,
@@ -241,21 +204,13 @@
    "bytes": 422448
   },
   "NY": {
-   "csv": [
-    "NY-part1.csv",
-    "NY-part2.csv",
-    "NY-part3.csv"
-   ],
    "rows": 68949,
    "lobbyists": 8383,
    "clients": 4883,
-   "firms": 365,
-   "bytes": 14303566
+   "firms": 359,
+   "bytes": 14303145
   },
   "OH": {
-   "csv": [
-    "OH.csv"
-   ],
    "rows": 7289,
    "lobbyists": 1567,
    "clients": 2703,
@@ -263,9 +218,6 @@
    "bytes": 930145
   },
   "OK": {
-   "csv": [
-    "OK.csv"
-   ],
    "rows": 2566,
    "lobbyists": 806,
    "clients": 1249,
@@ -273,9 +225,6 @@
    "bytes": 536409
   },
   "OR": {
-   "csv": [
-    "OR.csv"
-   ],
    "rows": 3254,
    "lobbyists": 1023,
    "clients": 1280,
@@ -283,9 +232,6 @@
    "bytes": 370131
   },
   "PA": {
-   "csv": [
-    "PA.csv"
-   ],
    "rows": 14130,
    "lobbyists": 1299,
    "clients": 2390,
@@ -293,9 +239,6 @@
    "bytes": 4074814
   },
   "RI": {
-   "csv": [
-    "RI.csv"
-   ],
    "rows": 2330,
    "lobbyists": 595,
    "clients": 631,
@@ -303,9 +246,6 @@
    "bytes": 674435
   },
   "SD": {
-   "csv": [
-    "SD.csv"
-   ],
    "rows": 1351,
    "lobbyists": 842,
    "clients": 537,
@@ -313,9 +253,6 @@
    "bytes": 572836
   },
   "TN": {
-   "csv": [
-    "TN.csv"
-   ],
    "rows": 3186,
    "lobbyists": 755,
    "clients": 1181,
@@ -323,9 +260,6 @@
    "bytes": 1114622
   },
   "TX": {
-   "csv": [
-    "TX.csv"
-   ],
    "rows": 9179,
    "lobbyists": 1612,
    "clients": 3939,
@@ -333,19 +267,13 @@
    "bytes": 1709324
   },
   "UT": {
-   "csv": [
-    "UT.csv"
-   ],
    "rows": 3555,
    "lobbyists": 858,
    "clients": 1876,
-   "firms": 386,
-   "bytes": 467056
+   "firms": 343,
+   "bytes": 478698
   },
   "VT": {
-   "csv": [
-    "VT.csv"
-   ],
    "rows": 1688,
    "lobbyists": 517,
    "clients": 530,
@@ -353,39 +281,27 @@
    "bytes": 470201
   },
   "WA": {
-   "csv": [
-    "WA.csv"
-   ],
    "rows": 4263,
    "lobbyists": 1040,
    "clients": 1703,
-   "firms": 200,
-   "bytes": 1557356
+   "firms": 192,
+   "bytes": 1558030
   },
   "WI": {
-   "csv": [
-    "WI.csv"
-   ],
    "rows": 2232,
    "lobbyists": 763,
    "clients": 953,
-   "firms": 619,
-   "bytes": 668804
+   "firms": 436,
+   "bytes": 691359
   },
   "WV": {
-   "csv": [
-    "WV.csv"
-   ],
    "rows": 1322,
    "lobbyists": 468,
    "clients": 727,
    "firms": 6,
-   "bytes": 190805
+   "bytes": 191337
   },
   "WY": {
-   "csv": [
-    "WY.csv"
-   ],
    "rows": 1207,
    "lobbyists": 386,
    "clients": 519,
@@ -406,9 +322,11 @@
   {
    "code": "AK",
    "name": "Alaska",
-   "status": "pending",
-   "source": "",
-   "note": "Alaska APOC: the directory export answered once, then the site began refusing automated connections; needs a browser export."
+   "status": "complete",
+   "source": "Alaska Public Offices Commission Lobbyist Directory (report year 2026)",
+   "note": "Every 2026 lobbyist\u2013employer registration, with start and termination dates as filed. Contact details are left out.",
+   "spend_source": "Alaska Public Offices Commission Lobbyist Directory",
+   "spend_note": "Compensation terms filed on each 2026 registration (rate or fee and type), as text. Amounts actually paid, from monthly lobbyist and quarterly employer reports, are not yet included."
   },
   {
    "code": "AZ",
@@ -433,7 +351,7 @@
    "source": "CAL-ACCESS raw export (Secretary of State)",
    "note": "2025\u201326 session. Includes subcontracted clients (Form 601 Part 2B). The raw export is missing the registration filings of about 120 firms and 300 employers (including some large Sacramento firms); 9,804 lobbyist\u2013client records for them were added from their 2026 Form 625/635 reports and their lobbyists' 2026 Form 615 reports. Those records have no registration date, because the filing that holds it is missing from the export.",
    "spend_source": "CAL-ACCESS raw export (Secretary of State)",
-   "spend_note": "Form 625 payments each lobbying firm received from each client; Form 635 and 645 quarterly totals for lobbyist employers. The same money can appear on both a firm's 625 and the client's 635, so filter by filer role before adding. 162 reports received in 2026 whose stated period is outside 2026 (late filings for past years or mistyped years) are left out."
+   "spend_note": "Form 625 payments each lobbying firm received from each client; Form 635 and 645 quarterly totals for lobbyist employers. The same money can appear on both a firm's 625 and the client's 635; client totals here use the 635s and firm totals the 625s, so nothing is counted twice. 162 reports received in 2026 whose stated period is outside 2026 (late filings for past years or mistyped years) are left out."
   },
   {
    "code": "CO",
@@ -535,7 +453,7 @@
    "source": "Kentucky Legislative Ethics Commission (agents list Dec 8, 2026; 2026 compensation report) and Executive Branch Ethics Commission (executive agency lobbyist list, Mar 30, 2026)",
    "note": "Legislative agents: pairs on the Legislative Ethics Commission's current list plus pairs with 2026 compensation that have since ended (no dates published). Executive agency lobbyists: the Executive Branch Ethics Commission's most recent list (March 30, 2026), with registration dates; registrations made or ended after March 30 are not reflected.",
    "spend_source": "Kentucky Legislative Ethics Commission compensation and employer statement reports",
-   "spend_note": "Compensation each legislative agent reported per employer per period, and each employer's statement totals, January\u2013August 2026 (Sep\u2013Dec is reported in January 2027). The employer totals include the agents' compensation, so filter by filer type before adding."
+   "spend_note": "Compensation each legislative agent reported per employer per period, and each employer's statement totals, January\u2013August 2026 (Sep\u2013Dec is reported in January 2027). The employer totals include the agents' compensation; client totals here use the employer statements and lobbyist totals the agents' reports, so nothing is counted twice."
   },
   {
    "code": "LA",
@@ -567,16 +485,20 @@
   {
    "code": "MA",
    "name": "Massachusetts",
-   "status": "pending",
-   "source": "",
-   "note": "Massachusetts: public search refuses automated access (403); needs browser export."
+   "status": "complete",
+   "source": "Massachusetts Secretary of the Commonwealth Lobbyist Public Search (registration year 2026 account summaries)",
+   "note": "Every 2026 lobbyist and lobbyist entity, with each client's employed and terminated dates. Clients are registered with the entity, and the entity's lobbyists are listed separately, so each of an entity's lobbyists is shown for each of its clients for the dates both relationships were in force. Contact details are left out.",
+   "spend_source": "Massachusetts Secretary of the Commonwealth Lobbyist Public Search",
+   "spend_note": "Compensation each lobbyist or lobbyist entity disclosed from each client on its 2026 reports filed so far (January\u2013June 2026; the July\u2013December report is due January 15, 2027), from the 2026 account summaries. Expenditures are not yet included."
   },
   {
    "code": "MI",
    "name": "Michigan",
-   "status": "pending",
-   "source": "",
-   "note": "Michigan: the MiTN lobby export page is behind bot protection; needs a browser export."
+   "status": "complete",
+   "source": "Michigan Department of State MiTN Lobby Search (registrants and their Employees lists)",
+   "note": "Every lobbyist (client) registration active at any point in 2026, with each lobbyist agent it listed: individual agents directly, and agent firms expanded to the firm's own listed agents. Dates are the dates the agent was added to or removed from the lobbyist's registration. Non-registered employees are left out.",
+   "spend_source": "",
+   "spend_note": "Not yet added."
   },
   {
    "code": "MN",
@@ -599,9 +521,11 @@
   {
    "code": "MO",
    "name": "Missouri",
-   "status": "pending",
-   "source": "",
-   "note": "Missouri: Excel export works only in a browser."
+   "status": "complete",
+   "source": "Missouri Ethics Commission lobbyist pages (active and terminated lobbyist lists, each lobbyist's principals)",
+   "note": "Every lobbyist\u2013principal pairing in force at any point from Jan 1 to Dec 10, 2026, with the From and To dates on the lobbyist's page. Missouri registers lobbyists with principals but not with firms, so no firm is shown. Contact details are left out.",
+   "spend_source": "",
+   "spend_note": "Missouri lobbyists file monthly expenditure reports, published one report at a time on each lobbyist's page; not yet added."
   },
   {
    "code": "MT",
@@ -817,7 +741,7 @@
    "spend_note": "The state's lobbyist data download contains no expenditure data."
   }
  ],
- "total": 268477,
+ "total": 294276,
  "spending": {
   "fields": [
    "Period start",
@@ -837,7 +761,12 @@
    "Source file and retrieved on",
    "Notes",
    "Spending ID",
-   "Linked record IDs"
+   "Linked record IDs",
+   "_side",
+   "_ck",
+   "_lk",
+   "_fk",
+   "_dup"
   ],
   "header": [
    "Spending ID",
@@ -861,13 +790,23 @@
    "Linked record IDs"
   ],
   "states": {
+   "AK": {
+    "bytes": 149552,
+    "rows": 564,
+    "linked": 564,
+    "compensation": 0,
+    "expenditures": 0,
+    "numeric": 0,
+    "roles": {
+     "Lobbyist": 564
+    },
+    "from": "2026-01-01",
+    "to": "2026-12-31"
+   },
    "AR": {
-    "bytes": 122070,
-    "csv": [
-     "AR.csv"
-    ],
+    "bytes": 170588,
     "rows": 462,
-    "linked": 458,
+    "linked": 462,
     "compensation": 0,
     "expenditures": 456286.65,
     "numeric": 458,
@@ -879,13 +818,9 @@
     "to": "2026-09-30"
    },
    "CA": {
-    "bytes": 12916718,
-    "csv": [
-     "CA-part1.csv",
-     "CA-part2.csv"
-    ],
+    "bytes": 15132228,
     "rows": 27341,
-    "linked": 26510,
+    "linked": 26519,
     "compensation": 578778913.79,
     "expenditures": 161975526.15,
     "numeric": 27341,
@@ -895,15 +830,12 @@
      "Person spending $5,000 or more": 216
     },
     "from": "2024-10-01",
-    "to": "3026-03-31"
+    "to": "2027-09-30"
    },
    "CO": {
-    "bytes": 5998256,
-    "csv": [
-     "CO.csv"
-    ],
+    "bytes": 7443295,
     "rows": 17259,
-    "linked": 17229,
+    "linked": 17238,
     "compensation": 78835089.84,
     "expenditures": 11477609.9,
     "numeric": 17259,
@@ -915,10 +847,7 @@
     "to": "2026-12-31"
    },
    "DE": {
-    "bytes": 506734,
-    "csv": [
-     "DE.csv"
-    ],
+    "bytes": 588169,
     "rows": 1616,
     "linked": 1616,
     "compensation": 0,
@@ -931,11 +860,7 @@
     "to": "2026-12-31"
    },
    "FL": {
-    "bytes": 17548195,
-    "csv": [
-     "FL-part1.csv",
-     "FL-part2.csv"
-    ],
+    "bytes": 25089456,
     "rows": 31764,
     "linked": 31130,
     "compensation": 16000000.0,
@@ -948,10 +873,7 @@
     "to": "2026-12-31"
    },
    "GA": {
-    "bytes": 1603919,
-    "csv": [
-     "GA.csv"
-    ],
+    "bytes": 1890596,
     "rows": 5655,
     "linked": 5595,
     "compensation": 0,
@@ -964,10 +886,7 @@
     "to": "2026-12-07"
    },
    "IA": {
-    "bytes": 1188124,
-    "csv": [
-     "IA.csv"
-    ],
+    "bytes": 1358575,
     "rows": 3221,
     "linked": 3198,
     "compensation": 26366290.39,
@@ -980,10 +899,7 @@
     "to": "2026-06-30"
    },
    "ID": {
-    "bytes": 455176,
-    "csv": [
-     "ID.csv"
-    ],
+    "bytes": 554150,
     "rows": 2018,
     "linked": 2006,
     "compensation": 0,
@@ -996,10 +912,7 @@
     "to": "2026-12-31"
    },
    "IN": {
-    "bytes": 2743481,
-    "csv": [
-     "IN.csv"
-    ],
+    "bytes": 3071867,
     "rows": 6283,
     "linked": 6271,
     "compensation": 50137347.89,
@@ -1013,10 +926,7 @@
     "to": "2026-10-31"
    },
    "KY": {
-    "bytes": 4106267,
-    "csv": [
-     "KY.csv"
-    ],
+    "bytes": 5005945,
     "rows": 19760,
     "linked": 19723,
     "compensation": 42007951.6,
@@ -1030,10 +940,7 @@
     "to": "2026-08-31"
    },
    "LA": {
-    "bytes": 1410203,
-    "csv": [
-     "LA.csv"
-    ],
+    "bytes": 1498507,
     "rows": 2962,
     "linked": 2840,
     "compensation": 0,
@@ -1045,11 +952,22 @@
     "from": "2026-01-01",
     "to": "2026-11-30"
    },
+   "MA": {
+    "bytes": 1154149,
+    "rows": 2938,
+    "linked": 2938,
+    "compensation": 56856364.71,
+    "expenditures": 0,
+    "numeric": 2938,
+    "roles": {
+     "Lobbyist entity": 1720,
+     "Lobbyist": 1218
+    },
+    "from": "2026-01-01",
+    "to": "2026-06-30"
+   },
    "MD": {
-    "bytes": 3670884,
-    "csv": [
-     "MD.csv"
-    ],
+    "bytes": 4267233,
     "rows": 7694,
     "linked": 7694,
     "compensation": 84651044.41,
@@ -1062,10 +980,7 @@
     "to": "2026-12-06"
    },
    "ME": {
-    "bytes": 421526,
-    "csv": [
-     "ME.csv"
-    ],
+    "bytes": 493957,
     "rows": 1378,
     "linked": 1367,
     "compensation": 3244875.97,
@@ -1078,10 +993,7 @@
     "to": "2026-12-31"
    },
    "NE": {
-    "bytes": 341230,
-    "csv": [
-     "NE.csv"
-    ],
+    "bytes": 424876,
     "rows": 1684,
     "linked": 1594,
     "compensation": 12854820.61,
@@ -1095,10 +1007,7 @@
     "to": "2026-06-30"
    },
    "NY": {
-    "bytes": 3555182,
-    "csv": [
-     "NY.csv"
-    ],
+    "bytes": 4117127,
     "rows": 5567,
     "linked": 5535,
     "compensation": 178926219.0,
@@ -1111,10 +1020,7 @@
     "to": "2026-12-31"
    },
    "OH": {
-    "bytes": 384999,
-    "csv": [
-     "OH.csv"
-    ],
+    "bytes": 466700,
     "rows": 1664,
     "linked": 1656,
     "compensation": 0,
@@ -1128,10 +1034,7 @@
     "to": "2026-12-31"
    },
    "OK": {
-    "bytes": 2655123,
-    "csv": [
-     "OK.csv"
-    ],
+    "bytes": 2810955,
     "rows": 5451,
     "linked": 5444,
     "compensation": 0,
@@ -1144,10 +1047,7 @@
     "to": "2026-07-20"
    },
    "OR": {
-    "bytes": 1358158,
-    "csv": [
-     "OR.csv"
-    ],
+    "bytes": 1569497,
     "rows": 6396,
     "linked": 6396,
     "compensation": 0,
@@ -1161,12 +1061,9 @@
     "to": "2026-09-30"
    },
    "PA": {
-    "bytes": 4062843,
-    "csv": [
-     "PA.csv"
-    ],
+    "bytes": 5215350,
     "rows": 7490,
-    "linked": 6930,
+    "linked": 7063,
     "compensation": 0,
     "expenditures": 114803173.0,
     "numeric": 6885,
@@ -1179,10 +1076,7 @@
     "to": "2026-09-30"
    },
    "RI": {
-    "bytes": 333801,
-    "csv": [
-     "RI.csv"
-    ],
+    "bytes": 391449,
     "rows": 1020,
     "linked": 1020,
     "compensation": 0,
@@ -1195,10 +1089,7 @@
     "to": "2026-12-31"
    },
    "SD": {
-    "bytes": 881847,
-    "csv": [
-     "SD.csv"
-    ],
+    "bytes": 995568,
     "rows": 2058,
     "linked": 2033,
     "compensation": 0,
@@ -1212,10 +1103,7 @@
     "to": "2026-03-31"
    },
    "TX": {
-    "bytes": 6636726,
-    "csv": [
-     "TX.csv"
-    ],
+    "bytes": 7375281,
     "rows": 19184,
     "linked": 19117,
     "compensation": 26000.0,
@@ -1228,10 +1116,7 @@
     "to": "2026-12-31"
    },
    "UT": {
-    "bytes": 129862,
-    "csv": [
-     "UT.csv"
-    ],
+    "bytes": 142976,
     "rows": 498,
     "linked": 481,
     "compensation": 0,
@@ -1245,12 +1130,9 @@
     "to": "2026-12-31"
    },
    "WA": {
-    "bytes": 10266032,
-    "csv": [
-     "WA.csv"
-    ],
+    "bytes": 11758457,
     "rows": 31986,
-    "linked": 31486,
+    "linked": 31402,
     "compensation": 78134508.84,
     "expenditures": 30914225.47,
     "numeric": 31986,
@@ -1261,10 +1143,7 @@
     "to": "2026-12-31"
    },
    "WI": {
-    "bytes": 317513,
-    "csv": [
-     "WI.csv"
-    ],
+    "bytes": 354571,
     "rows": 909,
     "linked": 900,
     "compensation": 0,
@@ -1277,6 +1156,6 @@
     "to": "2026-12-31"
    }
   },
-  "total": 211320
+  "total": 214822
  }
 }

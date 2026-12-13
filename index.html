@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>State Lobbyist Search 2026</title>
-<meta name="description" content="Search lobbyists registered in US states between January 1 and December 10, 2026, by lobbyist, client, firm and state, with a source link for every field.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Crect width=%2716%27 height=%2716%27 rx=%273%27 fill=%27%231f5fbf%27/%3E%3C/svg%3E">
+<meta name="description" content="Search lobbyists, clients and firms registered in US states in 2026, with reported lobbying spending and the official source for every figure.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Crect width=%2716%27 height=%2716%27 rx=%273%27 fill=%27%23173f73%27/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -13,14 +13,14 @@
   <div class="wrap">
     <div class="brand">
       <h1>State Lobbyist Search <span>2026</span></h1>
-      <p id="tagline">Lobbyists registered in US states at any point from Jan 1 to Dec 10, 2026, with the official source for every field.</p>
+      <p id="tagline">Who lobbied US state governments from Jan 1 to Dec 10, 2026, for whom, and what was reported spent, with the official source for every figure.</p>
     </div>
     <nav class="tabs" role="tablist">
-      <button role="tab" data-view="records" class="on">Records</button>
+      <button role="tab" data-view="clients" class="on">Clients</button>
       <button role="tab" data-view="lobbyists">Lobbyists</button>
-      <button role="tab" data-view="clients">Clients</button>
       <button role="tab" data-view="firms">Firms</button>
-      <button role="tab" data-view="spending">Spending</button>
+      <button role="tab" data-view="records">Registrations</button>
+      <button role="tab" data-view="spending">Spending reports</button>
       <button role="tab" data-view="coverage">Coverage</button>
       <button role="tab" data-view="about">About</button>
     </nav>
@@ -46,7 +46,7 @@
           <option value="name">Lobbyist</option>
           <option value="client">Client</option>
           <option value="firm">Firm</option>
-          <option value="id">Record, state or spending ID</option>
+          <option value="id">Record or state ID</option>
         </select>
       </label>
       <label>
@@ -70,30 +70,45 @@
       <label class="regonly"><span class="lbl">to</span><input id="rto" type="date"></label>
       <label class="regonly"><span class="lbl">Active on</span><input id="acton" type="date" min="2026-01-01" max="2026-12-10" title="Registration covers this date (where dates are published)"></label>
       <label class="chk regonly"><input id="hasfirm" type="checkbox"> Has firm</label>
-      <label class="sponly" hidden><span class="lbl">Filed by</span><select id="sprole"><option value="">Anyone</option></select></label>
       <label class="sponly" hidden><span class="lbl">Period from</span><input id="spfrom" type="date" title="Report period ends on or after this date"></label>
       <label class="sponly" hidden><span class="lbl">to</span><input id="spto" type="date" title="Report period starts on or before this date"></label>
       <label class="sponly" hidden><span class="lbl">Amounts</span><select id="spamt">
-        <option value="">All reports</option><option value="num">With a dollar amount</option><option value="comp">Compensation reported</option><option value="exp">Expenditures reported</option><option value="text">No dollar figure (range, rate or scanned report)</option><option value="pos">Amount above $0</option>
+        <option value="">All report lines</option><option value="num">With a dollar amount</option><option value="comp">Compensation reported</option><option value="exp">Expenditures reported</option><option value="text">No dollar figure (range, rate or scanned report)</option><option value="pos">Amount above $0</option>
       </select></label>
-      <label class="sponly" hidden><span class="lbl">Group by</span><select id="spgrp">
-        <option value="">No grouping (each report line)</option><option value="client">Client / principal</option><option value="lob">Lobbyist or filer</option><option value="firm">Firm</option><option value="state">State</option><option value="role">State and filer type</option>
+      <label class="sponly" hidden><span class="lbl">Show</span><select id="spgrp">
+        <option value="">Each report line</option><option value="client">Totals by client</option><option value="lob">Totals by lobbyist</option><option value="firm">Totals by firm</option><option value="state">Totals by state</option>
       </select></label>
       <button id="reset" type="button" class="ghost">Clear</button>
+      <span class="spacer"></span>
+      <button id="copylink" type="button" class="ghost">Copy link to this view</button>
     </div>
   </section>
 
-  <section id="view-records" class="view">
-    <div class="resbar">
-      <span id="count" aria-live="polite"></span>
-      <span class="spacer"></span>
-      <button id="export" type="button">Download results (CSV)</button>
-      <button id="copylink" type="button" class="ghost">Copy link to this search</button>
-    </div>
+  <section id="view-clients" class="view">
+    <div class="resbar"><span class="gcount"></span></div>
+    <p class="scope small"></p>
+    <div class="tablewrap"><table class="ent"><thead></thead><tbody></tbody></table></div>
+    <div class="pager"></div>
+  </section>
+  <section id="view-lobbyists" class="view" hidden>
+    <div class="resbar"><span class="gcount"></span></div>
+    <p class="scope small"></p>
+    <div class="tablewrap"><table class="ent"><thead></thead><tbody></tbody></table></div>
+    <div class="pager"></div>
+  </section>
+  <section id="view-firms" class="view" hidden>
+    <div class="resbar"><span class="gcount"></span></div>
+    <p class="scope small"></p>
+    <div class="tablewrap"><table class="ent"><thead></thead><tbody></tbody></table></div>
+    <div class="pager"></div>
+  </section>
+
+  <section id="view-records" class="view" hidden>
+    <div class="resbar"><span id="count" aria-live="polite"></span></div>
     <div class="tablewrap">
       <table id="tbl">
         <thead><tr>
-          <th data-k="0">Lobbyist</th><th data-k="1">Firm</th><th data-k="2">Client / organization</th>
+          <th data-k="0">Lobbyist</th><th data-k="1">Firm</th><th data-k="2">Client</th>
           <th data-k="st">State</th><th data-k="3">Registered</th><th data-k="4">Terminated</th><th data-k="9">Status</th>
         </tr></thead>
         <tbody></tbody>
@@ -102,17 +117,8 @@
     <div class="pager" id="pager"></div>
   </section>
 
-  <section id="view-lobbyists" class="view" hidden><div class="resbar"><span class="gcount"></span></div><div class="glist"></div><div class="pager"></div></section>
-  <section id="view-clients" class="view" hidden><div class="resbar"><span class="gcount"></span></div><div class="glist"></div><div class="pager"></div></section>
-  <section id="view-firms" class="view" hidden><div class="resbar"><span class="gcount"></span></div><div class="glist"></div><div class="pager"></div></section>
-
   <section id="view-spending" class="view" hidden>
-    <div class="resbar">
-      <span id="spcount" aria-live="polite"></span>
-      <span class="spacer"></span>
-      <button id="spexport" type="button">Download results (CSV)</button>
-      <button id="spcopylink" type="button" class="ghost">Copy link to this search</button>
-    </div>
+    <div class="resbar"><span id="spcount" aria-live="polite"></span></div>
     <div id="sptotals" class="totals"></div>
     <div class="tablewrap">
       <table id="sptbl">
@@ -126,46 +132,41 @@
   <section id="view-coverage" class="view" hidden>
     <h2>Coverage by state</h2>
     <p id="covsum"></p>
-    <div class="tablewrap"><table id="covtbl"><thead><tr><th>State</th><th>Status</th><th class="num">Records</th><th class="num">Lobbyists</th><th class="num">Clients</th><th>Source</th><th>Notes and known gaps</th><th>Download</th><th>Spending reports</th></tr></thead><tbody></tbody></table></div>
+    <div class="tablewrap"><table id="covtbl"><thead><tr><th data-k="name">State</th><th data-k="status">Registrations</th><th data-k="rows" class="num">Records</th><th data-k="lobbyists" class="num">Lobbyists</th><th data-k="clients" class="num">Clients</th><th data-k="sp" class="num">Spending report lines</th><th data-k="sptot" class="num">Reported spending</th><th class="nosort">Sources, notes and known gaps</th></tr></thead><tbody></tbody></table></div>
   </section>
 
   <section id="view-about" class="view prose" hidden>
     <h2>About this database</h2>
-    <p>Each record is one lobbyist–client registration in one state. A record is included if the registration was in force at any point from <b>January 1 to December 10, 2026</b>, including registrations made before 2026. Every field links to the official page or file it came from.</p>
-    <h3>How to read a record</h3>
+    <p>This site lists every lobbyist registration in force in a US state at any point from <b>January 1 to December 10, 2026</b>, including registrations made before 2026, and the lobbying compensation and expenditures that states publish for report periods covering any part of 2026. Every value comes from a state government source, linked from the record.</p>
+    <h3>Clients, lobbyists and firms</h3>
     <ul>
-      <li><b>Registered</b> and <b>Terminated</b> are the dates as filed with the state. A blank means the state does not publish that date (see the record's <i>Date confidence</i>), not that the registration has no date.</li>
-      <li><b>Status</b> is the state of the registration when the data was collected.</li>
-      <li>Names are kept as filed, so one person can appear as “Smith, Jane A” in one state and “Jane Smith” in another. Search matches words in any order to bridge this.</li>
-      <li>States differ: some register by session or fiscal year, some list firms, some do not publish clients. The Coverage tab gives each state's source and gaps.</li>
+      <li>The <b>Clients</b>, <b>Lobbyists</b> and <b>Firms</b> tabs add up registrations and reported spending for each name. Click a column heading to sort, and click a name to open its profile: who they hired or worked for, state by state, with the spending reported for each.</li>
+      <li>A client is matched across states by its name as filed, ignoring punctuation and endings such as Inc. or LLC. A lobbyist is matched within one state, because different people can share a name.</li>
+      <li>Where a filing named the client itself as the lobbyist's firm (an employee lobbying for their own employer), the organization is shown only as the client. The original wording is kept in the record's notes.</li>
     </ul>
-    <h3>Spending</h3>
-    <p>The <b>Spending</b> tab holds the lobbying compensation and expenditure figures that states publish, for reports covering any part of 2026. Each row is one line of one report as filed: for example, what a firm says it received from one client in a quarter, what a client says it paid one lobbyist, or one lobbyist's gift or meal expense. Each row links to the report or data file it came from, and to the registration records it belongs to.</p>
+    <h3>How spending is added up</h3>
     <ul>
-      <li><b>Compensation</b> is pay for lobbying; <b>Expenditures</b> are other lobbying costs (meals, gifts, events, reimbursed expenses). <b>Total</b> is the total as filed, where the report gives one.</li>
-      <li>States report different things, to different levels of detail. Some report per client, some per lobbyist only, some only expenses and not pay. The Coverage tab says what each state publishes.</li>
-      <li>Where a state files amounts as ranges (Florida under $50,000, Texas) or rates (Rhode Island), the range is shown under <i>As filed</i> and is not added to any total. Where a state publishes reports only as scanned documents (South Dakota), each report is listed with a link to it and no amount.</li>
-      <li>Totals add up the rows in the current results. In some states both sides file (in California, a lobbying firm reports what it received and the client reports what it paid), so the same money can appear twice. Choose one <i>Filed by</i> type before adding up.</li>
+      <li><b>Compensation</b> is pay for lobbying. <b>Expenditures</b> are other lobbying costs, such as meals, gifts, events, advertising and reimbursed expenses.</li>
+      <li>In some states both sides report the same money: a firm reports what it received, and its client reports what it paid. So that nothing is counted twice, a <b>client's total</b> uses the client's own reports where the state has them, and otherwise what its lobbyists and firms reported. A <b>lobbyist's or firm's total</b> uses their own reports where the state has them, and otherwise what clients reported paying them. Each profile says which reports were used, state by state.</li>
+      <li>When several lobbyists at one firm report the same payment from the same client for the same period, it is counted once in the client's and the firm's totals.</li>
+      <li>Where a state files amounts as ranges (Florida under $50,000, Texas) or rates (Rhode Island), or publishes reports only as scanned documents (South Dakota), the report is listed without a dollar figure and is not in any total.</li>
+      <li>Every total says which report periods and states it covers. States set their own periods (monthly, quarterly, by session or fiscal year), so a total can include months before 2026 when a report period started in 2025.</li>
       <li>Reports for late 2026 are still being filed. Most states' last-quarter or second-half reports are due in January or February 2027.</li>
+      <li>A blank or a dash means the state does not publish that figure, which is different from $0.</li>
     </ul>
-    <h3>Search tips</h3>
+    <h3>Registrations</h3>
     <ul>
-      <li>“All words, any order” finds <i>jane smith</i> in “SMITH, JANE A.”</li>
-      <li>Use <i>Look in</i> to search only lobbyists, clients or firms.</li>
-      <li>The Lobbyists, Clients and Firms tabs group the current results, for example every client of one lobbyist across states.</li>
-      <li>Every search has its own link (Copy link) and can be downloaded as CSV.</li>
-      <li>The search box and state picker also filter the Spending tab. Open a record to see the spending reported for it.</li>
+      <li>Each registration is one lobbyist–client pairing in one state. <b>Registered</b> and <b>Terminated</b> are the dates as filed. A blank means the state does not publish that date.</li>
+      <li>Names are kept as filed, so one person can appear as “Smith, Jane A” in one state and “Jane Smith” in another. Search matches words in any order to bridge this.</li>
+      <li>States differ: some register by session or fiscal year, some list firms, some do not publish clients. The Coverage tab gives each state's sources and gaps.</li>
     </ul>
-    <h3>Data</h3>
-    <p id="dl"></p>
-    <p id="spdl"></p>
     <p class="small">Washington data is subject to a condition of release: not for commercial use (RCW 42.56.070(8)). Check each state's terms before reuse.</p>
   </section>
 </main>
 
-<aside id="drawer" class="drawer" hidden aria-label="Record detail">
-  <div class="dhead"><h2 id="dtitle"></h2><button id="dclose" type="button" aria-label="Close">×</button></div>
-  <dl id="dbody"></dl>
+<aside id="drawer" class="drawer" hidden aria-label="Details">
+  <div class="dhead"><button id="dback" type="button" class="ghost" hidden>‹ Back</button><div class="dtitlebox"><h2 id="dtitle"></h2><p id="dsub" class="small"></p></div><button id="dclose" type="button" aria-label="Close">×</button></div>
+  <div id="dbody"></div>
 </aside>
 
 <footer class="wrap foot"><span id="built"></span></footer>

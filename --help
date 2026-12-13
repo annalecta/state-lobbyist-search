@@ -1,0 +1,428 @@
+[
+ {
+  "code": "AL",
+  "name": "Alabama",
+  "status": "partial",
+  "source": "Alabama Ethics Commission 2026 Registered Lobbyist List (Excel and PDF with principals)",
+  "note": "Lobbyist\u2013principal pairs from the state's list. Registration dates are not published, and lobbyists terminated earlier in 2026 may not appear.",
+  "spend_source": "",
+  "spend_note": "Quarterly lobbyist reports are filed as individual PDF forms; not yet added."
+ },
+ {
+  "code": "AK",
+  "name": "Alaska",
+  "status": "complete",
+  "source": "Alaska Public Offices Commission Lobbyist Directory (report year 2026)",
+  "note": "Every 2026 lobbyist\u2013employer registration, with start and termination dates as filed. Contact details are left out.",
+  "spend_source": "Alaska Public Offices Commission Lobbyist Directory",
+  "spend_note": "Compensation terms filed on each 2026 registration (rate or fee and type), as text. Amounts actually paid, from monthly lobbyist and quarterly employer reports, are not yet included."
+ },
+ {
+  "code": "AZ",
+  "name": "Arizona",
+  "status": "pending",
+  "source": "",
+  "note": "Arizona: site blocks automated download; needs browser export."
+ },
+ {
+  "code": "AR",
+  "name": "Arkansas",
+  "status": "complete",
+  "source": "Arkansas Secretary of State Financial Disclosure lobbyist and client search",
+  "note": "2026 lobbying year. Client affiliation start and end dates; firm clients are listed under each of the firm's lobbyists.",
+  "spend_source": "Arkansas Secretary of State Financial Disclosure, lobbyist activity reports",
+  "spend_note": "Expenditures per transaction from 2026 monthly (General Assembly) and quarterly lobbyist reports, per client. Arkansas does not require lobbyists to report compensation."
+ },
+ {
+  "code": "CA",
+  "name": "California",
+  "status": "complete",
+  "source": "CAL-ACCESS raw export (Secretary of State)",
+  "note": "2025\u201326 session. Includes subcontracted clients (Form 601 Part 2B). The raw export is missing the registration filings of about 120 firms and 300 employers (including some large Sacramento firms); 9,804 lobbyist\u2013client records for them were added from their 2026 Form 625/635 reports and their lobbyists' 2026 Form 615 reports. Those records have no registration date, because the filing that holds it is missing from the export.",
+  "spend_source": "CAL-ACCESS raw export (Secretary of State)",
+  "spend_note": "Form 625 payments each lobbying firm received from each client; Form 635 and 645 quarterly totals for lobbyist employers. The same money can appear on both a firm's 625 and the client's 635, so filter by filer role before adding. 162 reports received in 2026 whose stated period is outside 2026 (late filings for past years or mistyped years) are left out."
+ },
+ {
+  "code": "CO",
+  "name": "Colorado",
+  "status": "complete",
+  "source": "Colorado Secretary of State open data",
+  "note": "Fiscal years 2025\u201326 and 2026\u201327. Registration date = client start date.",
+  "spend_source": "Colorado Secretary of State open data",
+  "spend_note": "Monthly income each professional lobbyist reports from each client, monthly lobbyist expenditures, and state agency lobbyist funds."
+ },
+ {
+  "code": "CT",
+  "name": "Connecticut",
+  "status": "pending",
+  "source": "",
+  "note": "Connecticut: filing app refuses automated connections."
+ },
+ {
+  "code": "DE",
+  "name": "Delaware",
+  "status": "complete",
+  "source": "Delaware Public Integrity Commission, Public Integrity Reporting System API",
+  "note": "Lobbyist\u2013employer links active at any time from Jan 1 to Dec 10, 2026, with start and end dates. Delaware registrations do not expire annually.",
+  "spend_source": "Delaware Public Integrity Commission (PIRS)",
+  "spend_note": "Lobbyist quarterly expense totals per employer for 2026, for lobbyists registered in 2026 (the state's employer list also names past lobbyists; those with no 2026 registration and no 2026 spending are left out). Delaware does not require compensation to be reported."
+ },
+ {
+  "code": "FL",
+  "name": "Florida",
+  "status": "complete",
+  "source": "Florida Lobbyist Registration Office / Commission on Ethics",
+  "note": "Legislative and executive 2026 registrations.",
+  "spend_source": "Florida Lobbyist Registration Office compensation reports",
+  "spend_note": "Quarterly compensation per firm and principal, legislative and executive branch, Q1\u2013Q3 2026 plus Q4 reports already filed (Q4 is due Feb 2027). Amounts under $50,000 are filed as ranges and kept as filed."
+ },
+ {
+  "code": "GA",
+  "name": "Georgia",
+  "status": "complete",
+  "source": "Georgia Ethics Commission PeachFile",
+  "note": "2026 registrations with client registered and terminated dates. 2027 registrations excluded.",
+  "spend_source": "Georgia Ethics Commission PeachFile",
+  "spend_note": "Itemized lobbyist expenditures on public officers in 2026. Georgia does not require compensation to be reported."
+ },
+ {
+  "code": "HI",
+  "name": "Hawaii",
+  "status": "pending",
+  "source": "",
+  "note": "Hawaii: registrations are in the Ethics Commission's Salesforce portal, which renders only in a browser; needs a browser export."
+ },
+ {
+  "code": "ID",
+  "name": "Idaho",
+  "status": "complete",
+  "source": "Idaho Secretary of State Sunshine lobbyist data",
+  "note": "2026 lobbying year. Lobbyist registration date and employer termination dates as filed. Idaho does not record lobbying firms.",
+  "spend_source": "Idaho Secretary of State Sunshine",
+  "spend_note": "2026 lobbyist expenditures by category and client. Idaho does not require compensation to be reported."
+ },
+ {
+  "code": "IL",
+  "name": "Illinois",
+  "status": "pending",
+  "source": "",
+  "note": "Illinois: the Secretary of State's lobbyist search could not be reached; needs a browser export."
+ },
+ {
+  "code": "IN",
+  "name": "Indiana",
+  "status": "complete",
+  "source": "Indiana Lobby Registration Commission",
+  "note": "Registration years 2026 (Nov 2025\u2013Oct 2026) and 2027 (from Nov 1, 2026). Terminations are flagged but undated.",
+  "spend_source": "Indiana Lobby Registration Commission activity reports",
+  "spend_note": "Compensation and expenditures from each compensated lobbyist's activity report per client and each employer's activity report, for the first (Nov 2025 \u2013 Apr 2026) and second (May \u2013 Oct 2026) periods of registration year 2026; latest version of each report. An employer's report and its lobbyists' reports can cover the same payments."
+ },
+ {
+  "code": "IA",
+  "name": "Iowa",
+  "status": "complete",
+  "source": "Iowa Legislature lobbyist filings",
+  "note": "2025 and 2026 sessions, both branches.",
+  "spend_source": "Iowa Legislature lobbyist client reports",
+  "spend_note": "Amount each client reports paying each lobbyist for July 2025 \u2013 June 2026 (filed by July 31, 2026). The July 2026 \u2013 June 2027 reports are not due until 2027."
+ },
+ {
+  "code": "KS",
+  "name": "Kansas",
+  "status": "complete",
+  "source": "Kansas Secretary of State lobbyist directory",
+  "note": "2026 directory with registration and client termination dates.",
+  "spend_source": "",
+  "spend_note": "The Public Disclosure Commission publishes lobbyist expenditure summaries as PDFs months after each period; none for 2026 were posted when this was collected, and the state's search tool holds only older years."
+ },
+ {
+  "code": "KY",
+  "name": "Kentucky",
+  "status": "partial",
+  "source": "Kentucky Legislative Ethics Commission (agents list Dec 8, 2026; 2026 compensation report) and Executive Branch Ethics Commission (executive agency lobbyist list, Mar 30, 2026)",
+  "note": "Legislative agents: pairs on the Legislative Ethics Commission's current list plus pairs with 2026 compensation that have since ended (no dates published). Executive agency lobbyists: the Executive Branch Ethics Commission's most recent list (March 30, 2026), with registration dates; registrations made or ended after March 30 are not reflected.",
+  "spend_source": "Kentucky Legislative Ethics Commission compensation and employer statement reports",
+  "spend_note": "Compensation each legislative agent reported per employer per period, and each employer's statement totals, January\u2013August 2026 (Sep\u2013Dec is reported in January 2027). The employer totals include the agents' compensation, so filter by filer type before adding."
+ },
+ {
+  "code": "LA",
+  "name": "Louisiana",
+  "status": "partial",
+  "source": "Louisiana Board of Ethics current lobbyist list",
+  "note": "Current registrations only: representations that ended earlier in 2026 may be missing.",
+  "spend_source": "Louisiana Board of Ethics expenditure report search",
+  "spend_note": "Itemized lobbyist expenditures on public servants and group events from monthly reports, January 2026 on. Louisiana does not require compensation to be reported, and the reports do not name the client for each expenditure."
+ },
+ {
+  "code": "ME",
+  "name": "Maine",
+  "status": "partial",
+  "source": "Maine Ethics Commission lobbying disclosure site (mainelobbying.com)",
+  "note": "Lobbying years Dec 2025\u2013Nov 2026 and Dec 2026\u2013Nov 2027 (registrations filed by Dec 10). Principal lobbyists and lobbyist associates. Registration and termination dates are not shown publicly, and it is not stated whether terminated registrations stay listed.",
+  "spend_source": "Maine Ethics Commission lobbying disclosure",
+  "spend_note": "Monthly compensation and expenditures each lobbyist reports per client in 2026."
+ },
+ {
+  "code": "MD",
+  "name": "Maryland",
+  "status": "complete",
+  "source": "Maryland State Ethics Commission lobbying registrations export",
+  "note": "Lobbying years Nov 2025\u2013Oct 2026 and Nov 2026\u2013Oct 2027 (registrations starting by Dec 10, 2026). Registration period start and end dates as filed.",
+  "spend_source": "Maryland State Ethics Commission activity reports",
+  "spend_note": "Compensation and expenses per lobbyist and employer for the reports covering Nov 2025 \u2013 Apr 2026 and May \u2013 Oct 2026."
+ },
+ {
+  "code": "MA",
+  "name": "Massachusetts",
+  "status": "pending",
+  "source": "",
+  "note": "Massachusetts: public search refuses automated access (403); needs browser export."
+ },
+ {
+  "code": "MI",
+  "name": "Michigan",
+  "status": "complete",
+  "source": "Michigan Department of State MiTN Lobby Search (registrants and their Employees lists)",
+  "note": "Every lobbyist (client) registration active at any point in 2026, with each lobbyist agent it listed: individual agents directly, and agent firms expanded to the firm's own listed agents. Dates are the dates the agent was added to or removed from the lobbyist's registration. Non-registered employees are left out.",
+  "spend_source": "",
+  "spend_note": "Not yet added."
+ },
+ {
+  "code": "MN",
+  "name": "Minnesota",
+  "status": "partial",
+  "source": "Minnesota Campaign Finance Board active-lobbyist download",
+  "note": "Active registrations only: lobbyists and associations terminated earlier in 2026 are missing.",
+  "spend_source": "",
+  "spend_note": "Principal reports for 2026 are due March 2027. The 2026 lobbyist disbursement reports are available only through the Campaign Finance Board's report viewer, which could not be used here."
+ },
+ {
+  "code": "MS",
+  "name": "Mississippi",
+  "status": "partial",
+  "source": "Mississippi Secretary of State lobbying portal, Lobbyist Directory Search",
+  "note": "2026 registrations with filing dates. Terminations are filed as separate reports and are not included.",
+  "spend_source": "",
+  "spend_note": "Lobbyist and client reports are published as PDFs; not yet added."
+ },
+ {
+  "code": "MO",
+  "name": "Missouri",
+  "status": "pending",
+  "source": "",
+  "note": "Missouri: Excel export works only in a browser."
+ },
+ {
+  "code": "MT",
+  "name": "Montana",
+  "status": "pending",
+  "source": "",
+  "note": "Montana: the public search refuses automated connections; needs a browser export."
+ },
+ {
+  "code": "NE",
+  "name": "Nebraska",
+  "status": "complete",
+  "source": "Nebraska Clerk of the Legislature principal list",
+  "note": "2026 registrations with withdrawal dates.",
+  "spend_source": "Nebraska Clerk of the Legislature quarterly reports of principals and lobbyists",
+  "spend_note": "April\u2013June 2026 quarterly reports by principal, with each lobbyist's compensation received and each principal's lobbyist compensation paid and other expenditures. The Clerk publishes only the current quarter's file, which was April\u2013June 2026 (printed Aug 13, 2026) when collected; the principal and lobbyist rows can describe the same payments."
+ },
+ {
+  "code": "NV",
+  "name": "Nevada",
+  "status": "complete",
+  "source": "Nevada Legislative Counsel Bureau",
+  "note": "2025\u201326 interim, 2025 special session and 2027-session registrations filed by Dec 10 (flagged).",
+  "spend_source": "",
+  "spend_note": "Nevada lobbyists report expenditures only for months the Legislature is in session. There was no session in 2026 (the 2025 special session was in November 2025), so there are no 2026 reports."
+ },
+ {
+  "code": "NH",
+  "name": "New Hampshire",
+  "status": "pending",
+  "source": "",
+  "note": "New Hampshire: the Secretary of State site blocks automated access; needs browser export."
+ },
+ {
+  "code": "NJ",
+  "name": "New Jersey",
+  "status": "pending",
+  "source": "",
+  "note": "New Jersey ELEC: bot protection blocks automated download."
+ },
+ {
+  "code": "NM",
+  "name": "New Mexico",
+  "status": "complete",
+  "source": "New Mexico Secretary of State CFIS lobbyist\u2013employer index (2026) and lobbyist client lists",
+  "note": "2026 registrations. Registration date is the employment date each lobbyist filed for the employer; termination dates where filed.",
+  "spend_source": "",
+  "spend_note": "Not yet added."
+ },
+ {
+  "code": "NY",
+  "name": "New York",
+  "status": "partial",
+  "source": "New York COELIG open data",
+  "note": "Feed last updated 2026-10-20; later filings are not yet included. Registration and end dates are the contract start and end dates filed on each statement of registration.",
+  "spend_source": "New York COELIG open data (client semi-annual reports)",
+  "spend_note": "Compensation and expenses each client reports paying each lobbyist, January\u2013June 2026. Jul\u2013Dec reports are due Jan 2027. The bi-monthly lobbyist report feed did not respond and is not yet included."
+ },
+ {
+  "code": "NC",
+  "name": "North Carolina",
+  "status": "complete",
+  "source": "NC Secretary of State lobbyist directories",
+  "note": "Union of eight 2026 directories (Jan 31 \u2013 Nov 23); dates not published. Rebuilt Dec 11 to remove page-footer text that had been read as part of client names.",
+  "spend_source": "",
+  "spend_note": "2026 expense reports are individual filings on each lobbyist's and principal's page; the state's compilation for 2026 is published after the year ends (the 2025 compilation is the latest)."
+ },
+ {
+  "code": "ND",
+  "name": "North Dakota",
+  "status": "pending",
+  "source": "",
+  "note": "North Dakota: the FirstStop lobbyist search sits behind a security check; needs a browser."
+ },
+ {
+  "code": "OH",
+  "name": "Ohio",
+  "status": "partial",
+  "source": "Ohio Joint Legislative Ethics Committee (JLEC) agent activity lists",
+  "note": "Every agent\u2013employer engagement JLEC lists as active in 2026 (legislative, executive and retirement system), with status on 2026-12-10 from JLEC's list of agents active on that date. JLEC does not publish engagement start or end dates, so dates are blank.",
+  "spend_source": "Ohio JLEC expenditure searches (CSV exports)",
+  "spend_note": "Itemized and non-itemized agent expenditures (gifts, meals, events) on 2026 activity reports, all branches. Ohio does not require compensation to be reported; the Sep\u2013Dec 2026 reports are due January 2027."
+ },
+ {
+  "code": "OK",
+  "name": "Oklahoma",
+  "status": "partial",
+  "source": "Oklahoma Ethics Commission Guardian system",
+  "note": "Lobbyist\u2013principal links for lobbyists active in 2026. Registration date is the lobbyist's 2026 registration filing date; principal-level start and end dates are not published.",
+  "spend_source": "Oklahoma Ethics Commission Guardian bulk download",
+  "spend_note": "2026 lobbyist expenditures (gifts, meals, events) per lobbyist, with the client where given. The state file was last refreshed Oct 7, 2026. Oklahoma does not require compensation to be reported."
+ },
+ {
+  "code": "OR",
+  "name": "Oregon",
+  "status": "complete",
+  "source": "Oregon Government Ethics Commission EFS public records (Registrations export, 2026-2027)",
+  "note": "Registrations for the 2026-2027 period that were active, terminated, pending or awaiting client confirmation (cancelled and declined registrations left out). Registration dates as filed; the export gives no termination dates.",
+  "spend_source": "Oregon Government Ethics Commission EFS expenditure exports",
+  "spend_note": "Quarterly expenditure totals for Q1\u2013Q3 2026 reported by each client/employer (which include amounts paid to lobbyists) and by each lobbyist. Q4 is due January 2027."
+ },
+ {
+  "code": "PA",
+  "name": "Pennsylvania",
+  "status": "complete",
+  "source": "Pennsylvania Department of State lobbying disclosure, public search Registration export",
+  "note": "2025\u20132026 registration period. One record per lobbyist\u2013principal affiliation in force at any point in 2026, with the affiliation start and end dates as filed; firm shown where the lobbyist and the principal are both affiliated with it. Principals that list only a firm are shown with the firm's lobbyists.",
+  "spend_source": "Pennsylvania Department of State quarterly expense reports (Expenses export)",
+  "spend_note": "Total lobbying cost on each 2026 quarterly expense report (Q1\u2013Q3; Q4 is due Jan 2027), mainly by principals, with the direct, indirect and gift parts as filed. Compensation is not reported separately; it is part of direct communication costs."
+ },
+ {
+  "code": "RI",
+  "name": "Rhode Island",
+  "status": "partial",
+  "source": "Rhode Island Department of State Lobby Tracker",
+  "note": "2026 session lobbyist \u2192 firm \u2192 entity links, with relationship start and end dates from entity profiles where they match (about 90%). One lobbyist (William J. Murphy) could not be loaded because the state site returned an error.",
+  "spend_source": "Rhode Island Lobby Tracker",
+  "spend_note": "Agreed compensation rate on each 2026 lobbyist\u2013client relationship, as text (not an amount paid)."
+ },
+ {
+  "code": "SC",
+  "name": "South Carolina",
+  "status": "pending",
+  "source": "",
+  "note": "South Carolina: the list and compilation reports render only in a browser; needs a browser export."
+ },
+ {
+  "code": "SD",
+  "name": "South Dakota",
+  "status": "complete",
+  "source": "South Dakota Secretary of State lobbyist search (2026 export and registration detail pages)",
+  "note": "2026 private lobbyists with employer registration and withdrawal dates, plus public employee lobbyists for state agencies and tribes (no dates published for those).",
+  "spend_source": "South Dakota Secretary of State lobbyist registration pages",
+  "spend_note": "Each 2026 lobbyist and employer expense report filed, linked to the state's copy. The state publishes these only as scanned documents, so amounts are not entered."
+ },
+ {
+  "code": "TN",
+  "name": "Tennessee",
+  "status": "partial",
+  "source": "Tennessee Bureau of Ethics and Campaign Finance iLobby",
+  "note": "Current 2026 registrations with registration dates. About 526 registrations withdrawn during 2026 are hidden by the public site (clients unknown); 55 lobbyists whose registrations were all withdrawn are listed without clients.",
+  "spend_source": "",
+  "spend_note": "Employer disclosure reports (compensation in ranges); the state's search site was down for maintenance when this was collected."
+ },
+ {
+  "code": "TX",
+  "name": "Texas",
+  "status": "complete",
+  "source": "Texas Ethics Commission",
+  "note": "2026 registrations.",
+  "spend_source": "Texas Ethics Commission",
+  "spend_note": "Compensation range per lobbyist and client from 2026 registrations, plus monthly activity report totals per lobbyist. Ranges are kept as filed."
+ },
+ {
+  "code": "UT",
+  "name": "Utah",
+  "status": "complete",
+  "source": "Utah Lieutenant Governor, Lobbyist lookup by Principal Organization",
+  "note": "Lobbyist\u2013principal links active at any time from Jan 1 to Dec 10, 2026, with begin and end dates. Firm = the lobbyist's business organization.",
+  "spend_source": "Utah Lieutenant Governor lobbyist disclosures",
+  "spend_note": "Quarterly expenditure totals each lobbyist reported for 2026, with the itemized expenditures. Utah does not require compensation to be reported, and the reports do not name the principal."
+ },
+ {
+  "code": "VT",
+  "name": "Vermont",
+  "status": "complete",
+  "source": "Vermont Secretary of State 2025\u20132026 lobbyist book",
+  "note": "Employment start and end dates per employer.",
+  "spend_source": "",
+  "spend_note": "The Secretary of State's compensation and expenditure search is an interactive app that could not be read automatically; not yet added."
+ },
+ {
+  "code": "VA",
+  "name": "Virginia",
+  "status": "pending",
+  "source": "",
+  "note": "Virginia: the Ethics Council site could not be reached, and its public search sits behind a CAPTCHA; needs a person to open it."
+ },
+ {
+  "code": "WA",
+  "name": "Washington",
+  "status": "complete",
+  "source": "Washington Public Disclosure Commission open data",
+  "note": "Not for commercial use (RCW 42.56.070(8)).",
+  "spend_source": "Washington PDC open data (L2 monthly reports)",
+  "spend_note": "Monthly compensation and expenses each lobbyist reports per employer, January\u2013October 2026 and the November reports filed so far. Not for commercial use (RCW 42.56.070(8))."
+ },
+ {
+  "code": "WV",
+  "name": "West Virginia",
+  "status": "partial",
+  "source": "West Virginia Ethics Commission lobbyist directory (Dec 11, 2026 spreadsheet) and June\u2013July 2026 employer directories",
+  "note": "2025\u20132026 cycle. Dates are not published. Pairs that ended between January and June 2026 may be missing.",
+  "spend_source": "",
+  "spend_note": "Lobbyist activity reports are published as individual documents; not yet added."
+ },
+ {
+  "code": "WI",
+  "name": "Wisconsin",
+  "status": "complete",
+  "source": "Wisconsin Ethics Commission Eye on Lobbying",
+  "note": "2025\u201326 session; every licensed lobbyist's page re-read Dec 11 (764 lobbyists), with principal authorized and withdrawn dates and the lobbyist's firm or employer.",
+  "spend_source": "Wisconsin Ethics Commission Eye on Lobbying",
+  "spend_note": "Half-year lobbying expenditure totals each principal reports (includes compensation; not split by lobbyist)."
+ },
+ {
+  "code": "WY",
+  "name": "Wyoming",
+  "status": "complete",
+  "source": "Wyoming Secretary of State",
+  "note": "2025\u201326 and 2026\u201327 registration years. Registration date is the lobbyist's original registration date.",
+  "spend_source": "",
+  "spend_note": "The state's lobbyist data download contains no expenditure data."
+ }
+]

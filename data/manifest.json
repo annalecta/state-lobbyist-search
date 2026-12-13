@@ -1,4 +1,8 @@
 {
+ "AK": {
+  "rows": 564,
+  "ids_sha256": "5488af8cefe5619986f48f504dc78ce6128ef9ab8531ce5f7c3b04ad4870e8c6"
+ },
  "AL": {
   "rows": 1594,
   "ids_sha256": "9a714abecf58cc3860ddb8b3dd643d479395b21bc5661c5eb0721cf7acd8b1f4"
@@ -51,6 +55,10 @@
   "rows": 3715,
   "ids_sha256": "a85329e31faf1aa1ef36d50a203ed18716850a537adf843254daaee1a99163e2"
  },
+ "MA": {
+  "rows": 10304,
+  "ids_sha256": "cd6f923e17d4dbb38c87540fef960fc8ddf013d162d4bbe57f2a3e3dfbd2a9a8"
+ },
  "MD": {
   "rows": 7193,
   "ids_sha256": "9d75069a60add7571ecffff4544409ddf450826ad8d867972f16613a30e7c31d"
@@ -59,9 +67,17 @@
   "rows": 923,
   "ids_sha256": "a6bf5a9ce1b6d07cf82d781fb062b037b668ba49738d5e3903e4272f76bb2dfb"
  },
+ "MI": {
+  "rows": 7876,
+  "ids_sha256": "e92c6f8364527e98a3f27c1ea0f57c4656c3f7e4f9611ab6799e9194d8e4f87f"
+ },
  "MN": {
   "rows": 5438,
   "ids_sha256": "d5a1bd7cc089a0f2363dae9c310506d7d4946ea45c6b92bc8ca465b034b05520"
+ },
+ "MO": {
+  "rows": 7055,
+  "ids_sha256": "56f970eb001092fc7741692719a2462b92aef00bf51908e98267436ea6ca470b"
  },
  "MS": {
   "rows": 1530,

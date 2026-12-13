@@ -5,10 +5,9 @@ Usage: python3 build_site.py MASTER_CSV COVERAGE_JSON SITE_DIR [SPENDING_CSV]
 Writes, under SITE_DIR:
   data/meta.json        build date, totals, per-state counts, 50-state coverage table
   data/s/XX.json        one compact shard per state (dictionary-encoded columns)
-  data/csv/XX.csv       full 24-column CSV per state, for download
   data/manifest.json    record IDs per state (sha256), used by the completeness check
   data/sp/XX.json       spending shard per state (when SPENDING_CSV is given)
-  data/spcsv/XX.csv     spending CSV per state, for download
+  data/agg.json         spending totals per client, lobbyist and firm (one reporting side per state, no double counting)
 Every row of the master CSV must land in exactly one shard; the script stops if not.
 """
 import csv, json, sys, os, hashlib, collections, datetime, io
@@ -39,7 +38,8 @@ with open(MASTER, newline="", encoding="utf-8") as f:
 total_in = sum(len(v) for v in rows_by_state.values())
 
 os.makedirs(f"{SITE}/data/s", exist_ok=True)
-os.makedirs(f"{SITE}/data/csv", exist_ok=True)
+import shutil
+for dd in ("csv", "spcsv", "download"): shutil.rmtree(f"{SITE}/data/{dd}", ignore_errors=True)
 coverage = json.load(open(COVERAGE))
 meta = {"built": datetime.datetime.now().strftime("%Y-%m-%d %H:%M"), "window": ["2026-01-01", "2026-12-10"],
         "fields": [k for k, _ in FIELDS], "states": {}, "coverage": coverage, "total": 0}
@@ -64,8 +64,6 @@ for st in sorted(rows_by_state):
     path = f"{SITE}/data/s/{st}.json"
     with open(path, "w", encoding="utf-8") as f:
         json.dump(shard, f, ensure_ascii=False, separators=(",", ":"))
-    with open(f"{SITE}/data/csv/{st}.csv", "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, header); w.writeheader(); w.writerows(rows)
     # read the shard back and decode it, to prove nothing was lost
     back = json.load(open(path, encoding="utf-8"))
     dec = []
@@ -79,23 +77,7 @@ for st in sorted(rows_by_state):
     ids = sorted(r["Record ID"] for r in rows)
     assert len(set(ids)) == len(ids), f"duplicate record IDs in {st}"
     manifest[st] = {"rows": len(ids), "ids_sha256": hashlib.sha256("\n".join(ids).encode()).hexdigest()}
-    # split large CSVs so every file fits GitHub's 25 MiB browser-upload limit
-    cpath = f"{SITE}/data/csv/{st}.csv"; parts = [f"{st}.csv"]
-    LIM = 20 * 1024 * 1024
-    if os.path.getsize(cpath) > LIM:
-        parts = []; k = 0; cur = None; size = 0
-        hdr = open(cpath, encoding="utf-8", newline="").readline()
-        with open(cpath, encoding="utf-8", newline="") as src:
-            rd2 = csv.reader(src); next(rd2)
-            for rec in rd2:
-                buf = io.StringIO(); csv.writer(buf).writerow(rec); line = buf.getvalue()
-                if cur is None or size + len(line.encode()) > LIM:
-                    if cur: cur.close()
-                    k += 1; name = f"{st}-part{k}.csv"; parts.append(name)
-                    cur = open(f"{SITE}/data/csv/{name}", "w", encoding="utf-8", newline=""); cur.write(hdr); size = len(hdr.encode())
-                cur.write(line); size += len(line.encode())
-        cur.close(); os.remove(cpath)
-    meta["states"][st] = {"csv": parts,
+    meta["states"][st] = {
         "rows": len(rows),
         "lobbyists": len({r["Lobbyist name (normalized)"] or r["Lobbyist name"] for r in rows}),
         "clients": len({r["Client (normalized)"] for r in rows if r["Client (normalized)"]}),
@@ -107,32 +89,35 @@ meta["total"] = total_out
 assert total_out == total_in, (total_out, total_in)
 
 # ---------- spending ----------
+# Extra computed fields (after the CSV fields) give the browser the same entity keys used for data/agg.json:
+#   _side  C = filed by the client / principal / employer, L = filed by the lobbyist or firm
+#   _ck    client key, _lk lobbyist keys ("|"-separated), _fk firm keys ("|"-separated)
+#   _dup   "1" when the line repeats a payment already filed by a colleague at the same firm (same report, client,
+#          period, amounts and wording): counted once in client and firm totals, still counted for each lobbyist
 SFIELDS = [
     ("Period start", ""), ("Period end", ""), ("Period", "d"), ("Report", "d"), ("Filer role", "d"), ("Filer", ""),
     ("Lobbyist name", ""), ("Firm name", ""), ("Client / principal", ""), ("Compensation", ""), ("Expenditures", ""),
     ("Total", ""), ("Amounts as filed", ""), ("Source – report", "d"), ("Source file and retrieved on", "d"),
     ("Notes", "d"), ("Spending ID", ""), ("Linked record IDs", ""),
+    ("_side", "d"), ("_ck", ""), ("_lk", ""), ("_fk", ""), ("_dup", "d"),
 ]
-def split_csv(dirpath, st, lim=20 * 1024 * 1024):
-    """Split dirpath/st.csv into parts under lim bytes (each with the header); return the file names."""
-    cpath = f"{dirpath}/{st}.csv"
-    if os.path.getsize(cpath) <= lim: return [f"{st}.csv"]
-    parts = []; cur = None; size = 0; k = 0
-    hdr = open(cpath, encoding="utf-8", newline="").readline()
-    with open(cpath, encoding="utf-8", newline="") as src:
-        rd2 = csv.reader(src); next(rd2)
-        for rec in rd2:
-            buf = io.StringIO(); csv.writer(buf).writerow(rec); line = buf.getvalue()
-            if cur is None or size + len(line.encode()) > lim:
-                if cur: cur.close()
-                k += 1; name = f"{st}-part{k}.csv"; parts.append(name)
-                cur = open(f"{dirpath}/{name}", "w", encoding="utf-8", newline=""); cur.write(hdr); size = len(hdr.encode())
-            cur.write(line); size += len(line.encode())
-    cur.close(); os.remove(cpath)
-    return parts
-def write_shards(rows_by, fields, sub, csvsub, header):
-    import shutil
-    for dd in (sub, csvsub): shutil.rmtree(f"{SITE}/data/{dd}", ignore_errors=True); os.makedirs(f"{SITE}/data/{dd}")
+import re, unicodedata
+def jnorm(x):  # same as norm() in app.js
+    x = unicodedata.normalize("NFD", x or ""); x = "".join(c for c in x if not unicodedata.combining(c)).lower().replace("&", " and ")
+    return re.sub(r"[^a-z0-9]+", " ", x).strip()
+ESUF = {"the", "inc", "incorporated", "llc", "corp", "corporation", "co", "company", "ltd", "limited", "lp", "llp", "pllc", "pc", "plc"}
+PSUF = {"jr", "sr", "ii", "iii", "iv", "mr", "mrs", "ms", "dr", "esq", "hon", "the"}
+AFF = re.compile(r" (and )?(its )?(affiliates|subsidiaries|affiliated companies|affiliated entities)$")
+def ek(x):  # organization key: ekOf() in app.js
+    n = AFF.sub("", AFF.sub("", jnorm(x)))
+    return " ".join(t for t in n.split() if t not in ESUF)
+def pk(x):  # person key: pkey() in app.js
+    return " ".join(sorted({t for t in jnorm(x).split() if len(t) > 1 and t not in PSUF}))
+CSIDE = {"Lobbyist employer", "Person spending $5,000 or more", "Client", "Employer", "Principal", "Client/employer", "Entity (client)", "Principal (client)"}
+def realclient(c):
+    return bool(c) and not (c.startswith("(") and c.endswith(")") and c[1:].split()[0].lower() in ("not", "lobbyist's"))
+def write_shards(rows_by, fields, sub):
+    shutil.rmtree(f"{SITE}/data/{sub}", ignore_errors=True); os.makedirs(f"{SITE}/data/{sub}")
     out_meta = {}
     for st in sorted(rows_by):
         rows = rows_by[st]
@@ -157,26 +142,109 @@ def write_shards(rows_by, fields, sub, csvsub, header):
                 v = back["dict"][str(i)][rec[i]] if kind == "d" else rec[i]
                 if (a.get(k) or "") != v: sys.exit(f"MISMATCH spending {st} {a['Spending ID']} {k}")
         assert len(back["rows"]) == len(rows)
-        with open(f"{SITE}/data/{csvsub}/{st}.csv", "w", newline="", encoding="utf-8") as f:
-            w = csv.DictWriter(f, header); w.writeheader(); w.writerows(rows)
-        out_meta[st] = {"bytes": os.path.getsize(path), "csv": split_csv(f"{SITE}/data/{csvsub}", st)}
+        out_meta[st] = {"bytes": os.path.getsize(path)}
     return out_meta
 if SPEND:
     sp_by = collections.defaultdict(list)
     with open(SPEND, newline="", encoding="utf-8") as f:
         rd = csv.DictReader(f); sheader = rd.fieldnames
         for r in rd: sp_by[r["State"]].append(r)
-    all_ids = {r["Record ID"] for v in rows_by_state.values() for r in v}
-    sm = write_shards(sp_by, SFIELDS, "sp", "spcsv", sheader)
+    recs = {r["Record ID"]: r for v in rows_by_state.values() for r in v}
+    def num(x): return float(x) if x not in ("", None) else None
+    # entity keys, corrected by the registration records each line is linked to
+    for st, rows in sp_by.items():
+        for r in rows:
+            r["_side"] = "C" if r["Filer role"] in CSIDE else "L"
+            linked = [recs[i] for i in r["Linked record IDs"].split(";") if i]
+            ck = ek(r["Client / principal"]) if realclient(r["Client / principal"]) else ""
+            if ck:
+                cands = {ek(x["Client / organization"]) for x in linked if x["Client / organization"]}
+                if ck not in cands and len(cands) == 1: ck = cands.pop()
+            r["_ck"] = ck
+            names = [x.strip() for x in r["Lobbyist name"].split(";") if x.strip()]
+            if not names and r["_side"] == "L" and not r["Firm name"] and r["Filer"]: names = [r["Filer"]]
+            lks = []
+            lcands = {pk(x["Lobbyist name"]) for x in linked if x["Lobbyist name"]}
+            for n in names:
+                k = pk(n)
+                if k and k not in lcands and len(lcands) == 1 and len(names) == 1: k = next(iter(lcands))
+                if k: lks.append(k)
+            r["_lk"] = "|".join(dict.fromkeys(lks))
+            r["_fk"] = "|".join(dict.fromkeys(k for k in (ek(x) for x in r["Firm name"].split(";")) if k))
+        seen = set()
+        for r in rows:
+            r["_dup"] = ""
+            if r["_fk"] and any(r[k] and float(r[k]) != 0 for k in ("Compensation", "Expenditures", "Total")):
+                key = (re.sub(r"\s+#?[A-Z]{0,3}-?\d{3,}$", "", r["Report"]), r["Filer role"], r["_ck"], r["Client / principal"].lower(), r["Period start"], r["Period end"],
+                       r["Compensation"], r["Expenditures"], r["Total"], r["Amounts as filed"], r["_fk"])
+                if key in seen: r["_dup"] = "1"
+                seen.add(key)
+    # which side's reports to add up, per state, so no payment is counted twice
+    basis = {}
+    for st, rows in sp_by.items():
+        def has(side, key): return any(r["_side"] == side and r[key] and (r["Compensation"] or r["Expenditures"] or r["Total"]) for r in rows)
+        def roles(side): return sorted({r["Filer role"] for r in rows if r["_side"] == side})
+        def anyl(side, key): return any(r["_side"] == side and r[key] for r in rows)
+        cb = "C" if has("C", "_ck") else "L" if has("L", "_ck") else "C" if anyl("C", "_ck") else "L"
+        lb = ("L" if (has("L", "_lk") or has("L", "_fk")) else "C" if (has("C", "_lk") or has("C", "_fk"))
+              else "L" if (anyl("L", "_lk") or anyl("L", "_fk")) else "C")
+        sides = {r["_side"] for r in rows}
+        ndup = sum(1 for r in rows if r["_dup"])
+        cbx = "C" if has("C", "_ck") else "L" if has("L", "_ck") else "C" if anyl("C", "_ck") else "L"
+        counted = [r for r in rows if r["_side"] == cbx and not r["_dup"]]
+        def tot(r):
+            c, x, t = num(r["Compensation"]), num(r["Expenditures"]), num(r["Total"])
+            return t if t is not None else (None if c is None and x is None else (c or 0) + (x or 0))
+        stotal = round(sum(tot(r) or 0 for r in counted), 2); snum = sum(1 for r in counted if tot(r) is not None)
+        basis[st] = {"client": cb, "lobbyist": lb, "both": len(sides) > 1, "dups": ndup, "total": stotal, "numeric": snum, "croles": roles("C"), "lroles": roles("L"),
+                     "comp": {sd: any(r["Compensation"] for r in rows if r["_side"] == sd) for sd in ("C", "L")},
+                     "exp": {sd: any(r["Expenditures"] for r in rows if r["_side"] == sd) for sd in ("C", "L")}}
+    def blank(): return [0.0, 0.0, 0.0, 0, 0, "", "", collections.Counter()]
+    agg = {"c": collections.defaultdict(dict), "l": collections.defaultdict(dict), "f": collections.defaultdict(dict)}
+    def add(bucket, key, st, r, name):
+        e = bucket[key].get(st)
+        if e is None: e = bucket[key][st] = blank()
+        c, x, t = num(r["Compensation"]), num(r["Expenditures"]), num(r["Total"])
+        tot = t if t is not None else (None if c is None and x is None else (c or 0) + (x or 0))
+        if c is not None: e[0] += c
+        if x is not None: e[1] += x
+        if tot is not None: e[2] += tot
+        else: e[4] += 1
+        e[3] += 1
+        ok = lambda d: "2024-01-01" <= d <= "2027-12-31"  # ignore dates mistyped on the report (e.g. year 3026)
+        if ok(r["Period start"]) and (not e[5] or r["Period start"] < e[5]): e[5] = r["Period start"]
+        if ok(r["Period end"]) and (not e[6] or r["Period end"] > e[6]): e[6] = r["Period end"]
+        if name: e[7][name] += 1
+    for st, rows in sp_by.items():
+        b = basis[st]
+        for r in rows:
+            if r["_ck"] and r["_side"] == b["client"] and not r["_dup"]: add(agg["c"], r["_ck"], st, r, r["Client / principal"])
+            if r["_side"] == b["lobbyist"]:
+                names = [x.strip() for x in r["Lobbyist name"].split(";") if x.strip()] or [r["Filer"]]
+                for i, k in enumerate(filter(None, r["_lk"].split("|"))): add(agg["l"], st + "|" + k, st, r, names[i] if i < len(names) else "")
+                fnames = [x.strip() for x in r["Firm name"].split(";") if x.strip()]
+                for i, k in enumerate(filter(None, r["_fk"].split("|"))):
+                    if not r["_dup"]: add(agg["f"], k, st, r, fnames[i] if i < len(fnames) else "")
+    def pack(bucket):
+        out = {}
+        for k, by in bucket.items():
+            out[k] = {st: [round(e[0], 2), round(e[1], 2), round(e[2], 2), e[3], e[4], e[5], e[6], e[7].most_common(1)[0][0] if e[7] else ""] for st, e in by.items()}
+        return out
+    aggout = {"fields": ["compensation", "expenditures", "total", "lines", "lines without a dollar figure", "from", "to", "name"],
+              "basis": basis, "c": pack(agg["c"]), "l": pack(agg["l"]), "f": pack(agg["f"])}
+    with open(f"{SITE}/data/agg.json", "w", encoding="utf-8") as f:
+        json.dump(aggout, f, ensure_ascii=False, separators=(",", ":"))
+    print("agg.json MB:", round(os.path.getsize(f"{SITE}/data/agg.json") / 1e6, 2), {k: len(aggout[k]) for k in "clf"})
+    sm = write_shards(sp_by, SFIELDS, "sp")
     smanifest = {}
     for st, rows in sp_by.items():
         f2 = lambda k: sum(float(r[k]) for r in rows if r[k])
         linked = 0
         for r in rows:
             ids = [i for i in r["Linked record IDs"].split(";") if i]
-            assert all(i in all_ids for i in ids), f"spending row {r['Spending ID']} links to a record not in the master"
+            assert all(i in recs for i in ids), f"spending row {r['Spending ID']} links to a record not in the master"
             linked += bool(ids)
-        ps = sorted(r["Period start"] for r in rows if r["Period start"]); pe = sorted(r["Period end"] for r in rows if r["Period end"])
+        ps = sorted(r["Period start"] for r in rows if "2024-01-01" <= r["Period start"] <= "2027-12-31"); pe = sorted(r["Period end"] for r in rows if "2024-01-01" <= r["Period end"] <= "2027-12-31")
         sm[st].update({"rows": len(rows), "linked": linked, "compensation": round(f2("Compensation"), 2), "expenditures": round(f2("Expenditures"), 2),
                        "numeric": sum(1 for r in rows if r["Compensation"] or r["Expenditures"] or r["Total"]),
                        "roles": dict(collections.Counter(r["Filer role"] for r in rows)), "from": ps[0] if ps else "", "to": pe[-1] if pe else ""})
