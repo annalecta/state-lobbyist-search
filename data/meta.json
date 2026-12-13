@@ -1,5 +1,5 @@
 {
- "built": "2026-12-13 02:52",
+ "built": "2026-12-13 02:55",
  "window": [
   "2026-01-01",
   "2026-12-10"
@@ -408,7 +408,7 @@
    "name": "Alaska",
    "status": "pending",
    "source": "",
-   "note": "Alaska APOC: site blocks automated download; needs browser export."
+   "note": "Alaska APOC: the directory export answered once, then the site began refusing automated connections; needs a browser export."
   },
   {
    "code": "AZ",
@@ -483,7 +483,7 @@
    "name": "Hawaii",
    "status": "pending",
    "source": "",
-   "note": "Hawaii: registrations are in the Ethics Commission's Salesforce portal; needs browser export."
+   "note": "Hawaii: registrations are in the Ethics Commission's Salesforce portal, which renders only in a browser; needs a browser export."
   },
   {
    "code": "ID",
@@ -499,7 +499,7 @@
    "name": "Illinois",
    "status": "pending",
    "source": "",
-   "note": "Illinois: no direct response; needs browser export."
+   "note": "Illinois: the Secretary of State's lobbyist search could not be reached; needs a browser export."
   },
   {
    "code": "IN",
@@ -576,7 +576,7 @@
    "name": "Michigan",
    "status": "pending",
    "source": "",
-   "note": "Michigan: search app only; needs browser export."
+   "note": "Michigan: the MiTN lobby export page is behind bot protection; needs a browser export."
   },
   {
    "code": "MN",
@@ -608,7 +608,7 @@
    "name": "Montana",
    "status": "pending",
    "source": "",
-   "note": "Montana: public search returns no usable rows automatically."
+   "note": "Montana: the public search refuses automated connections; needs a browser export."
   },
   {
    "code": "NE",
@@ -674,7 +674,7 @@
    "name": "North Dakota",
    "status": "pending",
    "source": "",
-   "note": "North Dakota: site blocks automated download."
+   "note": "North Dakota: the FirstStop lobbyist search sits behind a security check; needs a browser."
   },
   {
    "code": "OH",
@@ -726,7 +726,7 @@
    "name": "South Carolina",
    "status": "pending",
    "source": "",
-   "note": "South Carolina: report pages fail when requested automatically; needs browser export."
+   "note": "South Carolina: the list and compilation reports render only in a browser; needs a browser export."
   },
   {
    "code": "SD",
@@ -778,7 +778,7 @@
    "name": "Virginia",
    "status": "pending",
    "source": "",
-   "note": "Virginia: the Ethics Council's public search sits behind a CAPTCHA; needs a person to open it."
+   "note": "Virginia: the Ethics Council site could not be reached, and its public search sits behind a CAPTCHA; needs a person to open it."
   },
   {
    "code": "WA",

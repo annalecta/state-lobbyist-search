@@ -41,20 +41,20 @@ INFO = {
  "WY": ("complete", "Wyoming Secretary of State", "2025–26 and 2026–27 registration years. Registration date is the lobbyist's original registration date."),
 }
 TODO = {
- "AK": "Alaska APOC: site blocks automated download; needs browser export.",
+ "AK": "Alaska APOC: the directory export answered once, then the site began refusing automated connections; needs a browser export.",
  "AZ": "Arizona: site blocks automated download; needs browser export.",
- "IL": "Illinois: no direct response; needs browser export.",
- "MI": "Michigan: search app only; needs browser export.",
+ "IL": "Illinois: the Secretary of State's lobbyist search could not be reached; needs a browser export.",
+ "MI": "Michigan: the MiTN lobby export page is behind bot protection; needs a browser export.",
  "MO": "Missouri: Excel export works only in a browser.",
  "NJ": "New Jersey ELEC: bot protection blocks automated download.",
  "CT": "Connecticut: filing app refuses automated connections.",
- "ND": "North Dakota: site blocks automated download.",
- "VA": "Virginia: the Ethics Council's public search sits behind a CAPTCHA; needs a person to open it.",
+ "ND": "North Dakota: the FirstStop lobbyist search sits behind a security check; needs a browser.",
+ "VA": "Virginia: the Ethics Council site could not be reached, and its public search sits behind a CAPTCHA; needs a person to open it.",
  "NH": "New Hampshire: the Secretary of State site blocks automated access; needs browser export.",
- "HI": "Hawaii: registrations are in the Ethics Commission's Salesforce portal; needs browser export.",
- "MT": "Montana: public search returns no usable rows automatically.",
+ "HI": "Hawaii: registrations are in the Ethics Commission's Salesforce portal, which renders only in a browser; needs a browser export.",
+ "MT": "Montana: the public search refuses automated connections; needs a browser export.",
  "MA": "Massachusetts: public search refuses automated access (403); needs browser export.",
- "SC": "South Carolina: report pages fail when requested automatically; needs browser export.",
+ "SC": "South Carolina: the list and compilation reports render only in a browser; needs a browser export.",
 }
 # Spending (compensation and expenditures) by state: (what the state publishes and what is included, gaps)
 SPEND = {
