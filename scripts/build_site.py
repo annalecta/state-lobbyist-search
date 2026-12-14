@@ -92,6 +92,7 @@ assert total_out == total_in, (total_out, total_in)
 # Extra computed fields (after the CSV fields) give the browser the same entity keys used for data/agg.json:
 #   _side  C = filed by the client / principal / employer, L = filed by the lobbyist or firm
 #   _ck    client key, _lk lobbyist keys ("|"-separated), _fk firm keys ("|"-separated)
+#   _nx    for a line with no exact dollar amount, what was filed instead: a range, a rate, a scanned report, or nothing
 #   _dup   "1" when the line repeats a payment already filed by a colleague at the same firm (same report, client,
 #          period, amounts and wording): counted once in client and firm totals, still counted for each lobbyist
 SFIELDS = [
@@ -99,7 +100,7 @@ SFIELDS = [
     ("Lobbyist name", ""), ("Firm name", ""), ("Client / principal", ""), ("Compensation", ""), ("Expenditures", ""),
     ("Total", ""), ("Amounts as filed", ""), ("Source – report", "d"), ("Source file and retrieved on", "d"),
     ("Notes", "d"), ("Spending ID", ""), ("Linked record IDs", ""),
-    ("_side", "d"), ("_ck", ""), ("_lk", ""), ("_fk", ""), ("_dup", "d"),
+    ("_side", "d"), ("_ck", ""), ("_lk", ""), ("_fk", ""), ("_dup", "d"), ("_nx", "d"),
 ]
 import re, unicodedata
 def jnorm(x):  # same as norm() in app.js
@@ -115,7 +116,30 @@ def pk(x):  # person key: pkey() in app.js
     return " ".join(sorted({t for t in jnorm(x).split() if len(t) > 1 and t not in PSUF}))
 CSIDE = {"Lobbyist employer", "Person spending $5,000 or more", "Client", "Employer", "Principal", "Client/employer", "Entity (client)", "Principal (client)"}
 def realclient(c):
-    return bool(c) and not (c.startswith("(") and c.endswith(")") and c[1:].split()[0].lower() in ("not", "lobbyist's"))
+    return bool(c) and not (c.startswith("(") and c.endswith(")") and c[1:].split()[0].lower() in ("not", "no", "lobbyist's"))
+UNIT = {"annual": "year", "annually": "year", "yearly": "year", "hourly": "hour", "monthly": "month", "weekly": "week", "daily": "day", "per diem": "day"}
+def short(v):
+    v = float(v.replace(",", "").rstrip(".")); return f"${v:,.0f}" if v == int(v) else f"${v:,.2f}"
+def noamount(r):
+    """label for a line without an exact dollar amount, from the wording as filed"""
+    a = r["Amounts as filed"]; st = r["State"]
+    m = re.search(r"from this principal: \$([\d,.]+)\s*-\s*\$([\d,.]+)", a)  # Florida
+    if m: return f"{short(m.group(1))}–{short(m.group(2))} range"
+    m = re.search(r"LOBBCOMP\d+: (less than|more than|over)? ?\$([\d,.]+)(?:\s*[–-]\s*\$([\d,.]+))?", a)  # Texas
+    if m:
+        if m.group(3): return f"{short(m.group(2))}–{short(m.group(3))} range"
+        return f"{'Under' if m.group(1) == 'less than' else 'Over'} {short(m.group(2))} range"
+    if re.search(r"pro[- ]?bono", a, re.I): return "Pro bono"
+    if re.match(r"None \$0\.00", a): return "None"
+    m = re.match(r"Compensation rate \$([\d,.]+) N/A", a)  # Rhode Island, no unit given
+    if m: return f"{short(m.group(1))} rate, period not stated"
+    m = re.search(r"\$([\d,.]+)\s*(annually|annual|yearly|hourly|monthly|weekly|daily|per diem)|(annual|hourly|monthly|weekly|daily) (?:wage|fee|rate|salary|retainer)? ?\$([\d,.]+)", a, re.I)
+    if m:
+        amt, unit = (m.group(1), m.group(2)) if m.group(1) else (m.group(4), m.group(3))
+        return f"{short(amt)}/{UNIT[unit.lower()]} rate"
+    if "scanned report" in a: return "In scanned report"
+    if re.search(r"\$[\d,]+", a) and st in ("AK", "RI"): return "Terms only"
+    return "Not stated"
 def write_shards(rows_by, fields, sub):
     shutil.rmtree(f"{SITE}/data/{sub}", ignore_errors=True); os.makedirs(f"{SITE}/data/{sub}")
     out_meta = {}
@@ -171,6 +195,8 @@ if SPEND:
                 if k: lks.append(k)
             r["_lk"] = "|".join(dict.fromkeys(lks))
             r["_fk"] = "|".join(dict.fromkeys(k for k in (ek(x) for x in r["Firm name"].split(";")) if k))
+        for r in rows:
+            r["_nx"] = "" if (r["Compensation"] or r["Expenditures"] or r["Total"]) else noamount(r)
         seen = set()
         for r in rows:
             r["_dup"] = ""
@@ -199,7 +225,17 @@ if SPEND:
         basis[st] = {"client": cb, "lobbyist": lb, "both": len(sides) > 1, "dups": ndup, "total": stotal, "numeric": snum, "croles": roles("C"), "lroles": roles("L"),
                      "comp": {sd: any(r["Compensation"] for r in rows if r["_side"] == sd) for sd in ("C", "L")},
                      "exp": {sd: any(r["Expenditures"] for r in rows if r["_side"] == sd) for sd in ("C", "L")}}
-    def blank(): return [0.0, 0.0, 0.0, 0, 0, "", "", collections.Counter()]
+    # report periods: a line counts in a 2026 quarter (1-4) or half (5 = Jan-Jun, 6 = Jul-Dec) only if its whole
+    # period falls inside it; this is periodSlots() in app.js
+    def slots(r):
+        a, b = r["Period start"], r["Period end"]
+        if not (len(a) == 10 and len(b) == 10 and a[:4] == "2026" and b[:4] == "2026" and b >= a): return []
+        qa, qb_ = (int(a[5:7]) - 1) // 3 + 1, (int(b[5:7]) - 1) // 3 + 1
+        out = [qa] if qa == qb_ else []
+        if b[5:7] <= "06": out.append(5)
+        elif a[5:7] >= "07": out.append(6)
+        return out
+    def blank(): return [0.0, 0.0, 0.0, 0, 0, "", "", collections.Counter(), [0.0] * 12]
     agg = {"c": collections.defaultdict(dict), "l": collections.defaultdict(dict), "f": collections.defaultdict(dict)}
     def add(bucket, key, st, r, name):
         e = bucket[key].get(st)
@@ -215,6 +251,8 @@ if SPEND:
         if ok(r["Period start"]) and (not e[5] or r["Period start"] < e[5]): e[5] = r["Period start"]
         if ok(r["Period end"]) and (not e[6] or r["Period end"] > e[6]): e[6] = r["Period end"]
         if name: e[7][name] += 1
+        if tot is not None:
+            for k in slots(r): e[8][2 * (k - 1)] += tot; e[8][2 * (k - 1) + 1] += 1
     for st, rows in sp_by.items():
         b = basis[st]
         for r in rows:
@@ -228,9 +266,30 @@ if SPEND:
     def pack(bucket):
         out = {}
         for k, by in bucket.items():
-            out[k] = {st: [round(e[0], 2), round(e[1], 2), round(e[2], 2), e[3], e[4], e[5], e[6], e[7].most_common(1)[0][0] if e[7] else ""] for st, e in by.items()}
+            out[k] = {st: [round(e[0], 2), round(e[1], 2), round(e[2], 2), e[3], e[4], e[5], e[6], e[7].most_common(1)[0][0] if e[7] else ""]
+                      + ([[round(v, 2) if i % 2 == 0 else int(v) for i, v in enumerate(e[8])]] if any(e[8]) else []) for st, e in by.items()}
         return out
-    aggout = {"fields": ["compensation", "expenditures", "total", "lines", "lines without a dollar figure", "from", "to", "name"],
+    # how often each state's reports come: shown on the Coverage tab and in quarterly views
+    MN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+    def plabel(a, b):
+        if not (len(a) == 10 and len(b) == 10): return "dates not given"
+        f = f"{MN[int(a[5:7]) - 1]} {int(a[8:])}, {a[:4]}"; t = f"{MN[int(b[5:7]) - 1]} {int(b[8:])}, {b[:4]}"
+        return f"{f} – {t}"
+    for st, rows in sp_by.items():
+        n = len(rows); inq = sum(1 for r in rows if any(k <= 4 for k in slots(r)))
+        inm = sum(1 for r in rows if r["Period start"][:7] == r["Period end"][:7] and r["Period start"])
+        inh = sum(1 for r in rows if slots(r))
+        if inm >= 0.8 * n: cad = "Monthly"
+        elif inq >= 0.8 * n: cad = "Quarterly"
+        elif inh >= 0.8 * n: cad = "Half-yearly (Jan–Jun, Jul–Dec)"
+        else:
+            top = collections.Counter((r["Period start"], r["Period end"]) for r in rows).most_common(3)
+            cad = "Periods: " + "; ".join(plabel(a, b) for (a, b), _ in top) + ("; and others" if len(set((r["Period start"], r["Period end"]) for r in rows)) > 3 else "")
+        basis[st]["cadence"] = cad
+        basis[st]["quarterly"] = round(inq / n, 3) if n else 0
+        basis[st]["halfyear"] = round(inh / n, 3) if n else 0
+    aggout = {"fields": ["compensation", "expenditures", "total", "lines", "lines without a dollar figure", "from", "to", "name",
+                         "by period: [Q1 total, Q1 lines, Q2, Q2 lines, Q3, Q3 lines, Q4, Q4 lines, Jan-Jun, lines, Jul-Dec, lines] for lines whose whole period falls inside (omitted when empty)"],
               "basis": basis, "c": pack(agg["c"]), "l": pack(agg["l"]), "f": pack(agg["f"])}
     with open(f"{SITE}/data/agg.json", "w", encoding="utf-8") as f:
         json.dump(aggout, f, ensure_ascii=False, separators=(",", ":"))

@@ -139,15 +139,28 @@ if "spending" in meta:
         c, x, t = num(r["Compensation"]), num(r["Expenditures"]), num(r["Total"])
         return t if t is not None else (None if c is None and x is None else (c or 0) + (x or 0))
     calc = {"c": collections.defaultdict(float), "l": collections.defaultdict(float), "f": collections.defaultdict(float)}
+    qcalc = {"c": collections.defaultdict(lambda: [0.0] * 12), "l": collections.defaultdict(lambda: [0.0] * 12), "f": collections.defaultdict(lambda: [0.0] * 12)}
+    def slots(r):  # written independently of build_site.py: the 2026 quarters / halves a period falls wholly inside
+        import datetime
+        try: a = datetime.date.fromisoformat(r["Period start"]); b = datetime.date.fromisoformat(r["Period end"])
+        except ValueError: return []
+        if a.year != 2026 or b.year != 2026 or b < a: return []
+        out = [(a.month + 2) // 3] if (a.month + 2) // 3 == (b.month + 2) // 3 else []
+        if b.month <= 6: out.append(5)
+        elif a.month >= 7: out.append(6)
+        return out
+    def qadd(kind, key, r, t):
+        if t is None: return
+        for k in slots(r): qcalc[kind][key][2 * (k - 1)] += t; qcalc[kind][key][2 * (k - 1) + 1] += 1
     for st, rows in shrows.items():
         b = agg["basis"][st]
         for r in rows:
             t = tot(r) or 0
-            if r["_ck"] and r["_side"] == b["client"] and not r["_dup"]: calc["c"][(r["_ck"], st)] += t
+            if r["_ck"] and r["_side"] == b["client"] and not r["_dup"]: calc["c"][(r["_ck"], st)] += t; qadd("c", (r["_ck"], st), r, tot(r))
             if r["_side"] == b["lobbyist"]:
-                for k in filter(None, r["_lk"].split("|")): calc["l"][(st + "|" + k, st)] += t
+                for k in filter(None, r["_lk"].split("|")): calc["l"][(st + "|" + k, st)] += t; qadd("l", (st + "|" + k, st), r, tot(r))
                 if not r["_dup"]:
-                    for k in filter(None, r["_fk"].split("|")): calc["f"][(k, st)] += t
+                    for k in filter(None, r["_fk"].split("|")): calc["f"][(k, st)] += t; qadd("f", (k, st), r, tot(r))
         if b["numeric"] and abs(sum(tot(r) or 0 for r in rows if r["_side"] == b["client"] and not r["_dup"]) - b["total"]) > 0.05: fail(f"agg {st}: state total differs")
     nagg = 0
     for kind in "clf":
@@ -155,7 +168,11 @@ if "spending" in meta:
         for key in set(stored) | {k for k, v in calc[kind].items()}:
             nagg += 1
             if abs(stored.get(key, 0) - calc[kind].get(key, 0)) > 0.05: fail(f"agg {kind} {key}: stored {stored.get(key)} vs shards {calc[kind].get(key)}")
-    print(f"Checked {nagg:,} client, lobbyist and firm spending totals against the shards.")
+        sq = {(k, st): (e[8] if len(e) > 8 else [0.0] * 12) for k, by in agg[kind].items() for st, e in by.items()}
+        for key in set(sq) | set(qcalc[kind]):
+            a_, b_ = sq.get(key, [0.0] * 12), qcalc[kind].get(key, [0.0] * 12)
+            if any(abs(x - y) > 0.05 for x, y in zip(a_, b_)): fail(f"agg {kind} {key}: quarterly figures differ {a_} vs {b_}")
+    print(f"Checked {nagg:,} client, lobbyist and firm spending totals, with their quarterly and half-year figures, against the shards.")
     print(f"Checked {len(spm):,} spending lines against {len(sseen):,} site lines in {len(meta['spending']['states'])} states.")
 print(f"Checked {len(master):,} master records against {len(seen):,} site records in {len(meta['states'])} states; 500 search spot checks.")
 if fails:

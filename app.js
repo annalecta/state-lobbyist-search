@@ -4,7 +4,7 @@
 "use strict";
 const PAGE = 50;
 const F = { name: 0, firm: 1, client: 2, reg: 3, term: 4, type: 5, branch: 6, period: 7, pend: 8, status: 9, sid: 10, rid: 11, conf: 12, notes: 13, sName: 14, sFirm: 15, sClient: 16, sReg: 17, sTerm: 18, sFile: 19, qa: 20 };
-const SF = { ps: 0, pe: 1, per: 2, rep: 3, role: 4, filer: 5, lob: 6, firm: 7, client: 8, comp: 9, exp: 10, tot: 11, asf: 12, src: 13, sfile: 14, notes: 15, id: 16, links: 17, side: 18, ck: 19, lk: 20, fk: 21, dup: 22 };
+const SF = { ps: 0, pe: 1, per: 2, rep: 3, role: 4, filer: 5, lob: 6, firm: 7, client: 8, comp: 9, exp: 10, tot: 11, asf: 12, src: 13, sfile: 14, notes: 15, id: 16, links: 17, side: 18, ck: 19, lk: 20, fk: 21, dup: 22, nx: 23 };
 let META = null, AGG = null, ROWS = [], RES = [], LOADED = 0, NSTATES = 0;
 const SP = { rows: [], res: [], loaded: new Set(), pending: new Map(), byRec: new Map() };
 const ui = { view: "clients", page: 1, gpage: 1, sort: null, desc: false, states: new Set(), sppage: 1, spsort: null, spdesc: true, esort: { clients: ["sp", true], lobbyists: ["sp", true], firms: ["sp", true] }, csort: ["name", false] };
@@ -70,7 +70,7 @@ function readForm() {
     q: $("#q").value.trim(), field: $("#field").value, match: $("#match").value,
     status: $("#status").value, ltype: $("#ltype").value, rfrom: $("#rfrom").value, rto: $("#rto").value,
     acton: $("#acton").value, hasfirm: $("#hasfirm").checked, states: [...ui.states],
-    spfrom: $("#spfrom").value, spto: $("#spto").value, spamt: $("#spamt").value, spgrp: $("#spgrp").value,
+    spfrom: $("#spfrom").value, spto: $("#spto").value, spamt: $("#spamt").value, spgrp: $("#spgrp").value, per: $("#per").value,
   };
 }
 function textMatcher(f) {
@@ -134,6 +134,22 @@ function fmtRange(a, b) {
   if (ya === yb) return ma === mb ? `${ma} ${ya}` : `${ma}–${mb} ${ya}`;
   return `${ma} ${ya}–${mb} ${yb}`;
 }
+// one way of writing a report period for every state: "Mar 4, 2026", "Mar 2026", "Q1 2026", "Jan–Jun 2026", "Nov 1, 2025 – Apr 30, 2026"
+function fmtPeriod(a, b, asFiled) {
+  const ok = (d) => /^\d{4}-\d\d-\d\d$/.test(d || "");
+  if (!ok(a) || !ok(b) || b < a) return esc(asFiled || "");
+  const ya = a.slice(0, 4), yb = b.slice(0, 4), ma = +a.slice(5, 7), mb = +b.slice(5, 7), da = +a.slice(8), db = +b.slice(8);
+  const last = new Date(Date.UTC(+yb, mb, 0)).getUTCDate();
+  if (a === b) return fmtDate(a);
+  if (da === 1 && db === last && ya === yb) {
+    if (ma === mb) return `${MONTHS[ma - 1]} ${ya}`;
+    if (ma % 3 === 1 && mb === ma + 2) return `Q${(ma + 2) / 3} ${ya}`;
+    return `${MONTHS[ma - 1]}–${MONTHS[mb - 1]} ${ya}`;
+  }
+  if (da === 1 && db === last) return `${MONTHS[ma - 1]} ${ya} – ${MONTHS[mb - 1]} ${yb}`;
+  return ya === yb ? `${MONTHS[ma - 1]} ${da} – ${MONTHS[mb - 1]} ${db}, ${ya}` : `${fmtDate(a)} – ${fmtDate(b)}`;
+}
+const perCell = (s) => `<span title="${esc(sval(s, SF.per))}">${fmtPeriod(s.r[SF.ps], s.r[SF.pe], sval(s, SF.per))}</span>`;
 function stList(arr, max = 8) { const a = [...arr].sort(); return a.length <= max ? a.join(", ") : a.slice(0, max).join(", ") + ` +${a.length - max}`; }
 function statusPill(s) {
   const c = /^active/i.test(s) ? "ok" : /terminat|withdraw|ceas|cancel/i.test(s) ? "bad" : /expir|ended|inactive/i.test(s) ? "warn" : "";
@@ -148,13 +164,31 @@ function linkify(s) {
   const host = m[0].replace(/^https?:\/\//, "").split("/")[0];
   return `<a href="${esc(m[0])}" target="_blank" rel="noopener">${esc(host)} ↗</a>${rest ? " <span class='small'>" + esc(rest) + "</span>" : ""}`;
 }
-const isPlaceholder = (c) => /^\((not |lobbyist's )/i.test(c || "");
+const isPlaceholder = (c) => /^\((not |no |lobbyist's )/i.test(c || "");
+const NOAMT = `<span class="muted" title="No exact dollar amount: filed as a range or a rate, only in a scanned report, or not stated. See each report line.">no exact amount</span>`;
+// what a line with no exact amount was filed with: a range, a rate, "In scanned report" or "Not stated"
+function noAmt(s) { return `<span class="muted noamt" title="As filed: ${esc(s.r[SF.asf])}">${esc(sval(s, SF.nx) || "Not stated")}</span>`; }
 function clientCell(c) { return !c ? '<span class="muted">not given</span>' : isPlaceholder(c) ? `<span class="muted">${esc(c.slice(1, -1))}</span>` : esc(c); }
 
 /* ---------- spending sums ---------- */
-const EMPTY = () => ({ comp: 0, exp: 0, tot: 0, n: 0, text: 0, from: "", to: "", states: new Set() });
+const EMPTY = () => ({ comp: 0, exp: 0, tot: 0, n: 0, text: 0, from: "", to: "", states: new Set(), q: new Array(12).fill(0) });
+const PER = ["", "Q1 2026", "Q2 2026", "Q3 2026", "Q4 2026", "Jan–Jun 2026", "Jul–Dec 2026"];
+const PERLONG = ["All 2026 reports", "Q1 2026 (Jan–Mar)", "Q2 2026 (Apr–Jun)", "Q3 2026 (Jul–Sep)", "Q4 2026 (Oct–Dec)", "first half of 2026 (Jan–Jun)", "second half of 2026 (Jul–Dec)"];
+// the 2026 quarters (1-4) and half (5 = Jan-Jun, 6 = Jul-Dec) that a report period falls wholly inside; slots() in build_site.py
+function periodSlots(a, b) {
+  if (!a || !b || a.length !== 10 || b.length !== 10 || a.slice(0, 4) !== "2026" || b.slice(0, 4) !== "2026" || b < a) return [];
+  const qa = Math.floor((+a.slice(5, 7) - 1) / 3) + 1, qb = Math.floor((+b.slice(5, 7) - 1) / 3) + 1, out = qa === qb ? [qa] : [];
+  if (b.slice(5, 7) <= "06") out.push(5); else if (a.slice(5, 7) >= "07") out.push(6);
+  return out;
+}
+const curPer = () => +($("#per") ? $("#per").value || 0 : 0);
+function perVal(t, per) { // {tot, n} for a period (0 = all)
+  if (!per) return { tot: t.tot, n: t.n - t.text, any: t.n };
+  return { tot: t.q[2 * (per - 1)], n: t.q[2 * (per - 1) + 1], any: t.q[2 * (per - 1) + 1] };
+}
 function addE(t, st, e) { // e = agg entry [comp, exp, tot, lines, textlines, from, to, name]
   if (e[0]) t.hc = true; if (e[1]) t.he = true;
+  if (e[8]) for (let i = 0; i < 12; i++) t.q[i] += e[8][i];
   t.comp += e[0]; t.exp += e[1]; t.tot += e[2]; t.n += e[3]; t.text += e[4]; t.states.add(st);
   if (e[5] && (!t.from || e[5] < t.from)) t.from = e[5];
   if (e[6] && (!t.to || e[6] > t.to)) t.to = e[6];
@@ -165,9 +199,10 @@ function aggFor(bucket, key, sts) { // bucket "c" or "f": key -> {st: entry}
   return t;
 }
 function aggLob(st, pk) { const t = EMPTY(); const e = AGG && AGG.l[st + "|" + pk]; if (e && e[st]) addE(t, st, e[st]); return t; }
-function spendCell(t, regStates) {
-  if (t.n - t.text > 0) return `<b>${money(t.tot)}</b>`;
-  if (t.n) return '<span class="muted" title="Filed as ranges, rates or scanned reports">no $ figure</span>';
+function spendCell(t, regStates, per) {
+  if (per) { const v = perVal(t, per); if (v.n) return `<b>${money(v.tot)}</b>`; if (t.n) return `<span class="muted" title="No report line falls wholly inside ${PERLONG[per]}">—</span>`; }
+  else if (t.n - t.text > 0) return `<b>${money(t.tot)}</b>`;
+  if (t.n) return NOAMT;
   if (regStates && ![...regStates].some((s) => META.spending.states[s])) return `<span class="muted" title="${esc([...regStates].map((s) => s + ": " + (spendNote(s) || "not available")).join(" "))}">not available</span>`;
   return dash;
 }
@@ -255,14 +290,15 @@ function buildEntities(view) {
   return out;
 }
 const ECOLS = {
-  clients: [["name", "Client"], ["states", "States", "num"], ["lobs", "Lobbyists", "num"], ["firms", "Firms", "num"], ["n", "Registrations", "num"], ["sp", "Reported spending", "num"], ["spn", "Report lines", "num"], ["per", "Report periods"]],
-  lobbyists: [["name", "Lobbyist"], ["st", "State"], ["firm", "Firm"], ["clients", "Clients", "num"], ["n", "Registrations", "num"], ["sp", "Reported spending", "num"], ["spn", "Report lines", "num"], ["per", "Report periods"]],
-  firms: [["name", "Firm"], ["states", "States", "num"], ["clients", "Clients", "num"], ["lobs", "Lobbyists", "num"], ["n", "Registrations", "num"], ["sp", "Reported spending", "num"], ["spn", "Report lines", "num"], ["per", "Report periods"]],
+  clients: [["name", "Client"], ["states", "States", "num"], ["lobs", "Lobbyists", "num"], ["firms", "Firms", "num"], ["n", "Registr&shy;ations", "num"], ["sp", "Reported spending", "num"], ["q1", "Q1", "num q"], ["q2", "Q2", "num q"], ["q3", "Q3", "num q"], ["q4", "Q4", "num q"], ["spn", "Report lines", "num"], ["per", "Report periods"]],
+  lobbyists: [["name", "Lobbyist"], ["st", "State"], ["firm", "Firm"], ["clients", "Clients", "num"], ["n", "Registr&shy;ations", "num"], ["sp", "Reported spending", "num"], ["q1", "Q1", "num q"], ["q2", "Q2", "num q"], ["q3", "Q3", "num q"], ["q4", "Q4", "num q"], ["spn", "Report lines", "num"], ["per", "Report periods"]],
+  firms: [["name", "Firm"], ["states", "States", "num"], ["clients", "Clients", "num"], ["lobs", "Lobbyists", "num"], ["n", "Registr&shy;ations", "num"], ["sp", "Reported spending", "num"], ["q1", "Q1", "num q"], ["q2", "Q2", "num q"], ["q3", "Q3", "num q"], ["q4", "Q4", "num q"], ["spn", "Report lines", "num"], ["per", "Report periods"]],
 };
 function entKey(k) {
   return {
     name: (e) => e.name.toLowerCase(), states: (e) => e.states.size || (e.spStates ? e.spStates.size : 0), lobs: (e) => e.lobs.size, firms: (e) => e.firms.size, clients: (e) => e.clients.size,
-    n: (e) => e.n, sp: (e) => (e.sp.n - e.sp.text > 0 ? e.sp.tot : e.sp.n ? -0.5 : -1), spn: (e) => e.sp.n, per: (e) => e.sp.from || "~", st: (e) => e.st || "", firm: (e) => (e.firmName || "").toLowerCase(),
+    n: (e) => e.n, sp: (e) => { const v = perVal(e.sp, curPer()); return v.n ? v.tot : v.any ? -0.5 : -1; },
+    q1: (e) => (e.sp.q[1] ? e.sp.q[0] : -1), q2: (e) => (e.sp.q[3] ? e.sp.q[2] : -1), q3: (e) => (e.sp.q[5] ? e.sp.q[4] : -1), q4: (e) => (e.sp.q[7] ? e.sp.q[6] : -1), spn: (e) => e.sp.n, per: (e) => e.sp.from || "~", st: (e) => e.st || "", firm: (e) => (e.firmName || "").toLowerCase(),
   }[k];
 }
 function renderEntities(view) {
@@ -273,24 +309,30 @@ function renderEntities(view) {
   ENT.sort((a, b) => { const x = key(a), y = key(b); return x < y ? -dir : x > y ? dir : a.name < b.name ? -1 : 1; });
   const pages = Math.max(1, Math.ceil(ENT.length / PAGE)); ui.gpage = Math.min(ui.gpage, pages);
   const lab = { clients: "clients", lobbyists: "lobbyists", firms: "firms" }[view];
-  const withSp = ENT.filter((e) => e.sp.n - e.sp.text > 0).length;
-  sec.querySelector(".gcount").textContent = `${ENT.length.toLocaleString()} ${lab}${LOADED < NSTATES ? " (still loading)" : ""} · ${withSp.toLocaleString()} with reported spending`;
+  const per = curPer();
+  const withSp = ENT.filter((e) => perVal(e.sp, per).n > 0).length;
+  sec.querySelector(".gcount").textContent = `${ENT.length.toLocaleString()} ${lab}${LOADED < NSTATES ? " (still loading)" : ""} · ${withSp.toLocaleString()} with reported spending${per ? " in " + PERLONG[per] : ""}`;
   const f = readForm();
   const spSts = Object.keys(META.spending.states).filter((s) => !f.states.length || f.states.includes(s));
-  sec.querySelector(".scope").innerHTML = !spSts.length ? `No spending reports are in this database yet for the selected state${f.states.length === 1 ? "" : "s"}: ${esc(f.states.map((s) => s + ": " + (spendNote(s) || "not available")).join(" "))}` : `Reported spending: compensation and expenditures in state reports for periods overlapping Jan 1 – Dec 10, 2026, from ${spSts.length} state${spSts.length === 1 ? "" : "s"}${f.states.length ? " in your selection" : ""} (${stList(spSts, 30)}). ${view === "clients" ? "Each client's total uses its own reports where the state has them, otherwise its lobbyists' reports." : "Totals use the lobbyist's or firm's own reports where the state has them, otherwise what clients reported paying them."} <a data-about="1">How totals are added up</a>`;
+  const perNote = per ? (() => {
+    const fit = spSts.filter((st) => (per <= 4 ? basisOf(st)?.quarterly : basisOf(st)?.halfyear) > 0), no = spSts.filter((st) => !fit.includes(st));
+    return `<b>${PERLONG[per]}:</b> only report lines whose whole period falls inside it are counted, from ${fit.length} state${fit.length === 1 ? "" : "s"}${no.length ? `. Not included, because their reports cover other periods: ${no.map((st) => `<span title="${esc(cadOf(st))}">${st}</span>`).join(", ")}` : ""}. `;
+  })() : "";
+  sec.querySelector(".scope").innerHTML = perNote + (!spSts.length ? `No spending reports are in this database yet for the selected state${f.states.length === 1 ? "" : "s"}: ${esc(f.states.map((s) => s + ": " + (spendNote(s) || "not available")).join(" "))}` : `Reported spending: compensation and expenditures in state reports for periods overlapping Jan 1 – Dec 10, 2026, from ${spSts.length} state${spSts.length === 1 ? "" : "s"}${f.states.length ? " in your selection" : ""} (${stList(spSts, 30)}). ${view === "clients" ? "Each client's total uses its own reports where the state has them, otherwise its lobbyists' reports." : "Totals use the lobbyist's or firm's own reports where the state has them, otherwise what clients reported paying them."} Q1–Q4 columns count report lines that fall wholly inside each quarter of 2026. <a data-about="1">How totals are added up</a>`);
   const ab = sec.querySelector("[data-about]"); if (ab) ab.onclick = () => setView("about");
-  sec.querySelector("thead").innerHTML = "<tr>" + ECOLS[view].map(([c, l, cls]) => `<th data-k="${c}" class="${cls || ""}${c === k ? " sorted" + (desc ? " desc" : "") : ""}">${l}</th>`).join("") + "</tr>";
+  sec.querySelector("thead").innerHTML = "<tr>" + ECOLS[view].map(([c, l, cls]) => `<th data-k="${c}" class="${cls || ""}${c === k ? " sorted" + (desc ? " desc" : "") : ""}"${c[0] === "q" && c.length === 2 ? ` title="${PERLONG[+c[1]]}: report lines whose whole period falls in this quarter"` : ""}>${c === "sp" && per ? "Reported spending, " + PER[per] : l}</th>`).join("") + "</tr>";
   const start = (ui.gpage - 1) * PAGE;
   sec.querySelector("tbody").innerHTML = ENT.slice(start, start + PAGE).map((e, i) => {
-    const sp = e.sp, per = sp.n ? fmtRange(sp.from, sp.to) : "";
+    const sp = e.sp, perTxt = sp.n ? fmtRange(sp.from, sp.to) : "";
     const sts = e.states.size ? e.states : e.spStates || new Set();
     const nm = `<a class="ename">${esc(e.name)}</a>${e.spOnly ? ' <span class="pill" title="Named in spending reports, with no registration in the current results">reports only</span>' : ""}`;
     const stcell = `<span title="${esc([...sts].sort().join(", "))}">${sts.size}</span>`;
-    const spc = `<td class="num">${spendCell(sp, sts)}</td><td class="num">${sp.n ? sp.n.toLocaleString() : ""}</td><td class="d small">${per}${sp.states.size ? `<br><span class="muted">${esc(stList(sp.states, 4))}</span>` : ""}</td>`;
+    const qc = [0, 1, 2, 3].map((i) => `<td class="num q">${sp.q[2 * i + 1] ? money(sp.q[2 * i]) : ""}</td>`).join("");
+    const spc = `<td class="num">${spendCell(sp, sts, per)}</td>${qc}<td class="num">${sp.n ? sp.n.toLocaleString() : ""}</td><td class="d small">${perTxt}${sp.states.size ? `<br><span class="muted">${esc(stList(sp.states, 4))}</span>` : ""}</td>`;
     if (view === "clients") return `<tr data-i="${start + i}"><td>${nm}</td><td class="num">${stcell}</td><td class="num">${e.lobs.size || ""}</td><td class="num">${e.firms.size || ""}</td><td class="num">${e.n || ""}</td>${spc}</tr>`;
     if (view === "firms") return `<tr data-i="${start + i}"><td>${nm}</td><td class="num">${stcell}</td><td class="num">${e.clients.size || ""}</td><td class="num">${e.lobs.size || ""}</td><td class="num">${e.n || ""}</td>${spc}</tr>`;
     return `<tr data-i="${start + i}"><td>${nm}</td><td class="st">${e.st}</td><td>${e.firmName ? esc(e.firmName) : dash}</td><td class="num">${e.clients.size || ""}</td><td class="num">${e.n || ""}</td>${spc}</tr>`;
-  }).join("") || `<tr><td colspan="8" class="muted">${LOADED ? "Nothing matches. Clear some filters." : "Loading…"}</td></tr>`;
+  }).join("") || `<tr><td colspan="12" class="muted">${LOADED ? "Nothing matches. Clear some filters." : "Loading…"}</td></tr>`;
   pager(sec.querySelector(".pager"), ui.gpage, pages, (p) => { ui.gpage = p; renderEntities(view); writeHash(); window.scrollTo(0, 0); });
 }
 function firmNameOf(e) {
@@ -351,8 +393,8 @@ function makeSortable(tbl) {
 }
 function tiles(list) { return `<div class="tiles">${list.map(([k, v, s]) => `<div class="tile"><div class="tk">${k}</div><div class="tv">${v}</div>${s ? `<div class="ts">${s}</div>` : ""}</div>`).join("")}</div>`; }
 function spendTile(t, label) {
-  if (t.n - t.text > 0) return [label, money(t.tot), `${fmtRange(t.from, t.to)} report periods · ${stList(t.states, 6)}${t.text ? ` · ${t.text} line${t.text === 1 ? "" : "s"} without a $ figure` : ""}`];
-  if (t.n) return [label, '<span class="muted">No $ figure</span>', `${t.n} report line${t.n === 1 ? "" : "s"} filed as ranges, rates or scans · ${stList(t.states, 6)}`];
+  if (t.n - t.text > 0) return [label, money(t.tot), `${fmtRange(t.from, t.to)} report periods · ${stList(t.states, 6)}${t.text ? ` · ${t.text} line${t.text === 1 ? "" : "s"} without an exact amount` : ""}`];
+  if (t.n) return [label, '<span class="muted">No exact amount</span>', `${t.n} report line${t.n === 1 ? "" : "s"} filed as ranges or rates, scanned, or not stated · ${stList(t.states, 6)}`];
   return [label, '<span class="muted">None reported</span>', "in the states and periods covered"];
 }
 function lineAmounts(s) { const tot = lineTotal(s); return { c: nnum(s.r[SF.comp]), e: nnum(s.r[SF.exp]), t: tot }; }
@@ -360,7 +402,8 @@ function sumLines(list) {
   const t = EMPTY();
   for (const s of list) {
     const a = lineAmounts(s);
-    if (a.c != null) { t.comp += a.c; t.hc = true; } if (a.e != null) { t.exp += a.e; t.he = true; } if (a.t != null) t.tot += a.t; else t.text++;
+    if (a.c != null) { t.comp += a.c; t.hc = true; } if (a.e != null) { t.exp += a.e; t.he = true; }
+    if (a.t != null) for (const k of periodSlots(s.r[SF.ps], s.r[SF.pe])) { t.q[2 * (k - 1)] += a.t; t.q[2 * (k - 1) + 1]++; } if (a.t != null) t.tot += a.t; else t.text++;
     t.n++; t.states.add(s.s);
     const ps = s.r[SF.ps], pe = s.r[SF.pe]; // dates outside 2024-2027 were mistyped on the report
     if (ps >= "2024-01-01" && ps <= "2027-12-31" && (!t.from || ps < t.from)) t.from = ps;
@@ -370,7 +413,7 @@ function sumLines(list) {
 }
 function moneyCells(t) {
   const has = t.n - t.text > 0;
-  return `<td class="num" data-v="${has && t.hc ? t.comp : -1}">${has && t.hc ? money(t.comp) : dash}</td><td class="num" data-v="${has && (t.he || !t.hc) ? t.exp : -1}">${has && (t.he || !t.hc) ? money(t.exp) : dash}</td><td class="num" data-v="${has ? t.tot : t.n ? -0.5 : -1}">${has ? `<b>${money(t.tot)}</b>` : t.n ? '<span class="muted">no $ figure</span>' : dash}</td>`;
+  return `<td class="num" data-v="${has && t.hc ? t.comp : -1}">${has && t.hc ? money(t.comp) : dash}</td><td class="num" data-v="${has && (t.he || !t.hc) ? t.exp : -1}">${has && (t.he || !t.hc) ? money(t.exp) : dash}</td><td class="num" data-v="${has ? t.tot : t.n ? -0.5 : -1}">${has ? `<b>${money(t.tot)}</b>` : t.n ? NOAMT : dash}</td>`;
 }
 // one table of report lines, each with its "as filed" wording and source underneath
 function linesTable(list, opts = {}) {
@@ -382,7 +425,7 @@ function linesTable(list, opts = {}) {
     const hide = i >= max ? ` hidden data-grp="${gid}"` : "";
     const a = lineAmounts(s);
     const dup = r[SF.dup] !== undefined && sval(s, SF.dup) === "1";
-    return `<tr${hide}><td class="d" data-v="${esc(r[SF.ps])}">${esc(sval(s, SF.per))}</td><td class="st">${s.s}</td>${opts.noClient ? "" : `<td>${clientCell(r[SF.client])}</td>`}${opts.noWho ? "" : `<td>${who ? esc(who) : dash}</td>`}<td class="num" data-v="${a.c ?? -1}">${amt(r[SF.comp])}</td><td class="num" data-v="${a.e ?? -1}">${amt(r[SF.exp])}</td><td class="num" data-v="${a.t ?? -1}">${a.t == null ? '<span class="muted">no $</span>' : money(a.t)}</td></tr>
+    return `<tr${hide}><td class="d" data-v="${esc(r[SF.ps])}">${perCell(s)}</td><td class="st">${s.s}</td>${opts.noClient ? "" : `<td>${clientCell(r[SF.client])}</td>`}${opts.noWho ? "" : `<td>${who ? esc(who) : dash}</td>`}<td class="num" data-v="${a.c ?? -1}">${amt(r[SF.comp])}</td><td class="num" data-v="${a.e ?? -1}">${amt(r[SF.exp])}</td><td class="num" data-v="${a.t ?? -1}">${a.t == null ? noAmt(s) : money(a.t)}</td></tr>
       <tr class="sub"${hide}><td colspan="${7 - (opts.noClient ? 1 : 0) - (opts.noWho ? 1 : 0)}"><span class="asf">As filed: ${esc(r[SF.asf]) || '<span class="muted">—</span>'}</span> <span class="small">· ${esc(sval(s, SF.rep))}, filed by ${esc(r[SF.filer])} (${esc(sval(s, SF.role).toLowerCase())}) · ${srcLink(sval(s, SF.src), "report")} · <a data-sp="${esc(r[SF.id])}">details</a>${dup ? " · same payment also reported by a colleague at the same firm; counted once in client and firm totals" : ""}</span></td></tr>`;
   }).join("");
   return `<table class="mini sortable lines"><thead><tr><th>Period</th><th>State</th>${opts.noClient ? "" : "<th>Client</th>"}${opts.noWho ? "" : "<th>Lobbyist / firm</th>"}<th class="num">Comp.</th><th class="num">Exp.</th><th class="num">Total</th></tr></thead><tbody>${body}</tbody></table>${list.length > max ? `<button type="button" class="ghost small" data-more="${gid}">Show all ${list.length.toLocaleString()} lines</button>` : ""}`;
@@ -399,6 +442,27 @@ function regTable(rows, cols) {
   const sorted = [...rows].sort((a, b) => a.s.localeCompare(b.s) || (b.r[F.reg] || "").localeCompare(a.r[F.reg] || ""));
   const max = 60, gid = "r" + Math.random().toString(36).slice(2, 8);
   return `<table class="mini sortable"><thead><tr>${cols.includes("lob") ? "<th>Lobbyist</th>" : ""}${cols.includes("firm") ? "<th>Firm</th>" : ""}${cols.includes("client") ? "<th>Client</th>" : ""}<th>State</th><th>Registered</th><th>Ended</th><th>Status</th></tr></thead><tbody>${sorted.map((x, i) => `<tr${i >= max ? ` hidden data-grp="${gid}"` : ""}>${cols.includes("lob") ? `<td><a data-pl="${esc(x.s + "|" + x.pk)}">${esc(x.r[F.name])}</a></td>` : ""}${cols.includes("firm") ? `<td>${x.fk ? `<a data-pf="${esc(x.fk)}">${esc(x.r[F.firm])}</a>` : dash}</td>` : ""}${cols.includes("client") ? `<td>${x.ck ? `<a data-pc="${esc(x.ck)}">${esc(x.r[F.client])}</a>` : '<span class="muted">not published</span>'}</td>` : ""}<td class="st">${x.s}</td><td class="d" data-v="${esc(x.r[F.reg])}">${x.r[F.reg] ? fmtDate(x.r[F.reg]) : dash}</td><td class="d" data-v="${esc(x.r[F.term])}">${x.r[F.term] ? fmtDate(x.r[F.term]) : dash}</td><td>${statusPill(val(x, F.status))} <a class="small" data-rec="${esc(x.r[F.rid])}">record</a></td></tr>`).join("")}</tbody></table>${sorted.length > max ? `<button type="button" class="ghost small" data-more="${gid}">Show all ${sorted.length.toLocaleString()}</button>` : ""}`;
+}
+// spending by quarter: every line with an exact amount lands in exactly one column, so each row adds up to its total
+function quarterTable(lines, title) {
+  const by = new Map(), per = new Map();
+  for (const s of lines) {
+    const a = lineTotal(s); if (a == null) continue;
+    const sl = periodSlots(s.r[SF.ps], s.r[SF.pe]);
+    const i = sl.find((k) => k <= 4) ? sl.find((k) => k <= 4) - 1 : sl.includes(5) ? 4 : sl.includes(6) ? 5 : 6;
+    let c = by.get(s.s); if (!c) by.set(s.s, (c = { v: new Array(7).fill(0), n: new Array(7).fill(0) }));
+    c.v[i] += a; c.n[i]++;
+    if (i === 6) { let p = per.get(s.s); if (!p) per.set(s.s, (p = new Set())); p.add(fmtRange(s.r[SF.ps], s.r[SF.pe]) || "dates not given"); }
+  }
+  if (!by.size) return "";
+  const used = [0, 1, 2, 3, 4, 5, 6].filter((i) => [...by.values()].some((c) => c.n[i]));
+  const lab = ["Q1 (Jan–Mar)", "Q2 (Apr–Jun)", "Q3 (Jul–Sep)", "Q4 (Oct–Dec)", "Jan–Jun reports", "Jul–Dec reports", "Other periods"];
+  const tot = { v: new Array(7).fill(0), n: new Array(7).fill(0) };
+  const row = (name, c, cls) => `<tr class="${cls || ""}"><td>${name}</td>${used.map((i) => `<td class="num" data-v="${c.n[i] ? c.v[i] : -1}">${c.n[i] ? money(c.v[i]) : ""}</td>`).join("")}<td class="num"><b>${money(c.v.reduce((x, y) => x + y, 0))}</b></td></tr>`;
+  const rows = [...by.entries()].sort().map(([st, c]) => { c.v.forEach((v, i) => { tot.v[i] += v; tot.n[i] += c.n[i]; }); return row(st, c); }).join("");
+  const other = [...per.entries()].sort().map(([st, p]) => `${st}: ${[...p].slice(0, 4).join("; ")}${p.size > 4 ? "; …" : ""}`).join(" · ");
+  return sec(title || "By quarter, 2026", `<table class="mini sortable qt"><thead><tr><th>State</th>${used.map((i) => `<th class="num">${lab[i]}</th>`).join("")}<th class="num">Total</th></tr></thead><tbody>${rows}</tbody>${by.size > 1 ? `<tfoot>${row("All states", tot, "tot")}</tfoot>` : ""}</table>`,
+    `Each report line is placed in the quarter its whole period falls inside. ${used.some((i) => i >= 4) ? "Reports covering a half-year or another span cannot be split by quarter and have their own columns" + (other ? ` (other periods: ${esc(other)})` : "") + ". " : ""}Lines without an exact amount (ranges, rates, scanned or not stated) are left out.`);
 }
 function sec(title, html, note) { return `<section class="psec"><h3>${title}</h3>${note ? `<p class="small">${note}</p>` : ""}${html}</section>`; }
 
@@ -449,6 +513,7 @@ async function openClient(ck) {
   const other = lines.filter((s) => !counted.includes(s));
   openDrawer(name, `Client · ${stList(allSts, 12)}`, base +
     sec("Lobbyists and firms", `<table class="mini sortable"><thead><tr><th>Lobbyist</th><th>Firm</th><th>State</th><th>Registered</th><th>Ended</th><th class="num">Comp.</th><th class="num">Exp.</th><th class="num">Total</th></tr></thead><tbody>${prow || '<tr><td colspan="8" class="muted">No registrations name this client (it appears only in spending reports).</td></tr>'}</tbody></table>`, "Pay shown is what was reported for this client by that lobbyist or firm (or, where only clients file, what the client reported paying them). A firm's payment appears once, on the first of its lobbyists.") +
+    quarterTable(counted) +
     sec(`Report lines used in the total (${counted.length.toLocaleString()})`, linesTable(counted) || '<p class="small muted">None.</p>') +
     (other.length ? sec(`Other report lines naming this client (${other.length.toLocaleString()})`, linesTable(other, { max: 15 }), "Filed by the other side, or repeating a payment already counted. Listed for reference and not added to the total, so the same money is not counted twice.") : "") +
     noSpendStates(allSts), null);
@@ -482,6 +547,7 @@ async function openLobbyist(st, pk) {
   const head2 = tiles([spendTile(t2, b && b.lobbyist === "C" ? "Reported paid to them by clients" : "Reported on their reports"), ["Clients", [...clients.values()].filter((c) => c.ck).length, "in " + st], ["Registrations", regs.length, ""], ["First registered", regs.some((r) => r.r[F.reg]) ? fmtDate(regs.map((r) => r.r[F.reg]).filter(Boolean).sort()[0]) : "—", ""]]);
   openDrawer(name, sub, head2 +
     sec("Clients and reported spending", `<table class="mini sortable"><thead><tr><th>Client</th><th>Registered</th><th>Ended</th><th>Status</th><th class="num">Comp.</th><th class="num">Exp.</th><th class="num">Total</th><th>Report periods</th></tr></thead><tbody>${crow}</tbody></table>`, (b ? `${basisText(st, "lobbyist")}. ` : "") + firmNote) +
+    quarterTable(use) +
     (use.length ? sec(`Report lines (${use.length.toLocaleString()})`, linesTable(use, { noWho: true })) : "") +
     sec("Registrations", regTable(regs, ["firm", "client"])) + tail, null);
 }
@@ -510,7 +576,7 @@ async function openFirm(fk) {
   const notes = need.map((st) => `${st}: ${basisText(st, "lobbyist")}`).join(" · ");
   openDrawer(name, `Firm · ${stList(allSts, 12)}`, head +
     sec("Clients and reported payments", `<table class="mini sortable"><thead><tr><th>Client</th><th>State</th><th class="num">Lobbyists</th><th>Registered</th><th class="num">Comp.</th><th class="num">Exp.</th><th class="num">Total</th><th>Report periods</th></tr></thead><tbody>${rows}</tbody></table>`, notes) +
-    lobHtml + (lines.length ? sec(`Report lines (${lines.length.toLocaleString()})`, linesTable(lines, { noWho: false })) : "") + noSpendStates(allSts), null);
+    quarterTable(lines) + lobHtml + (lines.length ? sec(`Report lines (${lines.length.toLocaleString()})`, linesTable(lines, { noWho: false })) : "") + noSpendStates(allSts), null);
 }
 function openRecord(row) {
   const v = (i) => val(row, i), r = row.r;
@@ -554,13 +620,13 @@ function openSpLine(s) {
     fact("Client", ck ? `<a data-pc="${esc(ck)}">${esc(r[SF.client])}</a>` : clientCell(r[SF.client])),
     fact("Lobbyist", r[SF.lob] ? (lk ? `<a data-pl="${esc(s.s + "|" + lk)}">${esc(r[SF.lob])}</a>` : esc(r[SF.lob])) : dash),
     fact("Firm", r[SF.firm] ? (fk ? `<a data-pf="${esc(fk)}">${esc(r[SF.firm])}</a>` : esc(r[SF.firm])) : dash),
-    fact("State", s.s), fact("Period", `${esc(v(SF.per))}${r[SF.ps] ? `<br><span class="small">${fmtDate(r[SF.ps])} – ${fmtDate(r[SF.pe])}</span>` : ""}`),
+    fact("State", s.s), fact("Period", `${fmtPeriod(r[SF.ps], r[SF.pe], v(SF.per))}${v(SF.per) && v(SF.per) !== fmtPeriod(r[SF.ps], r[SF.pe], "") ? `<br><span class="small">As filed: ${esc(v(SF.per))}</span>` : ""}${r[SF.ps] ? `<br><span class="small">${fmtDate(r[SF.ps])} – ${fmtDate(r[SF.pe])}</span>` : ""}`),
     fact("Compensation", amt(r[SF.comp])), fact("Expenditures", amt(r[SF.exp])), fact("Total", amt(r[SF.tot]) !== dash ? amt(r[SF.tot]) : lineTotal(s) != null ? money(lineTotal(s)) : dash),
   ].join("")}</div>
   <section class="psec"><h3>As filed</h3><blockquote class="asfiled">${esc(r[SF.asf]) || '<span class="muted">—</span>'}</blockquote>
   <p class="small">${esc(v(SF.rep))}, filed by ${esc(r[SF.filer])} (${esc(v(SF.role).toLowerCase())}). ${srcLink(v(SF.src), "Open the report")}<br>${esc(v(SF.sfile))}${v(SF.notes) ? `<br>Notes: ${esc(v(SF.notes))}` : ""}${v(SF.dup) === "1" ? "<br>The same payment is also reported by a colleague at the same firm; it is counted once in client and firm totals." : ""}<br>Spending ID ${esc(r[SF.id])}</p></section>
   ${sec("Registrations this line belongs to", recs.length ? `<ul class="inline">${recs.slice(0, 40).map((x) => `<li><a data-rec="${esc(x.r[F.rid])}">${esc(x.r[F.name])}${x.r[F.client] ? " for " + esc(x.r[F.client]) : ""}</a></li>`).join("")}${recs.length > 40 ? `<li class="muted">and ${recs.length - 40} more</li>` : ""}</ul>` : '<p class="small muted">None matched by name.</p>')}`;
-  openDrawer(`${r[SF.client] && !isPlaceholder(r[SF.client]) ? r[SF.client] : r[SF.filer]} — ${v(SF.per)}`, `Spending report line · ${s.s}`, html, { key: "s:" + r[SF.id], fn: () => openSpLine(s) });
+  openDrawer(`${r[SF.client] && !isPlaceholder(r[SF.client]) ? r[SF.client] : r[SF.filer]} — ${fmtPeriod(r[SF.ps], r[SF.pe], v(SF.per)).replace(/&[^;]+;/g, "")}`, `Spending report line · ${s.s}`, html, { key: "s:" + r[SF.id], fn: () => openSpLine(s) });
 }
 
 /* ---------- states, selects, coverage ---------- */
@@ -587,6 +653,7 @@ function fillSelects() {
   fill($("#status"), st); fill($("#ltype"), ty);
   readHash(true);
 }
+function cadOf(st) { const c = META.coverage.find((x) => x.code === st); return (c && c.spend_cadence) || (basisOf(st) && basisOf(st).cadence) || ""; }
 function spendNote(st) { const c = META.coverage.find((x) => x.code === st); return c ? c.spend_note || "" : ""; }
 function renderCoverage() {
   const has = META.states, sp = META.spending.states;
@@ -595,7 +662,7 @@ function renderCoverage() {
   $("#covsum").innerHTML = `Registrations: <b>${nOk}</b> states complete, <b>${nPart}</b> partial (gap stated), <b>${50 - nOk - nPart}</b> not yet collected. Spending reports from <b>${Object.keys(sp).length}</b> states. Click a heading to sort.`;
   const rows = META.coverage.map((c) => {
     const s = has[c.code], p = sp[c.code], b = basisOf(c.code);
-    return { c, name: c.name, status: !s ? 0 : c.status === "partial" ? 1 : 2, rows: s ? s.rows : -1, lobbyists: s ? s.lobbyists : -1, clients: s ? s.clients : -1, sp: p ? p.rows : -1, sptot: b && b.numeric ? b.total : p ? -0.5 : -1 };
+    return { c, name: c.name, status: !s ? 0 : c.status === "partial" ? 1 : 2, rows: s ? s.rows : -1, lobbyists: s ? s.lobbyists : -1, clients: s ? s.clients : -1, sp: p ? p.rows : -1, sptot: b && b.numeric ? b.total : p ? -0.5 : -1, cad: b ? c.spend_cadence || b.cadence : "~" };
   });
   const [k, desc] = ui.csort, dir = desc ? -1 : 1;
   rows.sort((a, b) => (a[k] < b[k] ? -dir : a[k] > b[k] ? dir : a.name < b.name ? -1 : 1));
@@ -603,8 +670,8 @@ function renderCoverage() {
   $("#covtbl tbody").innerHTML = rows.map(({ c }) => {
     const s = has[c.code], p = sp[c.code], b = basisOf(c.code);
     const lab = !s ? '<span class="pill">Not yet collected</span>' : c.status === "partial" ? '<span class="pill warn">Partial</span>' : '<span class="pill ok">Complete</span>';
-    const tot = b && b.numeric ? `<b>${money(b.total)}</b><br><span class="small">${fmtRange(p.from, p.to)}</span>` : p ? '<span class="muted small">no $ figures</span>' : "";
-    return `<tr><td><b>${c.code}</b> ${esc(c.name)}</td><td>${lab}</td><td class="num">${s ? s.rows.toLocaleString() : ""}</td><td class="num">${s ? s.lobbyists.toLocaleString() : ""}</td><td class="num">${s ? s.clients.toLocaleString() : ""}</td><td class="num">${p ? `<a data-spst="${c.code}">${p.rows.toLocaleString()}</a>` : ""}</td><td class="num">${tot}</td><td class="small"><b>Registrations:</b> ${esc(c.source)}. ${esc(c.note)}${p || c.spend_note ? `<br><b>Spending:</b> ${p ? esc(c.spend_source) + ". " : ""}${esc(c.spend_note || "")}${b ? ` Totals use ${esc(basisText(c.code, "client").toLowerCase())}.` : ""}` : ""}</td></tr>`;
+    const tot = b && b.numeric ? `<b>${money(b.total)}</b><br><span class="small">${fmtRange(p.from, p.to)}</span>` : p ? `<span class="muted small" title="No exact dollar amount: filed as a range or a rate, only in a scanned report, or not stated. See each report line.">no exact amounts</span>` : "";
+    return `<tr><td><b>${c.code}</b> ${esc(c.name)}</td><td>${lab}</td><td class="num">${s ? s.rows.toLocaleString() : ""}</td><td class="num">${s ? s.lobbyists.toLocaleString() : ""}</td><td class="num">${s ? s.clients.toLocaleString() : ""}</td><td class="num">${p ? `<a data-spst="${c.code}">${p.rows.toLocaleString()}</a>` : ""}</td><td class="num">${tot}</td><td class="small">${b ? esc(c.spend_cadence || b.cadence) : ""}</td><td class="small">${s ? `<b>Registrations:</b> ${esc(c.source)}. ` : "<b>Not yet collected:</b> "}${esc(c.note)}${p || c.spend_note ? `<br><b>Spending:</b> ${p ? esc(c.spend_source) + ". " : ""}${esc(c.spend_note || "")}${b ? ` Totals use ${esc(basisText(c.code, "client").toLowerCase())}.` : ""}` : ""}</td></tr>`;
   }).join("");
 }
 
@@ -661,6 +728,7 @@ function runSpending() {
       if (f.spamt === "text" && t != null) continue;
       if (f.spamt === "pos" && !(t > 0)) continue;
     }
+    if (f.per && !periodSlots(s.r[SF.ps], s.r[SF.pe]).includes(+f.per)) continue;
     if (m && !m(s)) continue;
     out.push(s);
   }
@@ -677,7 +745,9 @@ function renderSpending(f) {
   const scope = SP.loaded.size < total ? ` (loading: ${SP.loaded.size} of ${total} states ready)` : "";
   const res = SP.res, cnt = res.filter(counts), t = sumLines(cnt), skipped = res.length - cnt.length;
   $("#spcount").textContent = `${res.length.toLocaleString()} report line${res.length === 1 ? "" : "s"}${scope}`;
-  $("#sptotals").innerHTML = `<span>Compensation <b>${money(t.comp)}</b></span><span>Expenditures <b>${money(t.exp)}</b></span><span>Total <b>${money(t.tot)}</b></span>${t.n ? `<span class="small">Report periods ${fmtRange(t.from, t.to)} · ${t.states.size} state${t.states.size === 1 ? "" : "s"}</span>` : ""}<span class="small">${skipped ? `${skipped.toLocaleString()} line${skipped === 1 ? " is" : "s are"} listed but not added: filed by the other side in states where both clients and lobbyists report, or repeating a payment already counted. ` : ""}${t.text ? `${t.text.toLocaleString()} line${t.text === 1 ? " has" : "s have"} no dollar figure (range, rate or scanned report). ` : ""}<a data-about="1">How totals are added up</a></span>`;
+  const perTxt = f.per ? `<span class="small" style="flex-basis:100%"><b>${PERLONG[+f.per]}:</b> report lines whose whole period falls inside it. States whose reports cover longer or different periods are not included (see the Coverage tab).</span>` : "";
+  const figs = t.n - t.text > 0 ? `<span>Compensation <b>${t.hc ? money(t.comp) : "—"}</b></span><span>Expenditures <b>${t.he || !t.hc ? money(t.exp) : "—"}</b></span><span>Total <b>${money(t.tot)}</b></span>` : `<span><b class="muted">No exact amounts in these report lines</b></span>`;
+  $("#sptotals").innerHTML = perTxt + figs + `${res.length ? (() => { const all = sumLines(res); return `<span class="small">Report periods ${fmtRange(all.from, all.to)} · ${all.states.size} state${all.states.size === 1 ? "" : "s"}</span>`; })() : ""}<span class="small">${skipped ? `${skipped.toLocaleString()} line${skipped === 1 ? " is" : "s are"} listed but not added: filed by the other side in states where both clients and lobbyists report, or repeating a payment already counted. ` : ""}${t.text ? `${t.text.toLocaleString()} line${t.text === 1 ? " has" : "s have"} no exact amount (filed as a range or rate, only in a scanned report, or not stated) and ${t.text === 1 ? "is" : "are"} not added. ` : ""}<a data-about="1">How totals are added up</a></span>`;
   $("#sptotals [data-about]").onclick = () => setView("about");
   if (f.spgrp) return renderSpGroups(f);
   const th = (k, lab, cls) => `<th data-k="${k}" class="${cls || ""}${ui.spsort === k ? " sorted" + (ui.spdesc ? " desc" : "") : ""}">${lab}</th>`;
@@ -686,32 +756,37 @@ function renderSpending(f) {
   const start = (ui.sppage - 1) * PAGE;
   $("#sptbl tbody").innerHTML = res.slice(start, start + PAGE).map((s, i) => {
     const r = s.r, tot = lineTotal(s), c = counts(s);
-    return `<tr data-i="${start + i}" class="${c ? "" : "nc"}" title="${c ? "" : "Listed but not added to totals"}"><td class="d">${esc(sval(s, SF.per))}</td><td class="st">${s.s}</td><td>${clientCell(r[SF.client])}</td><td>${r[SF.lob] ? esc(r[SF.lob]) : dash}</td><td>${r[SF.firm] ? esc(r[SF.firm]) : dash}</td><td class="num">${amt(r[SF.comp])}</td><td class="num">${amt(r[SF.exp])}</td><td class="num">${tot == null ? '<span class="muted">no $</span>' : money(tot)}</td></tr>`;
+    return `<tr data-i="${start + i}" class="${c ? "" : "nc"}" title="${c ? "" : "Listed but not added to totals"}"><td class="d">${perCell(s)}</td><td class="st">${s.s}</td><td>${clientCell(r[SF.client])}</td><td>${r[SF.lob] ? esc(r[SF.lob]) : dash}</td><td>${r[SF.firm] ? esc(r[SF.firm]) : dash}</td><td class="num">${amt(r[SF.comp])}</td><td class="num">${amt(r[SF.exp])}</td><td class="num">${tot == null ? noAmt(s) : money(tot)}</td></tr>`;
   }).join("") || `<tr><td colspan="8" class="muted">${SP.loaded.size ? "No spending reports match. Clear some filters, or check the Coverage tab for which states publish spending." : "Loading spending reports…"}</td></tr>`;
   pager($("#sppager"), ui.sppage, pages, (p) => { ui.sppage = p; renderSpending(readForm()); writeHash(); window.scrollTo(0, $("#view-spending").offsetTop - 10); });
 }
 function renderSpGroups(f) {
   const g = new Map(), how = f.spgrp;
+  const QLAB = ["Q1 2026 (Jan–Mar)", "Q2 2026 (Apr–Jun)", "Q3 2026 (Jul–Sep)", "Q4 2026 (Oct–Dec)", "Reports for Jan–Jun 2026", "Reports for Jul–Dec 2026", "Reports for other periods"];
   for (const s of SP.res) {
     const b = basisOf(s.s); if (!b) continue;
     let keys = [];
     if (how === "client") { if (s.r[SF.ck] && sval(s, SF.side) === b.client && sval(s, SF.dup) !== "1") keys = [["c", s.r[SF.ck], s.r[SF.client]]]; }
     else if (how === "lob") { if (sval(s, SF.side) === b.lobbyist) { const n = (s.r[SF.lob] || s.r[SF.filer]).split(";"); keys = s.r[SF.lk].split("|").filter(Boolean).map((k, i) => ["l", s.s + "|" + k, (n[i] || n[0]).trim()]); } }
     else if (how === "firm") { if (sval(s, SF.side) === b.lobbyist && sval(s, SF.dup) !== "1") { const n = s.r[SF.firm].split(";"); keys = s.r[SF.fk].split("|").filter(Boolean).map((k, i) => ["f", k, (n[i] || n[0]).trim()]); } }
+    else if (how === "quarter") { if (counts(s)) { const sl = periodSlots(s.r[SF.ps], s.r[SF.pe]); const i = sl.find((k) => k <= 4) ? sl.find((k) => k <= 4) - 1 : sl.includes(5) ? 4 : sl.includes(6) ? 5 : 6; keys = [["q", String(i), QLAB[i]]]; } }
     else if (counts(s)) keys = [["s", s.s, s.s]];
     for (const [kind, k, nm] of keys) { let e = g.get(k); if (!e) g.set(k, (e = { kind, key: k, names: new Map(), rows: [] })); e.names.set(nm, (e.names.get(nm) || 0) + 1); e.rows.push(s); }
   }
   SPGROUPS = [...g.values()].map((e) => Object.assign(e, { lab: topName(e.names) }, sumLines(e.rows)));
-  const k = ui.spsort && ["comp", "exp", "tot", "n", "lab", "st"].includes(ui.spsort) ? ui.spsort : "tot", dir = ui.spdesc ? -1 : 1;
-  const key = { comp: (e) => e.comp, exp: (e) => e.exp, tot: (e) => e.tot, n: (e) => e.n, lab: (e) => String(e.lab).toLowerCase(), st: (e) => e.states.size }[k];
+  const qkeys = { q1: 0, q2: 1, q3: 2, q4: 3 };
+  const k = how === "quarter" && !ui.spsort ? "key" : ui.spsort && ["comp", "exp", "tot", "n", "lab", "st", "q1", "q2", "q3", "q4", "key"].includes(ui.spsort) ? ui.spsort : "tot", dir = k === "key" ? 1 : ui.spdesc ? -1 : 1;
+  const key = { comp: (e) => e.comp, exp: (e) => e.exp, tot: (e) => e.tot, n: (e) => e.n, lab: (e) => String(e.lab).toLowerCase(), st: (e) => e.states.size, key: (e) => e.key }[k] || ((e) => (e.q[2 * qkeys[k] + 1] ? e.q[2 * qkeys[k]] : -1));
   SPGROUPS.sort((a, b) => { const x = key(a), y = key(b); return x < y ? -dir : x > y ? dir : 0; });
   const th = (kk, lab, cls) => `<th data-k="${kk}" class="${cls || ""}${k === kk ? " sorted" + (ui.spdesc ? " desc" : "") : ""}">${lab}</th>`;
-  const name = { client: "Client", lob: "Lobbyist", firm: "Firm", state: "State" }[how];
-  $("#sptbl thead").innerHTML = `<tr>${th("lab", name)}${th("st", how === "state" ? "" : "States", "num")}${th("n", "Report lines", "num")}${th("comp", "Compensation", "num")}${th("exp", "Expenditures", "num")}${th("tot", "Total", "num")}<th>Report periods</th></tr>`;
+  const name = { client: "Client", lob: "Lobbyist", firm: "Firm", state: "State", quarter: "Report period" }[how];
+  const showQ = how !== "quarter";
+  $("#sptbl thead").innerHTML = `<tr>${th("lab", name)}${th("st", how === "state" ? "" : "States", "num")}${th("n", "Report lines", "num")}${th("comp", "Compensation", "num")}${th("exp", "Expenditures", "num")}${th("tot", "Total", "num")}${showQ ? ["q1", "q2", "q3", "q4"].map((q) => th(q, q.toUpperCase(), "num q")).join("") : ""}<th>Report periods</th></tr>`;
   const pages = Math.max(1, Math.ceil(SPGROUPS.length / PAGE)); ui.sppage = Math.min(ui.sppage, pages);
   const start = (ui.sppage - 1) * PAGE;
-  $("#spcount").textContent = `${SPGROUPS.length.toLocaleString()} ${name.toLowerCase()}${SPGROUPS.length === 1 ? "" : how === "lob" ? "s" : how === "client" ? "s" : how === "firm" ? "s" : "s"} from ${SP.res.length.toLocaleString()} report lines` + (SP.loaded.size < Object.keys(META.spending.states).length ? " (still loading)" : "");
-  $("#sptbl tbody").innerHTML = SPGROUPS.slice(start, start + PAGE).map((e, i) => `<tr data-i="${start + i}" data-g="1"><td><a class="ename">${esc(e.lab)}</a></td><td class="num">${how === "state" ? "" : `<span title="${esc([...e.states].sort().join(", "))}">${e.states.size}</span>`}</td><td class="num">${e.n.toLocaleString()}</td><td class="num">${money(e.comp)}</td><td class="num">${money(e.exp)}</td><td class="num"><b>${e.n - e.text > 0 ? money(e.tot) : '<span class="muted">no $</span>'}</b></td><td class="d small">${fmtRange(e.from, e.to)}</td></tr>`).join("") || `<tr><td colspan="7" class="muted">Nothing to add up.</td></tr>`;
+  const plural = { client: "clients", lob: "lobbyists", firm: "firms", state: "states", quarter: "report periods" }[how];
+  $("#spcount").textContent = `${SPGROUPS.length.toLocaleString()} ${SPGROUPS.length === 1 ? name.toLowerCase() : plural} from ${SP.res.length.toLocaleString()} report lines` + (SP.loaded.size < Object.keys(META.spending.states).length ? " (still loading)" : "");
+  $("#sptbl tbody").innerHTML = SPGROUPS.slice(start, start + PAGE).map((e, i) => `<tr data-i="${start + i}" data-g="1"><td><a class="ename">${esc(e.lab)}</a></td><td class="num">${how === "state" ? "" : `<span title="${esc([...e.states].sort().join(", "))}">${e.states.size}</span>`}</td><td class="num">${e.n.toLocaleString()}</td><td class="num">${e.hc ? money(e.comp) : dash}</td><td class="num">${e.he || !e.hc ? money(e.exp) : dash}</td><td class="num"><b>${e.n - e.text > 0 ? money(e.tot) : NOAMT}</b></td>${showQ ? [0, 1, 2, 3].map((q) => `<td class="num q">${e.q[2 * q + 1] ? money(e.q[2 * q]) : ""}</td>`).join("") : ""}<td class="d small">${how === "quarter" && e.key === "6" ? esc(stList(e.states, 12)) : fmtRange(e.from, e.to)}</td></tr>`).join("") || `<tr><td colspan="11" class="muted">Nothing to add up.</td></tr>`;
   pager($("#sppager"), ui.sppage, pages, (p) => { ui.sppage = p; renderSpGroups(readForm()); writeHash(); });
 }
 function openGroup(i) {
@@ -719,6 +794,7 @@ function openGroup(i) {
   if (e.kind === "c") openClient(e.key);
   else if (e.kind === "l") { const [st, pk] = e.key.split("|"); openLobbyist(st, pk); }
   else if (e.kind === "f") openFirm(e.key);
+  else if (e.kind === "q") { if (+e.key <= 5) $("#per").value = String(+e.key + 1); $("#spgrp").value = "state"; ui.sppage = 1; run(); }
   else { ui.states = new Set([e.key]); syncStateButton(); $("#spgrp").value = "client"; ui.sppage = 1; run(); }
 }
 
@@ -729,7 +805,7 @@ function writeHash() {
   if (f.states.length) p.set("st", f.states.sort().join(","));
   for (const k of ["status", "ltype", "rfrom", "rto", "acton"]) if (f[k]) p.set(k, f[k]);
   if (f.hasfirm) p.set("firm", "1"); if (ui.view !== "clients") p.set("v", ui.view);
-  for (const k of ["spfrom", "spto", "spamt", "spgrp"]) if (f[k]) p.set(k, f[k]);
+  for (const k of ["spfrom", "spto", "spamt", "spgrp", "per"]) if (f[k]) p.set(k, f[k]);
   if (ui.view === "spending" && ui.sppage > 1) p.set("sp", ui.sppage); if (ui.spsort) p.set("ss", (ui.spdesc ? "-" : "") + ui.spsort);
   if (ui.page > 1) p.set("p", ui.page); if (ui.sort !== null) p.set("sort", (ui.desc ? "-" : "") + ui.sort);
   if (["clients", "lobbyists", "firms"].includes(ui.view)) { const [k, d] = ui.esort[ui.view]; if (k !== "sp" || !d) p.set("es", (d ? "-" : "") + k); if (ui.gpage > 1) p.set("gp", ui.gpage); }
@@ -741,7 +817,7 @@ function readHash(silent) {
   ui.states = new Set((p.get("st") || "").split(",").filter(Boolean)); syncStateButton();
   for (const k of ["status", "ltype", "rfrom", "rto", "acton"]) $("#" + k).value = p.get(k) || "";
   $("#hasfirm").checked = p.get("firm") === "1";
-  for (const k of ["spfrom", "spto", "spamt", "spgrp"]) $("#" + k).value = p.get(k) || "";
+  for (const k of ["spfrom", "spto", "spamt", "spgrp", "per"]) $("#" + k).value = p.get(k) || "";
   ui.sppage = +(p.get("sp") || 1); const ss = p.get("ss"); ui.spsort = ss ? ss.replace("-", "") : null; ui.spdesc = !ss || ss.startsWith("-");
   ui.page = +(p.get("p") || 1); ui.gpage = +(p.get("gp") || 1);
   const s = p.get("sort"); ui.sort = s ? s.replace("-", "") : null; ui.desc = !!s && s.startsWith("-");
@@ -759,20 +835,21 @@ function setView(v, quiet) {
   $("#searchpanel").hidden = v === "coverage" || v === "about";
   document.querySelectorAll(".regonly").forEach((e) => (e.hidden = v === "spending"));
   document.querySelectorAll(".sponly").forEach((e) => (e.hidden = v !== "spending"));
+  document.querySelectorAll(".spper").forEach((e) => (e.hidden = v === "records"));
   if (v === "spending") loadSpending();
   if (v === "coverage") renderCoverage();
   if (!quiet) { ui.gpage = 1; if (v === "spending") run(); else { run(); } writeHash(); window.scrollTo(0, 0); }
 }
 document.querySelectorAll(".tabs button").forEach((b) => (b.onclick = () => setView(b.dataset.view)));
 $("#q").addEventListener("input", () => { ui.page = 1; ui.gpage = 1; ui.sppage = 1; scheduleRun(); });
-["#field", "#match", "#status", "#ltype", "#rfrom", "#rto", "#acton", "#hasfirm", "#spfrom", "#spto", "#spamt", "#spgrp"].forEach((s) => $(s).addEventListener("change", () => { ui.page = 1; ui.gpage = 1; ui.sppage = 1; scheduleRun(); }));
+["#field", "#match", "#status", "#ltype", "#rfrom", "#rto", "#acton", "#hasfirm", "#spfrom", "#spto", "#spamt", "#spgrp", "#per"].forEach((s) => $(s).addEventListener("change", () => { ui.page = 1; ui.gpage = 1; ui.sppage = 1; scheduleRun(); }));
 $("#reset").onclick = () => { location.hash = ui.view === "clients" ? "" : "v=" + ui.view; ui.sort = null; readHash(); };
 $("#copylink").onclick = async () => { writeHash(); try { await navigator.clipboard.writeText(location.href); $("#copylink").textContent = "Link copied"; } catch { prompt("Copy this link:", location.href); } setTimeout(() => ($("#copylink").textContent = "Copy link to this view"), 2000); };
 $("#tbl thead").onclick = (e) => { const th = e.target.closest("th"); if (!th) return; const k = th.dataset.k; if (String(ui.sort) === k) ui.desc = !ui.desc; else { ui.sort = k; ui.desc = false; } sortRes(); ui.page = 1; renderRecords(); writeHash(); };
 $("#tbl tbody").onclick = (e) => { const tr = e.target.closest("tr[data-i]"); if (tr) { HIST.length = 0; openRecord(RES[+tr.dataset.i]); } };
 for (const v of ["clients", "lobbyists", "firms"]) {
   const sec = $(`#view-${v}`);
-  sec.querySelector("thead").onclick = (e) => { const th = e.target.closest("th[data-k]"); if (!th) return; const k = th.dataset.k; const [ck, cd] = ui.esort[v]; ui.esort[v] = [k, ck === k ? !cd : ["sp", "spn", "states", "lobs", "firms", "clients", "n"].includes(k)]; ui.gpage = 1; renderEntities(v); writeHash(); };
+  sec.querySelector("thead").onclick = (e) => { const th = e.target.closest("th[data-k]"); if (!th) return; const k = th.dataset.k; const [ck, cd] = ui.esort[v]; ui.esort[v] = [k, ck === k ? !cd : ["sp", "spn", "states", "lobs", "firms", "clients", "n", "q1", "q2", "q3", "q4"].includes(k)]; ui.gpage = 1; renderEntities(v); writeHash(); };
   sec.querySelector("tbody").onclick = (e) => {
     const tr = e.target.closest("tr[data-i]"); if (!tr) return; const en = ENT[+tr.dataset.i]; if (!en) return; HIST.length = 0;
     if (v === "clients") openClient(en.key); else if (v === "firms") openFirm(en.key); else { const [st, pk] = en.key.split("|"); openLobbyist(st, pk); }

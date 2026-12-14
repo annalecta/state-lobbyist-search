@@ -59,7 +59,7 @@ TODO = {
 # Spending (compensation and expenditures) by state: (what the state publishes and what is included, gaps)
 SPEND = {
  "AR": ("Arkansas Secretary of State Financial Disclosure, lobbyist activity reports", "Expenditures per transaction from 2026 monthly (General Assembly) and quarterly lobbyist reports, per client. Arkansas does not require lobbyists to report compensation."),
- "CA": ("CAL-ACCESS raw export (Secretary of State)", "Form 625 payments each lobbying firm received from each client; Form 635 and 645 quarterly totals for lobbyist employers. The same money can appear on both a firm's 625 and the client's 635; client totals here use the 635s and firm totals the 625s, so nothing is counted twice. 162 reports received in 2026 whose stated period is outside 2026 (late filings for past years or mistyped years) are left out."),
+ "CA": ("CAL-ACCESS raw export (Secretary of State)", "Form 625 payments each lobbying firm received from each client; Form 635 and 645 quarterly totals for lobbyist employers. The same money can appear on both a firm's 625 and the client's 635; client totals here use the 635s and firm totals the 625s, so nothing is counted twice. Every report is placed in its calendar quarter of 2026. About 440 reports had mistyped period dates (for example 3026, 2036 or a two-year range); each was placed from its valid start date or, failing that, the quarter that had just ended when it was first filed, and the dates as filed are kept in its notes. Amendments filed in 2026 to reports for earlier years are left out."),
  "CO": ("Colorado Secretary of State open data", "Monthly income each professional lobbyist reports from each client, monthly lobbyist expenditures, and state agency lobbyist funds."),
  "DE": ("Delaware Public Integrity Commission (PIRS)", "Lobbyist quarterly expense totals per employer for 2026, for lobbyists registered in 2026 (the state's employer list also names past lobbyists; those with no 2026 registration and no 2026 spending are left out). Delaware does not require compensation to be reported."),
  "FL": ("Florida Lobbyist Registration Office compensation reports", "Quarterly compensation per firm and principal, legislative and executive branch, Q1–Q3 2026 plus Q4 reports already filed (Q4 is due Feb 2027). Amounts under $50,000 are filed as ranges and kept as filed."),
@@ -99,12 +99,25 @@ SPEND_TODO = {
  "WV": "Lobbyist activity reports are published as individual documents; not yet added.",
  "WY": "The state's lobbyist data download contains no expenditure data.",
 }
+# how each state's spending reports are dated, where it is not simply monthly, quarterly or half-yearly
+SPEND_CADENCE = {
+ "AK": "Registration terms for 2026 (rates and fees as text, no amounts paid)",
+ "DE": "One period: Jan 1 – Dec 31, 2026",
+ "IA": "Fiscal year: Jul 1, 2025 – Jun 30, 2026",
+ "IN": "Nov 1, 2025 – Apr 30, 2026 and May 1 – Oct 31, 2026",
+ "MD": "Nov 1, 2025 – Apr 30, 2026 and May 1 – Oct 31, 2026 (some reports start later)",
+ "OH": "Four-month periods: Jan–Apr, May–Aug, Sep–Dec 2026",
+ "RI": "Registration year 2026 (compensation rates as text, no amounts paid)",
+ "TX": "Monthly expenditure reports; compensation filed as ranges for the registration year",
+ "KY": "Monthly Jan–Apr 2026, then May 1 – Aug 31, 2026",
+}
 cov = []
 for c, n in S:
     if c in INFO:
         st, src, note = INFO[c]
         e = {"code": c, "name": n, "status": st, "source": src, "note": note}
         e["spend_source"], e["spend_note"] = SPEND.get(c, ("", SPEND_TODO.get(c, "Not yet added.")))
+        if c in SPEND_CADENCE: e["spend_cadence"] = SPEND_CADENCE[c]
         cov.append(e)
     else:
         cov.append({"code": c, "name": n, "status": "pending", "source": "", "note": TODO.get(c, "Not yet collected.")})

@@ -70,13 +70,16 @@
       <label class="regonly"><span class="lbl">to</span><input id="rto" type="date"></label>
       <label class="regonly"><span class="lbl">Active on</span><input id="acton" type="date" min="2026-01-01" max="2026-12-10" title="Registration covers this date (where dates are published)"></label>
       <label class="chk regonly"><input id="hasfirm" type="checkbox"> Has firm</label>
+      <label class="spper"><span class="lbl">Report period</span><select id="per" title="Spending reported for this part of 2026. Only report lines whose whole period falls inside it are counted.">
+        <option value="">All 2026 reports</option><option value="1">Q1 2026 (Jan–Mar)</option><option value="2">Q2 2026 (Apr–Jun)</option><option value="3">Q3 2026 (Jul–Sep)</option><option value="4">Q4 2026 (Oct–Dec)</option><option value="5">First half 2026 (Jan–Jun)</option><option value="6">Second half 2026 (Jul–Dec)</option>
+      </select></label>
       <label class="sponly" hidden><span class="lbl">Period from</span><input id="spfrom" type="date" title="Report period ends on or after this date"></label>
       <label class="sponly" hidden><span class="lbl">to</span><input id="spto" type="date" title="Report period starts on or before this date"></label>
       <label class="sponly" hidden><span class="lbl">Amounts</span><select id="spamt">
-        <option value="">All report lines</option><option value="num">With a dollar amount</option><option value="comp">Compensation reported</option><option value="exp">Expenditures reported</option><option value="text">No dollar figure (range, rate or scanned report)</option><option value="pos">Amount above $0</option>
+        <option value="">All report lines</option><option value="num">With an exact amount</option><option value="comp">Compensation reported</option><option value="exp">Expenditures reported</option><option value="text">No exact amount (range, rate, scanned or not stated)</option><option value="pos">Amount above $0</option>
       </select></label>
       <label class="sponly" hidden><span class="lbl">Show</span><select id="spgrp">
-        <option value="">Each report line</option><option value="client">Totals by client</option><option value="lob">Totals by lobbyist</option><option value="firm">Totals by firm</option><option value="state">Totals by state</option>
+        <option value="">Each report line</option><option value="client">Totals by client</option><option value="lob">Totals by lobbyist</option><option value="firm">Totals by firm</option><option value="state">Totals by state</option><option value="quarter">Totals by quarter</option>
       </select></label>
       <button id="reset" type="button" class="ghost">Clear</button>
       <span class="spacer"></span>
@@ -132,7 +135,7 @@
   <section id="view-coverage" class="view" hidden>
     <h2>Coverage by state</h2>
     <p id="covsum"></p>
-    <div class="tablewrap"><table id="covtbl"><thead><tr><th data-k="name">State</th><th data-k="status">Registrations</th><th data-k="rows" class="num">Records</th><th data-k="lobbyists" class="num">Lobbyists</th><th data-k="clients" class="num">Clients</th><th data-k="sp" class="num">Spending report lines</th><th data-k="sptot" class="num">Reported spending</th><th class="nosort">Sources, notes and known gaps</th></tr></thead><tbody></tbody></table></div>
+    <div class="tablewrap"><table id="covtbl"><thead><tr><th data-k="name">State</th><th data-k="status">Registrations</th><th data-k="rows" class="num">Records</th><th data-k="lobbyists" class="num">Lobbyists</th><th data-k="clients" class="num">Clients</th><th data-k="sp" class="num">Spending report lines</th><th data-k="sptot" class="num">Reported spending</th><th data-k="cad">Reports cover</th><th class="nosort">Sources, notes and known gaps</th></tr></thead><tbody></tbody></table></div>
   </section>
 
   <section id="view-about" class="view prose" hidden>
@@ -149,8 +152,11 @@
       <li><b>Compensation</b> is pay for lobbying. <b>Expenditures</b> are other lobbying costs, such as meals, gifts, events, advertising and reimbursed expenses.</li>
       <li>In some states both sides report the same money: a firm reports what it received, and its client reports what it paid. So that nothing is counted twice, a <b>client's total</b> uses the client's own reports where the state has them, and otherwise what its lobbyists and firms reported. A <b>lobbyist's or firm's total</b> uses their own reports where the state has them, and otherwise what clients reported paying them. Each profile says which reports were used, state by state.</li>
       <li>When several lobbyists at one firm report the same payment from the same client for the same period, it is counted once in the client's and the firm's totals.</li>
-      <li>Where a state files amounts as ranges (Florida under $50,000, Texas) or rates (Rhode Island), or publishes reports only as scanned documents (South Dakota), the report is listed without a dollar figure and is not in any total.</li>
-      <li>Every total says which report periods and states it covers. States set their own periods (monthly, quarterly, by session or fiscal year), so a total can include months before 2026 when a report period started in 2025.</li>
+      <li><b>No exact amount:</b> some report lines disclose pay without an exact dollar figure. Florida and Texas file compensation as a range (for example “$1–$9,999 range”). Rhode Island and Alaska file a rate or fee (for example “$48,000/year rate”). South Dakota publishes its reports only as scanned documents. Each such line shows what was filed. A few lines have nothing filed and say “Not stated”. None of these lines are added to any total.</li>
+      <li><b>No principal disclosed / no client disclosed:</b> the report line names no client. In Oklahoma, Texas and Colorado, lobbyists report some expenses without saying which client they were for. Washington lobbyists' own expenses are shown as such.</li>
+      <li>Every total says which report periods and states it covers. States set their own periods (monthly, quarterly, half-yearly, by session or fiscal year), so a total can include months before 2026 when a report period started in 2025.</li>
+      <li><b>Quarters and half-years:</b> choose a <b>Report period</b> to see totals for Q1–Q4 or either half of 2026. A report counts only if its whole period falls inside the quarter or half you chose. Monthly and quarterly reports fit every quarter. Half-yearly reports (Massachusetts, New York, Wisconsin) fit only the halves. Reports covering other spans, such as Maryland's and Indiana's (November–April, May–October), Ohio's four-month periods, or annual reports, fit neither and are left out of those totals. They still count in “All 2026 reports”. The Coverage tab shows each state's reporting periods.</li>
+      <li>California reports cover calendar quarters, but filers type the dates themselves, and a few hundred are mistyped (for example 3026 for 2026, or a two-year range). Each such report is placed in its quarter from a valid start date or, failing that, from the date it was first filed. The dates as filed are kept in the line's notes.</li>
       <li>Reports for late 2026 are still being filed. Most states' last-quarter or second-half reports are due in January or February 2027.</li>
       <li>A blank or a dash means the state does not publish that figure, which is different from $0.</li>
     </ul>

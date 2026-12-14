@@ -1,5 +1,5 @@
 {
- "built": "2026-12-13 14:36",
+ "built": "2026-12-13 20:24",
  "window": [
   "2026-01-01",
   "2026-12-10"
@@ -326,7 +326,8 @@
    "source": "Alaska Public Offices Commission Lobbyist Directory (report year 2026)",
    "note": "Every 2026 lobbyist\u2013employer registration, with start and termination dates as filed. Contact details are left out.",
    "spend_source": "Alaska Public Offices Commission Lobbyist Directory",
-   "spend_note": "Compensation terms filed on each 2026 registration (rate or fee and type), as text. Amounts actually paid, from monthly lobbyist and quarterly employer reports, are not yet included."
+   "spend_note": "Compensation terms filed on each 2026 registration (rate or fee and type), as text. Amounts actually paid, from monthly lobbyist and quarterly employer reports, are not yet included.",
+   "spend_cadence": "Registration terms for 2026 (rates and fees as text, no amounts paid)"
   },
   {
    "code": "AZ",
@@ -351,7 +352,7 @@
    "source": "CAL-ACCESS raw export (Secretary of State)",
    "note": "2025\u201326 session. Includes subcontracted clients (Form 601 Part 2B). The raw export is missing the registration filings of about 120 firms and 300 employers (including some large Sacramento firms); 9,804 lobbyist\u2013client records for them were added from their 2026 Form 625/635 reports and their lobbyists' 2026 Form 615 reports. Those records have no registration date, because the filing that holds it is missing from the export.",
    "spend_source": "CAL-ACCESS raw export (Secretary of State)",
-   "spend_note": "Form 625 payments each lobbying firm received from each client; Form 635 and 645 quarterly totals for lobbyist employers. The same money can appear on both a firm's 625 and the client's 635; client totals here use the 635s and firm totals the 625s, so nothing is counted twice. 162 reports received in 2026 whose stated period is outside 2026 (late filings for past years or mistyped years) are left out."
+   "spend_note": "Form 625 payments each lobbying firm received from each client; Form 635 and 645 quarterly totals for lobbyist employers. The same money can appear on both a firm's 625 and the client's 635; client totals here use the 635s and firm totals the 625s, so nothing is counted twice. Every report is placed in its calendar quarter of 2026. About 440 reports had mistyped period dates (for example 3026, 2036 or a two-year range); each was placed from its valid start date or, failing that, the quarter that had just ended when it was first filed, and the dates as filed are kept in its notes. Amendments filed in 2026 to reports for earlier years are left out."
   },
   {
    "code": "CO",
@@ -376,7 +377,8 @@
    "source": "Delaware Public Integrity Commission, Public Integrity Reporting System API",
    "note": "Lobbyist\u2013employer links active at any time from Jan 1 to Dec 10, 2026, with start and end dates. Delaware registrations do not expire annually.",
    "spend_source": "Delaware Public Integrity Commission (PIRS)",
-   "spend_note": "Lobbyist quarterly expense totals per employer for 2026, for lobbyists registered in 2026 (the state's employer list also names past lobbyists; those with no 2026 registration and no 2026 spending are left out). Delaware does not require compensation to be reported."
+   "spend_note": "Lobbyist quarterly expense totals per employer for 2026, for lobbyists registered in 2026 (the state's employer list also names past lobbyists; those with no 2026 registration and no 2026 spending are left out). Delaware does not require compensation to be reported.",
+   "spend_cadence": "One period: Jan 1 \u2013 Dec 31, 2026"
   },
   {
    "code": "FL",
@@ -426,7 +428,8 @@
    "source": "Indiana Lobby Registration Commission",
    "note": "Registration years 2026 (Nov 2025\u2013Oct 2026) and 2027 (from Nov 1, 2026). Terminations are flagged but undated.",
    "spend_source": "Indiana Lobby Registration Commission activity reports",
-   "spend_note": "Compensation and expenditures from each compensated lobbyist's activity report per client and each employer's activity report, for the first (Nov 2025 \u2013 Apr 2026) and second (May \u2013 Oct 2026) periods of registration year 2026; latest version of each report. An employer's report and its lobbyists' reports can cover the same payments."
+   "spend_note": "Compensation and expenditures from each compensated lobbyist's activity report per client and each employer's activity report, for the first (Nov 2025 \u2013 Apr 2026) and second (May \u2013 Oct 2026) periods of registration year 2026; latest version of each report. An employer's report and its lobbyists' reports can cover the same payments.",
+   "spend_cadence": "Nov 1, 2025 \u2013 Apr 30, 2026 and May 1 \u2013 Oct 31, 2026"
   },
   {
    "code": "IA",
@@ -435,7 +438,8 @@
    "source": "Iowa Legislature lobbyist filings",
    "note": "2025 and 2026 sessions, both branches.",
    "spend_source": "Iowa Legislature lobbyist client reports",
-   "spend_note": "Amount each client reports paying each lobbyist for July 2025 \u2013 June 2026 (filed by July 31, 2026). The July 2026 \u2013 June 2027 reports are not due until 2027."
+   "spend_note": "Amount each client reports paying each lobbyist for July 2025 \u2013 June 2026 (filed by July 31, 2026). The July 2026 \u2013 June 2027 reports are not due until 2027.",
+   "spend_cadence": "Fiscal year: Jul 1, 2025 \u2013 Jun 30, 2026"
   },
   {
    "code": "KS",
@@ -453,7 +457,8 @@
    "source": "Kentucky Legislative Ethics Commission (agents list Dec 8, 2026; 2026 compensation report) and Executive Branch Ethics Commission (executive agency lobbyist list, Mar 30, 2026)",
    "note": "Legislative agents: pairs on the Legislative Ethics Commission's current list plus pairs with 2026 compensation that have since ended (no dates published). Executive agency lobbyists: the Executive Branch Ethics Commission's most recent list (March 30, 2026), with registration dates; registrations made or ended after March 30 are not reflected.",
    "spend_source": "Kentucky Legislative Ethics Commission compensation and employer statement reports",
-   "spend_note": "Compensation each legislative agent reported per employer per period, and each employer's statement totals, January\u2013August 2026 (Sep\u2013Dec is reported in January 2027). The employer totals include the agents' compensation; client totals here use the employer statements and lobbyist totals the agents' reports, so nothing is counted twice."
+   "spend_note": "Compensation each legislative agent reported per employer per period, and each employer's statement totals, January\u2013August 2026 (Sep\u2013Dec is reported in January 2027). The employer totals include the agents' compensation; client totals here use the employer statements and lobbyist totals the agents' reports, so nothing is counted twice.",
+   "spend_cadence": "Monthly Jan\u2013Apr 2026, then May 1 \u2013 Aug 31, 2026"
   },
   {
    "code": "LA",
@@ -480,7 +485,8 @@
    "source": "Maryland State Ethics Commission lobbying registrations export",
    "note": "Lobbying years Nov 2025\u2013Oct 2026 and Nov 2026\u2013Oct 2027 (registrations starting by Dec 10, 2026). Registration period start and end dates as filed.",
    "spend_source": "Maryland State Ethics Commission activity reports",
-   "spend_note": "Compensation and expenses per lobbyist and employer for the reports covering Nov 2025 \u2013 Apr 2026 and May \u2013 Oct 2026."
+   "spend_note": "Compensation and expenses per lobbyist and employer for the reports covering Nov 2025 \u2013 Apr 2026 and May \u2013 Oct 2026.",
+   "spend_cadence": "Nov 1, 2025 \u2013 Apr 30, 2026 and May 1 \u2013 Oct 31, 2026 (some reports start later)"
   },
   {
    "code": "MA",
@@ -607,7 +613,8 @@
    "source": "Ohio Joint Legislative Ethics Committee (JLEC) agent activity lists",
    "note": "Every agent\u2013employer engagement JLEC lists as active in 2026 (legislative, executive and retirement system), with status on 2026-12-10 from JLEC's list of agents active on that date. JLEC does not publish engagement start or end dates, so dates are blank.",
    "spend_source": "Ohio JLEC expenditure searches (CSV exports)",
-   "spend_note": "Itemized and non-itemized agent expenditures (gifts, meals, events) on 2026 activity reports, all branches. Ohio does not require compensation to be reported; the Sep\u2013Dec 2026 reports are due January 2027."
+   "spend_note": "Itemized and non-itemized agent expenditures (gifts, meals, events) on 2026 activity reports, all branches. Ohio does not require compensation to be reported; the Sep\u2013Dec 2026 reports are due January 2027.",
+   "spend_cadence": "Four-month periods: Jan\u2013Apr, May\u2013Aug, Sep\u2013Dec 2026"
   },
   {
    "code": "OK",
@@ -643,7 +650,8 @@
    "source": "Rhode Island Department of State Lobby Tracker",
    "note": "2026 session lobbyist \u2192 firm \u2192 entity links, with relationship start and end dates from entity profiles where they match (about 90%). One lobbyist (William J. Murphy) could not be loaded because the state site returned an error.",
    "spend_source": "Rhode Island Lobby Tracker",
-   "spend_note": "Agreed compensation rate on each 2026 lobbyist\u2013client relationship, as text (not an amount paid)."
+   "spend_note": "Agreed compensation rate on each 2026 lobbyist\u2013client relationship, as text (not an amount paid).",
+   "spend_cadence": "Registration year 2026 (compensation rates as text, no amounts paid)"
   },
   {
    "code": "SC",
@@ -677,7 +685,8 @@
    "source": "Texas Ethics Commission",
    "note": "2026 registrations.",
    "spend_source": "Texas Ethics Commission",
-   "spend_note": "Compensation range per lobbyist and client from 2026 registrations, plus monthly activity report totals per lobbyist. Ranges are kept as filed."
+   "spend_note": "Compensation range per lobbyist and client from 2026 registrations, plus monthly activity report totals per lobbyist. Ranges are kept as filed.",
+   "spend_cadence": "Monthly expenditure reports; compensation filed as ranges for the registration year"
   },
   {
    "code": "UT",
@@ -766,7 +775,8 @@
    "_ck",
    "_lk",
    "_fk",
-   "_dup"
+   "_dup",
+   "_nx"
   ],
   "header": [
    "Spending ID",
@@ -791,7 +801,7 @@
   ],
   "states": {
    "AK": {
-    "bytes": 149552,
+    "bytes": 154845,
     "rows": 564,
     "linked": 564,
     "compensation": 0,
@@ -804,7 +814,7 @@
     "to": "2026-12-31"
    },
    "AR": {
-    "bytes": 170588,
+    "bytes": 171535,
     "rows": 462,
     "linked": 462,
     "compensation": 0,
@@ -818,22 +828,22 @@
     "to": "2026-09-30"
    },
    "CA": {
-    "bytes": 15132228,
-    "rows": 27341,
-    "linked": 26519,
-    "compensation": 578778913.79,
-    "expenditures": 161975526.15,
-    "numeric": 27341,
+    "bytes": 15093462,
+    "rows": 27190,
+    "linked": 26371,
+    "compensation": 577240401.78,
+    "expenditures": 161269097.63,
+    "numeric": 27190,
     "roles": {
-     "Lobbying firm": 14322,
-     "Lobbyist employer": 12803,
+     "Lobbying firm": 14189,
+     "Lobbyist employer": 12785,
      "Person spending $5,000 or more": 216
     },
-    "from": "2024-10-01",
-    "to": "2027-09-30"
+    "from": "2026-01-01",
+    "to": "2026-12-31"
    },
    "CO": {
-    "bytes": 7443295,
+    "bytes": 7475795,
     "rows": 17259,
     "linked": 17238,
     "compensation": 78835089.84,
@@ -847,7 +857,7 @@
     "to": "2026-12-31"
    },
    "DE": {
-    "bytes": 588169,
+    "bytes": 591411,
     "rows": 1616,
     "linked": 1616,
     "compensation": 0,
@@ -860,7 +870,7 @@
     "to": "2026-12-31"
    },
    "FL": {
-    "bytes": 25089456,
+    "bytes": 25153118,
     "rows": 31764,
     "linked": 31130,
     "compensation": 16000000.0,
@@ -873,7 +883,7 @@
     "to": "2026-12-31"
    },
    "GA": {
-    "bytes": 1890596,
+    "bytes": 1901916,
     "rows": 5655,
     "linked": 5595,
     "compensation": 0,
@@ -886,7 +896,7 @@
     "to": "2026-12-07"
    },
    "IA": {
-    "bytes": 1358575,
+    "bytes": 1365040,
     "rows": 3221,
     "linked": 3198,
     "compensation": 26366290.39,
@@ -899,7 +909,7 @@
     "to": "2026-06-30"
    },
    "ID": {
-    "bytes": 554150,
+    "bytes": 558196,
     "rows": 2018,
     "linked": 2006,
     "compensation": 0,
@@ -912,7 +922,7 @@
     "to": "2026-12-31"
    },
    "IN": {
-    "bytes": 3071867,
+    "bytes": 3084443,
     "rows": 6283,
     "linked": 6271,
     "compensation": 50137347.89,
@@ -926,7 +936,7 @@
     "to": "2026-10-31"
    },
    "KY": {
-    "bytes": 5005945,
+    "bytes": 5045475,
     "rows": 19760,
     "linked": 19723,
     "compensation": 42007951.6,
@@ -940,7 +950,7 @@
     "to": "2026-08-31"
    },
    "LA": {
-    "bytes": 1498507,
+    "bytes": 1504441,
     "rows": 2962,
     "linked": 2840,
     "compensation": 0,
@@ -953,7 +963,7 @@
     "to": "2026-11-30"
    },
    "MA": {
-    "bytes": 1154149,
+    "bytes": 1160035,
     "rows": 2938,
     "linked": 2938,
     "compensation": 56856364.71,
@@ -967,7 +977,7 @@
     "to": "2026-06-30"
    },
    "MD": {
-    "bytes": 4267233,
+    "bytes": 4282631,
     "rows": 7694,
     "linked": 7694,
     "compensation": 84651044.41,
@@ -980,7 +990,7 @@
     "to": "2026-12-06"
    },
    "ME": {
-    "bytes": 493957,
+    "bytes": 496723,
     "rows": 1378,
     "linked": 1367,
     "compensation": 3244875.97,
@@ -993,7 +1003,7 @@
     "to": "2026-12-31"
    },
    "NE": {
-    "bytes": 424876,
+    "bytes": 428254,
     "rows": 1684,
     "linked": 1594,
     "compensation": 12854820.61,
@@ -1007,7 +1017,7 @@
     "to": "2026-06-30"
    },
    "NY": {
-    "bytes": 4117127,
+    "bytes": 4128271,
     "rows": 5567,
     "linked": 5535,
     "compensation": 178926219.0,
@@ -1020,7 +1030,7 @@
     "to": "2026-12-31"
    },
    "OH": {
-    "bytes": 466700,
+    "bytes": 470038,
     "rows": 1664,
     "linked": 1656,
     "compensation": 0,
@@ -1034,7 +1044,7 @@
     "to": "2026-12-31"
    },
    "OK": {
-    "bytes": 2810955,
+    "bytes": 2816537,
     "rows": 5451,
     "linked": 5444,
     "compensation": 0,
@@ -1047,7 +1057,7 @@
     "to": "2026-07-20"
    },
    "OR": {
-    "bytes": 1569497,
+    "bytes": 1582299,
     "rows": 6396,
     "linked": 6396,
     "compensation": 0,
@@ -1061,7 +1071,7 @@
     "to": "2026-09-30"
    },
    "PA": {
-    "bytes": 5215350,
+    "bytes": 5230353,
     "rows": 7490,
     "linked": 7063,
     "compensation": 0,
@@ -1076,7 +1086,7 @@
     "to": "2026-09-30"
    },
    "RI": {
-    "bytes": 391449,
+    "bytes": 401826,
     "rows": 1020,
     "linked": 1020,
     "compensation": 0,
@@ -1089,7 +1099,7 @@
     "to": "2026-12-31"
    },
    "SD": {
-    "bytes": 995568,
+    "bytes": 999711,
     "rows": 2058,
     "linked": 2033,
     "compensation": 0,
@@ -1103,7 +1113,7 @@
     "to": "2026-03-31"
    },
    "TX": {
-    "bytes": 7375281,
+    "bytes": 7384539,
     "rows": 19184,
     "linked": 19117,
     "compensation": 26000.0,
@@ -1116,7 +1126,7 @@
     "to": "2026-12-31"
    },
    "UT": {
-    "bytes": 142976,
+    "bytes": 143982,
     "rows": 498,
     "linked": 481,
     "compensation": 0,
@@ -1130,7 +1140,7 @@
     "to": "2026-12-31"
    },
    "WA": {
-    "bytes": 11758457,
+    "bytes": 11822439,
     "rows": 31986,
     "linked": 31402,
     "compensation": 78134508.84,
@@ -1143,7 +1153,7 @@
     "to": "2026-12-31"
    },
    "WI": {
-    "bytes": 354571,
+    "bytes": 356399,
     "rows": 909,
     "linked": 900,
     "compensation": 0,
@@ -1156,6 +1166,6 @@
     "to": "2026-12-31"
    }
   },
-  "total": 214822
+  "total": 214671
  }
 }
